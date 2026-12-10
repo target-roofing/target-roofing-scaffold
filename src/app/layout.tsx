@@ -80,7 +80,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {process.env.VERCEL_ENV === 'production' && (
+          <script async src="https://perceptivebright.com/js/822914.js" />
+        )}
+      </head>
       <body className={`${oswald.variable} ${sourceSans.variable} ${poppins.variable} antialiased`}>
+        {process.env.VERCEL_ENV === 'production' && (
+          <noscript>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img alt="" src="https://perceptivebright.com/822914.png" style={{ display: 'none' }} />
+          </noscript>
+        )}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-[var(--red)] focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
