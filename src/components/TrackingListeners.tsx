@@ -1,6 +1,8 @@
 'use client'
 
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
+import { usePathname, useSearchParams } from 'next/navigation'
+import { trackMeta } from '@/lib/meta-pixel'
 import { captureAttribution, trackCallClick } from '@/lib/tracking'
 
 /**
@@ -27,5 +29,14 @@ export default function TrackingListeners() {
     return () => document.removeEventListener('click', onClick, true)
   }, [])
 
+  return <Suspense fallback={null}><PublicPageView /></Suspense>
+}
+
+// App Router handles both history traversal and client links. Disable the
+// SDK's history listener to prevent an additional PageView for the same URL.
+function PublicPageView() {
+  const path = usePathname()
+  const query = useSearchParams().toString()
+  useEffect(() => { trackMeta('PageView') }, [path, query])
   return null
 }
