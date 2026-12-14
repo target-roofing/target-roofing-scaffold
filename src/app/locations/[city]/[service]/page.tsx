@@ -437,7 +437,7 @@ export default async function LocationPage({ params }: PageProps) {
   const localProjects = projectsData.filter((p) => {
     const name = p.name.toLowerCase()
     if (city === 'fort-myers') {
-      return name.includes('fort myers') || name.includes('ft. myers') || name.includes('ft myers')
+      return /^(?:fort|ft\.?) myers(?! beach)\b/.test(name) || name.endsWith(' fort myers') || name.endsWith(' fort myers fl')
     }
     const cleanCity = city.replace(/-/g, ' ')
     return name.includes(cleanCity)
@@ -446,7 +446,7 @@ export default async function LocationPage({ params }: PageProps) {
   // Fallback to a service-appropriate list of projects if fewer than 4 local ones are found.
   let displayProjects = localProjects
   let isFallbackProjects = false
-  if (localProjects.length < 4) {
+  if (localProjects.length < 4 && city !== 'cape-coral' && city !== 'fort-myers') {
     isFallbackProjects = true
     let serviceCategories: string[] = []
     if (service === 'commercial-roofing') {
@@ -609,7 +609,7 @@ export default async function LocationPage({ params }: PageProps) {
         </div>
       </section>
 
-      <LocalRoofPlanning city={city as CitySlug} />
+      <LocalRoofPlanning city={citySlug} service={serviceSlug} />
 
       {/* Localized Details Section */}
       <section className="bg-white py-16 md:py-24">
@@ -788,7 +788,7 @@ export default async function LocationPage({ params }: PageProps) {
             <p className="mt-4 text-[var(--gray-500)] max-w-xl mx-auto">
               {isFallbackProjects
                 ? `Take a look at some of our premium projects completed within this service category across Southwest Florida.`
-                : `We have completed several successful projects right here in ${cityData.name}, FL.`}
+                : `Explore properties from our ${cityData.name} portfolio across all roofing services.`}
             </p>
           </div>
 

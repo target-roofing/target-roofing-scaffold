@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { caseStudies, projectPath } from '@/data/project-studies'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import InlineLeadForm from '@/components/InlineLeadForm'
 import { CITIES_BY_COUNTY, CITY_MAP } from '@/lib/locations'
@@ -79,6 +80,9 @@ export default function RoofReplacementPage() {
       </div>
       <div><h2 className="text-3xl font-bold uppercase mb-5 font-[family-name:var(--font-display)]">See the kinds of properties we serve</h2>
         <p className="text-[var(--gray-600)] leading-relaxed mb-5">Our existing portfolio includes Willow Glen, Hotel Indigo, Boca Grande Health Clinic and RT Moore Warehouse. Browse the gallery for examples across condominium, hospitality, healthcare and warehouse properties, and ask which experience is relevant to your scope.</p>
+        <ul className="mb-6 space-y-3">{caseStudies.map(p => <li key={p.slug}>
+          <Link className="font-bold text-[var(--red)] underline underline-offset-4" href={projectPath(p)}>{p.name}: {p.system}</Link>
+        </li>)}</ul>
         <Link href="/our-projects" className="font-bold text-[var(--red)] underline underline-offset-4">Browse Target Roofing projects</Link>
         <p className="mt-6"><Link href="/warranties" className="text-[var(--red)] underline underline-offset-4">Review warranty information</Link></p>
       </div>

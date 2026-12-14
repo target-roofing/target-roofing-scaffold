@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { caseStudies, projectPath } from '@/data/project-studies'
+import { CITY_MAP } from '@/lib/locations'
 import Image from 'next/image'
 import {
   ArrowRight,
@@ -174,6 +176,17 @@ export default function OurProjectsPage() {
   return (
     <>
       <HeroSection />
+      <section aria-label="Project details" className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold uppercase mb-4">Inside three Florida reroofs</h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {caseStudies.map(p => <Link key={p.slug} href={projectPath(p)}
+            className="block border-l-4 border-[var(--red)] bg-[var(--gray-50)] px-5 py-4 hover:bg-[var(--gray-100)]">
+            <span className="block font-bold text-lg">{p.name} · {CITY_MAP[p.city].name}</span>
+            <span className="block my-1">{p.system} · {p.metric}</span>
+            <span className="font-bold text-[var(--red)] underline underline-offset-4">View project details</span>
+          </Link>)}
+        </div>
+      </section>
       <FilterBar
         activeFilter={activeFilter}
         onFilterChange={setActiveFilter}
