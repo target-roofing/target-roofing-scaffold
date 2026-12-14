@@ -10,6 +10,8 @@
  * still attributed to the ad that brought them in.
  */
 
+import { trackMeta } from './meta-pixel'
+
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void
@@ -166,6 +168,7 @@ export function trackLead(leadId: string | undefined, params: Record<string, unk
     /* storage unavailable: still report once for this call */
   }
   reportedLeads.add(leadId)
+  if (params.form_id !== 'chat') trackMeta('Lead')
   fireGa('generate_lead', { ...params, lead_id: leadId })
   fireOaiqMeasure('lead_created', { type: 'customer_action' }, { event_id: `tr-lead-${leadId}` })
 }
@@ -173,6 +176,7 @@ export function trackLead(leadId: string | undefined, params: Record<string, unk
 /** Click on a phone-number link. */
 export function trackCallClick(phone: string): void {
   if (typeof window === 'undefined') return
+  if (phone.replace(/[^0-9]/g, '').match(/^1?2393325707$/)) trackMeta('Contact')
   fireGa('phone_call_click', { phone_number: phone })
   fireOaiqMeasure('custom', { type: 'custom' }, { custom_event_name: 'call_click' })
 }
