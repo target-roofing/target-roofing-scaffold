@@ -84,6 +84,7 @@ export default function CommercialRoofRepairPage() {
         <p className="text-[var(--gray-600)] leading-relaxed mb-5">A repair addresses a defined problem. It does not establish the condition of every roof area or remove the need for future inspections. If the findings show several deteriorated areas, compare the limits of continued repairs with a larger project.</p>
         <p className="mb-5"><Link href="/commercial-hoa-roof-maintenance" className="font-bold text-[var(--red)] underline underline-offset-4">Organize commercial and HOA roof maintenance</Link></p>
         <p className="mb-5"><Link href="/roofing-services/roof-replacement" className="font-bold text-[var(--red)] underline underline-offset-4">Compare roof replacement planning</Link></p>
+        <p className="my-5"><a href="/resources/property-manager-roof-leak-checklist.pdf" className="font-bold text-[var(--red)] underline underline-offset-4">Property manager roof leak checklist (one-page PDF)</a></p>
         <p><Link href="/our-projects" className="font-bold text-[var(--red)] underline underline-offset-4">Browse our existing project portfolio</Link></p>
       </div>
     </div></section>

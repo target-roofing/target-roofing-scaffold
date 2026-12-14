@@ -3,6 +3,8 @@ import { CITIES, SERVICES } from '@/lib/locations'
 import { NEWS_PAGE_COUNT, newsPageHref } from '@/lib/news'
 import blogsData from '@/data/blogs.json'
 
+import { caseStudies, projectPath } from '@/data/project-studies'
+
 const BASE_URL = 'https://targetroofers.com'
 
 interface BlogPost {
@@ -19,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/our-process',
     '/our-projects',
+    ...caseStudies.map(projectPath),
     '/our-team',
     '/reviews',
     '/roofing-services',

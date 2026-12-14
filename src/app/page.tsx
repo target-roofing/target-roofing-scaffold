@@ -117,7 +117,7 @@ function TrustSignalsSection() {
               <Shield className="h-6 w-6" />
             </div>
             <div className="text-center sm:text-left">
-              <div className="font-bold text-sm tracking-wider uppercase font-[family-name:var(--font-display)]">A+ Accredited</div>
+              <div className="font-bold text-sm tracking-wider uppercase font-[family-name:var(--font-display)]">A+ BBB Rating</div>
               <div className="text-xs text-[var(--gray-400)]">Better Business Bureau</div>
             </div>
           </div>

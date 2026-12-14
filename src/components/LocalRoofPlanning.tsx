@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { CITY_MAP, type CitySlug } from '@/lib/locations'
+import { caseStudies, projectPath } from '@/data/project-studies'
+import { CITY_MAP, type CitySlug, type ServiceSlug } from '@/lib/locations'
 
 // Source URLs checked Oct 7, 2026. These are owner resources, not a permit determination.
 const countyResources: Record<string, { href: string; title: string; text: string }> = {
@@ -29,7 +30,14 @@ const countyProjects: Record<string, { href: string; title: string }> = {
   'Sarasota County': { href: '/target-news/southern-spring-stamping-venice-coating-reroof', title: 'Southern Spring & Stamping coating reroof in Venice' },
 }
 
-export default function LocalRoofPlanning({ city }: { city: CitySlug }) {
+const municipalResources = {
+  'cape-coral': { href: 'https://www.capecoral.gov/departments/development_services/permitting_services_division/permit_document_center.php', title: 'Cape Coral Permit Document Center', text: 'For a property inside Cape Coral, use the city’s Roofing section to find the permit guidance for your building type and scope.' },
+  'fort-myers': { href: 'https://www.fortmyers.gov/1293/Building-Permitting-Inspections', title: 'City of Fort Myers Building, Permitting & Inspections', text: 'A Fort Myers mailing address can be outside city limits. For city properties, use the city permit portal. For unincorporated properties, check with Lee County.' },
+}
+
+export default function LocalRoofPlanning({ city, service }: { city: CitySlug; service?: ServiceSlug }) {
+  const study = caseStudies.find(p => p.city === city)
+  const municipal = city === 'cape-coral' || city === 'fort-myers' ? municipalResources[city] : null
   const info = CITY_MAP[city]
   const resources = city === 'southwest-florida' ? Object.entries(countyResources) : Object.entries(countyResources).filter(([county]) => county === info.county)
   return <section className="bg-[var(--gray-50)] py-16 border-y border-[var(--gray-200)]">
@@ -39,8 +47,15 @@ export default function LocalRoofPlanning({ city }: { city: CitySlug }) {
         <p className="text-[var(--gray-600)] leading-relaxed mb-6">Bring photos taken safely from the ground or inside, the approximate age of the roof, the timing of leaks and any warranty or prior repair documents. The site evaluation determines the next step.</p>
         <div className="flex flex-wrap gap-4"><Link href="/roofing-services/roof-repair" className="font-bold text-[var(--red)] underline underline-offset-4">Repair guidance</Link><Link href="/roofing-services/roof-replacement" className="font-bold text-[var(--red)] underline underline-offset-4">Replacement planning</Link><Link href="/commercial-hoa-roof-maintenance" className="font-bold text-[var(--red)] underline underline-offset-4">Commercial &amp; HOA maintenance</Link></div>
       </div>
-      <div className="space-y-6">{resources.map(([county, resource]) => <div key={county}><h3 className="text-xl font-bold mb-3">{county} owner resources</h3><p className="text-[var(--gray-600)] leading-relaxed mb-3">{resource.text}</p><a href={resource.href} className="text-[var(--red)] underline underline-offset-4">{resource.title}</a></div>)}
-        {resources.map(([county]) => countyProjects[county] ? <p key={county} className="text-[var(--gray-600)] leading-relaxed">Historical project: <Link href={countyProjects[county].href} className="text-[var(--red)] underline underline-offset-4">{countyProjects[county].title}</Link>.</p> : null)}
+      <div className="space-y-6">
+        {municipal && <div><h3 className="text-xl font-bold mb-3">{info.name} permits</h3>
+          <p className="text-[var(--gray-600)] leading-relaxed mb-3">{municipal.text}</p>
+          <a className="text-[var(--red)] underline underline-offset-4" href={municipal.href}>{municipal.title}</a></div>}
+        {city !== 'cape-coral' && resources.map(([county, resource]) => <div key={county}><h3 className="text-xl font-bold mb-3">{county} owner resources</h3><p className="text-[var(--gray-600)] leading-relaxed mb-3">{resource.text}</p><a href={resource.href} className="text-[var(--red)] underline underline-offset-4">{resource.title}</a></div>)}
+        {city === 'cape-coral' && <p className="text-[var(--gray-600)] leading-relaxed">Our <Link className="text-[var(--red)] underline underline-offset-4" href="/our-projects">Cape Coral portfolio</Link> includes Hooters Cape Coral and Cape Coral Fire Station 7.</p>}
+        {municipal && service === 'roof-repair' && <p className="text-[var(--gray-600)] leading-relaxed">A ceiling stain can be several feet from the roof opening. Watch our <a href="https://www.youtube.com/watch?v=Ywio4IhCQPI" className="text-[var(--red)] underline underline-offset-4">leak investigation demonstration</a> to see how a technician checks inside while a second technician tests the roof. For occupied buildings, use our <a className="text-[var(--red)] underline underline-offset-4" href="/resources/property-manager-roof-leak-checklist.pdf">roof leak checklist (PDF)</a>.</p>}
+        {study && service !== 'roof-repair' && <p className="text-[var(--gray-600)] leading-relaxed">Local project: <Link className="text-[var(--red)] underline underline-offset-4" href={projectPath(study)}>{study.name} · {study.system} · {study.metric}</Link>.</p>}
+        {!municipal && !study && resources.map(([county]) => countyProjects[county] ? <p key={county} className="text-[var(--gray-600)] leading-relaxed">Historical project: <Link href={countyProjects[county].href} className="text-[var(--red)] underline underline-offset-4">{countyProjects[county].title}</Link>.</p> : null)}
         <p className="text-sm text-[var(--gray-600)]">The city or county building department determines requirements for the exact address and scope. Review current guidance with the project team.</p>
       </div>
     </div>
