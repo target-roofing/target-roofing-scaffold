@@ -617,6 +617,26 @@ export default async function LocationPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
+      {/* Keep the delayed chat launcher clear of the mobile actions and survey. */}
+      {earlyActions && (
+        <style>{`
+          @media (width < 64rem) {
+            header nav a[href="/"] img { max-width: calc(100vw - 10rem); }
+            button[aria-label="Chat with Target Roofing"] {
+              top: 4rem;
+              bottom: auto;
+              right: 4.75rem;
+              width: 3rem;
+              height: 3rem;
+              padding: 0;
+              justify-content: center;
+            }
+            button[aria-label="Chat with Target Roofing"] span:first-of-type { display: none; }
+          }
+          ${isRepair ? '@media (width >= 64rem) { button[aria-label="Chat with Target Roofing"] { left: 1.5rem; right: auto; } }' : ''}
+        `}</style>
+      )}
+
       {/* Hero Section */}
       <section className={`relative bg-[var(--black)] text-white overflow-hidden noise-overlay ${earlyActions ? 'py-5 lg:py-10' : 'py-20 md:py-28'}`}>
         <RoofSchematic className="text-white/[0.04] z-0" />
@@ -644,14 +664,16 @@ export default async function LocationPage({ params }: PageProps) {
                 <p className="mt-3 max-w-xl text-base text-white/90 sm:text-lg">
                   {isRepair
                     ? 'Water coming in now? Call and tell us where you see it and when it started. We trace the leak and give you a written repair estimate.'
-                    : 'For a leak at a business, condo or HOA, tell us which rooms are wet and who can arrange roof access.'}
+                    : regionalCommercial
+                      ? 'Commercial and HOA repairs in Lee, Collier, Charlotte and Sarasota counties.'
+                      : 'For a leak at a business, condo or HOA, tell us which rooms are wet and who can arrange roof access.'}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3 text-center text-sm font-bold uppercase">
                   <a href={PHONE_HREF} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded bg-[var(--red)] px-4 py-3 hover:bg-[var(--red-dark)] sm:w-auto">
                     <Phone aria-hidden="true" className="size-4" /> Call {PHONE_DISPLAY}
                   </a>
                   <a href={isRepair ? '#free-survey' : COMMERCIAL_REPAIR} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded border border-white px-3 py-3 hover:bg-white/10 sm:w-auto">
-                    {isRepair ? 'Request a roof repair estimate' : `Request commercial roof repair${regionalCommercial ? ' in Lee, Collier, Charlotte and Sarasota counties' : ''}`}
+                    {isRepair ? 'Request a roof repair estimate' : regionalCommercial ? 'Request roof repair' : 'Request commercial roof repair'}
                     <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
                   </a>
                 </div>
