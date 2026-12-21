@@ -23,10 +23,13 @@ import AnimateIn from '@/components/AnimateIn'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { CITIES, CITY_MAP } from '@/lib/locations'
 
+const emergencyTitle = 'Emergency Roof Repair in Fort Myers & Southwest Florida'
+const emergencyDescription = 'Active roof leak or storm damage? Call Target Roofing at 239-332-5707 for emergency tarping and leak control in Southwest Florida. Plan permanent repairs after assessment.'
+
 export const metadata: Metadata = {
-  title: 'Emergency Storm & Hurricane Repair',
-  description:
-    'When storms hit Southwest Florida, Target Roofing responds with 24/7 emergency tarping, leak mitigation, and permanent storm damage repair. Insurance claim assistance and adjuster coordination included.',
+  title: emergencyTitle,
+  description: emergencyDescription,
+  alternates: { canonical: 'https://targetroofers.com/roofing-services/emergency-storm-repair' },
   keywords: [
     'emergency roof repair',
     'hurricane roof damage',
@@ -111,15 +114,15 @@ const stormTimeline = [
 const stormFaqs = [
   {
     q: 'How fast can Target Roofing respond after a storm?',
-    a: 'Our emergency crews are on standby 24/7/365 across Lee, Collier, Charlotte, and Sarasota counties. During active emergencies we average a response of under two hours to tarp and stabilize your roof, then schedule the permanent repair once the property is secured.',
+    a: 'Call 239-332-5707 with the property address, the damage you can see and any access restrictions. Timing depends on weather, safe access and crew availability. Ask when a crew can reach your property in Lee, Collier, Charlotte or Sarasota County.',
   },
   {
     q: 'Should I file an insurance claim before or after calling you?',
-    a: 'Call us first. Emergency tarping and water-intrusion mitigation are almost always covered, and most policies actually require you to prevent further damage. We document conditions before we touch the roof so your claim reflects the full scope of storm damage, then coordinate directly with your adjuster.',
+    a: 'Call us about active water entry and contact your insurer for claim instructions. We can document the damage with photos and an itemized scope for your adjuster. Your insurer determines coverage.',
   },
   {
     q: 'Do you provide temporary tarping, or only permanent repairs?',
-    a: 'Both. We deploy industrial-grade tarps and waterproofing barriers immediately to stop active leaks and protect your interior, then return to complete the permanent repair or full replacement after the claim is scoped and approved.',
+    a: 'Both. Temporary tarping helps limit water entry while we assess the damage. We then review the scope and schedule for permanent repairs or replacement with you.',
   },
   {
     q: 'Will you work directly with my insurance adjuster?',
@@ -140,9 +143,8 @@ export default function EmergencyStormRepairPage() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Service',
-            name: 'Emergency Storm Repair',
-            description:
-              'When storms hit Southwest Florida, Target Roofing responds with 24/7 emergency tarping, leak mitigation, and permanent storm damage repair. Insurance claim assistance and adjuster coordination included.',
+            name: emergencyTitle,
+            description: emergencyDescription,
             provider: {
               '@type': 'RoofingContractor',
               '@id': 'https://targetroofers.com',
@@ -203,10 +205,10 @@ export default function EmergencyStormRepairPage() {
               Emergency Storm Services
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-[family-name:var(--font-display)] leading-tight uppercase">
-              Emergency Storm &amp; Hurricane Repair
+              {emergencyTitle}
             </h1>
             <p className="text-lg md:text-xl text-[var(--gray-300)] leading-relaxed mb-8 max-w-2xl">
-              When storms hit Southwest Florida, Target Roofing responds with 24/7 emergency tarping, leak mitigation, and permanent storm damage repair. We work directly with your insurance adjuster to streamline the claims process.
+              Water coming in? Call first and tell us the property address and where you see water. A temporary tarp can limit further damage. Once the roof is safe to inspect, we can assess what needs permanent repair.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a
@@ -214,7 +216,7 @@ export default function EmergencyStormRepairPage() {
                 className="inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-brand-gradient hover-bg-brand-gradient text-white font-bold uppercase tracking-wide rounded transition-colors shadow-lg text-sm"
               >
                 <Phone className="h-5 w-5 animate-bounce" />
-                Call Emergency Line
+                Call 239-332-5707
               </a>
               <a
                 href="#lead-form"
@@ -235,7 +237,7 @@ export default function EmergencyStormRepairPage() {
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-white animate-pulse" />
               <span className="font-bold uppercase tracking-wider text-sm font-[family-name:var(--font-display)]">
-                Emergency Dispatch Active
+                Active roof leak?
               </span>
             </div>
             <span className="hidden sm:inline text-white/40">|</span>
@@ -247,7 +249,7 @@ export default function EmergencyStormRepairPage() {
             </a>
             <span className="hidden sm:inline text-white/40">|</span>
             <span className="text-white/80 text-sm">
-              Average response under 2 hours for active emergencies
+              Call to confirm crew availability and safe access.
             </span>
           </div>
         </div>
@@ -640,7 +642,7 @@ export default function EmergencyStormRepairPage() {
             <InlineLeadForm
               defaultService="emergency-storm-repair"
               title="Report Storm Damage"
-              subtitle="Describe the damage to your commercial property and our emergency team will respond promptly. For active leaks or immediate emergencies, call 239-332-5707 directly."
+              subtitle="For an active leak, call 239-332-5707 directly. Use this form to describe storm damage and request a follow-up."
               buttonText="Submit Emergency Request"
               darkTheme={true}
             />

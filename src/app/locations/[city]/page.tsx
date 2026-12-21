@@ -49,7 +49,7 @@ const WHY_CITY: Record<CitySlug, string> = {
   'southwest-florida':
     'From Sarasota down to Naples, Southwest Florida takes the brunt of Gulf storms every hurricane season. We keep repair crews staged across all five counties, so a wind-lifted shingle or a fresh leak gets handled before the next afternoon downpour turns it into a ceiling stain.',
   'fort-myers':
-    'Fort Myers roofs fight salt air off the Caloosahatchee, blistering summer UV, and the wind loads Hurricane Ian proved are real. A surprising number of our re-roofs here start as a single repair call — a downtown flat-roof seam or a leaking valley out in McGregor — that we catch early.',
+    'At the Salvation Army office on Fowler Street, our crew replaced 5,000 square feet of steel roof deck, installed insulation and added a TPO membrane. When comparing estimates, ask which layers need work and how the contractor will price any deck damage found during the job.',
   'cape-coral':
     'With more than 400 miles of canals, Cape Coral roofs live in salt spray that chews through fasteners and flashing faster than inland homes. A quick repair on a lifted ridge cap or a corroded pipe boot is often all it takes to add years before a full replacement is ever needed.',
   'bonita-springs':
@@ -81,19 +81,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!isCity(city)) return {}
 
   const { name } = CITY_MAP[city]
-  const repairSnippet = city === 'fort-myers' ? {
-    title: 'Fort Myers Roof Repair & Leak Detection',
-    description: `We find the source of roof leaks and repair storm damage and loose shingles in Fort Myers, FL. Call ${PHONE_DISPLAY} for 24/7 emergency service.`,
+  const citySnippet = city === 'fort-myers' ? {
+    title: 'Roofing Contractor in Fort Myers, FL',
+    description: 'Compare roof repair, replacement and commercial roofing in Fort Myers. See our work on Fowler Street and request a free roof survey from Target Roofing.',
   } : undefined
 
   return {
     // Template in layout appends " | Target Roofing"
-    title: repairSnippet?.title ?? `Roofing in ${name}, FL`,
-    description: repairSnippet?.description ?? `Roof repair, storm damage & replacement in ${name}, FL. Licensed, insured, 24/7 emergency dispatch. Call Target Roofing: ${PHONE_DISPLAY}.`,
+    title: citySnippet?.title ?? `Roofing in ${name}, FL`,
+    description: citySnippet?.description ?? `Roof repair, storm damage & replacement in ${name}, FL. Licensed, insured, 24/7 emergency dispatch. Call Target Roofing: ${PHONE_DISPLAY}.`,
     alternates: { canonical: `/locations/${city}` },
     openGraph: {
-      title: repairSnippet ? `${repairSnippet.title} | Target Roofing` : `Roofing in ${name}, FL | Target Roofing`,
-      description: repairSnippet?.description ?? `Fast roof repair, 24/7 storm response, and full re-roofs in ${name}, FL. FL License #CCC1334168. Call ${PHONE_DISPLAY}.`,
+      title: citySnippet ? `${citySnippet.title} | Target Roofing` : `Roofing in ${name}, FL | Target Roofing`,
+      description: citySnippet?.description ?? `Fast roof repair, 24/7 storm response, and full re-roofs in ${name}, FL. FL License #CCC1334168. Call ${PHONE_DISPLAY}.`,
       url: `${BASE_URL}/locations/${city}`,
       images: [
         {
@@ -184,15 +184,21 @@ export default async function CityHubPage({ params }: PageProps) {
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 font-[family-name:var(--font-display)] uppercase">
-              Roofing in <br />
+              {city === 'fort-myers' ? 'Roofing Contractor in' : 'Roofing in'} <br />
               <span className="text-[var(--red)]">{cityName}, FL</span>
             </h1>
 
             <p className="text-lg md:text-xl text-[var(--gray-300)] leading-relaxed max-w-2xl">
-              A leak doesn&apos;t wait for business hours — and neither do we. Target Roofing leads
-              with fast, honest <strong className="text-white">roof repair</strong> in {cityName},
-              backed by 24/7 emergency storm response and the option to re-roof only when it truly
-              makes sense.
+              {city === 'fort-myers' ? (
+                <>We repair and replace roofs for Fort Myers homeowners and businesses. <a href="#roof-survey" className="text-white underline underline-offset-4">Request a free roof survey</a> to review the findings and an itemized estimate.</>
+              ) : (
+                <>
+                  A leak doesn&apos;t wait for business hours — and neither do we. Target Roofing leads
+                  with fast, honest <strong className="text-white">roof repair</strong> in {cityName},
+                  backed by 24/7 emergency storm response and the option to re-roof only when it truly
+                  makes sense.
+                </>
+              )}
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
@@ -229,7 +235,9 @@ export default async function CityHubPage({ params }: PageProps) {
             <a href={PHONE_HREF} className="font-bold underline underline-offset-2 hover:text-white">
               call {PHONE_DISPLAY}
             </a>{' '}
-            for emergency roof repair.
+            for {city === 'fort-myers' ? (
+              <Link href="/roofing-services/emergency-storm-repair" className="underline underline-offset-2">emergency roof repair</Link>
+            ) : 'emergency roof repair'}.
           </span>
         </div>
       </section>
@@ -373,12 +381,15 @@ export default async function CityHubPage({ params }: PageProps) {
       </section>
 
       {/* Lead form */}
-      <section className="bg-[var(--red)] text-white noise-overlay py-16 md:py-24">
+      <section
+        id={city === 'fort-myers' ? 'roof-survey' : undefined}
+        className={`bg-[var(--red)] text-white noise-overlay py-16 md:py-24${city === 'fort-myers' ? ' scroll-mt-32' : ''}`}
+      >
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <InlineLeadForm
             defaultService="repairs"
-            title={`Request a Roof Repair in ${cityName}`}
-            subtitle={`Tell us what's going on with your roof. A Target Roofing technician in a red polo will inspect your ${cityName} property and send a same-day report with clear next steps — repair first, always.`}
+            title={city === 'fort-myers' ? 'Request a Free Roof Survey in Fort Myers' : `Request a Roof Repair in ${cityName}`}
+            subtitle={city === 'fort-myers' ? 'Choose the service you need and describe the roof problem or project. For an active leak, call 239-332-5707.' : `Tell us what's going on with your roof. A Target Roofing technician in a red polo will inspect your ${cityName} property and send a same-day report with clear next steps — repair first, always.`}
             buttonText="Request My Estimate"
             darkTheme={true}
             formId={`lead-${city}`}
