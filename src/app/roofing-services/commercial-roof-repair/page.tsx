@@ -42,13 +42,13 @@ export default function CommercialRoofRepairPage() {
     <div className="bg-[var(--gray-50)] border-b border-[var(--gray-200)]"><div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
       <Breadcrumbs items={[{ name: 'Roofing Services', href: '/roofing-services' }, { name: 'Commercial Roof Repair' }]} />
     </div></div>
-    <section className="bg-[var(--black)] text-white py-16 md:py-20">
+    <section className="bg-[var(--black)] text-white py-8 md:py-20">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
         <div>
           <p className="text-[var(--red-light)] font-bold uppercase tracking-widest mb-4">Businesses · Property Managers · Condominiums &amp; HOAs</p>
           <h1 className="text-4xl md:text-5xl font-bold uppercase font-[family-name:var(--font-display)] leading-tight mb-6">Commercial Roof Repair in Southwest Florida</h1>
-          <p className="text-lg text-[var(--gray-300)] mb-8">Get a clear scope for your building&apos;s roof problem. Target Roofing serves Lee, Collier, Charlotte and Sarasota counties with roof repair services for operating businesses and managed properties.</p>
-          <a href="#lead-form" className="inline-flex min-h-11 px-7 py-4 bg-[var(--red)] font-bold uppercase rounded hover:bg-[var(--red-dark)]">Request a Commercial Repair Evaluation</a>
+          <p className="text-lg text-[var(--gray-300)] mb-5">Get a clear scope for your building&apos;s roof problem. Target Roofing serves Lee, Collier, Charlotte and Sarasota counties with roof repair services for operating businesses and managed properties.</p>
+          <a href="#lead-form" className="inline-flex min-h-11 px-7 py-4 bg-[var(--red)] font-bold uppercase rounded hover:bg-[var(--red-dark)]">Request Roof Repair</a>
           <a href="tel:+12393325707" className="block mt-5 text-white underline underline-offset-4">Call 239-332-5707 for an active leak</a>
           <p className="text-sm text-[var(--gray-400)] mt-3">Confirm current availability and the next step with the team.</p>
         </div>
@@ -92,13 +92,13 @@ export default function CommercialRoofRepairPage() {
       <h2 className="text-3xl font-bold uppercase mb-8 font-[family-name:var(--font-display)]">Commercial roof repair questions</h2>
       <div className="divide-y divide-[var(--gray-200)]">{questions.map(item => <div key={item.q} className="py-6"><h3 className="text-xl font-bold mb-3">{item.q}</h3><p className="text-[var(--gray-600)] leading-relaxed">{item.a}</p></div>)}</div>
     </div></section>
-    <section id="lead-form" className="bg-[var(--red)] py-16 scroll-mt-28"><div className="mx-auto max-w-3xl px-4 sm:px-6">
+    <section id="lead-form" tabIndex={-1} className="bg-[var(--red)] py-6 md:py-16 scroll-mt-32"><div className="mx-auto max-w-3xl px-4 sm:px-6">
       <InlineLeadForm
         defaultService="repairs"
         repairType="commercial"
-        title="Get a Plan for Recurring Roof Leaks"
-        subtitle="Tell us where water gets in and what’s been tried. We’ll investigate the leak, document our findings with photos and prepare a written repair scope for your building or association."
-        buttonText="Request a Commercial Roof Evaluation"
+        title="Request Commercial Roof Repair"
+        subtitle="Tell us what’s happening at your building. We’ll follow up about an evaluation and written repair scope."
+        buttonText="Send Repair Request"
         formId="commercial-repair"
       />
     </div></section>

@@ -260,3 +260,20 @@ test('production-only paid handoff uses the browser event ID and separates ad an
   assert.equal(sent[1][1].utm_content, 'creative_2')
   assert.ok(!JSON.stringify(sent[1]).includes(event.oppref))
 })
+
+test('commercial repair accepts either contact method and preserves estimate routing', async () => {
+  const repair = { ...contact, repairType: 'commercial', lastName: '', phone: '', email: 'qa@example.com', streetAddress: '', zip: '' }
+  for (const input of [repair, { ...repair, phone: '+1 239-555-0100', email: '' }]) {
+    const h = harness()
+    assert.equal((await h.actions.submitContactLead(input)).success, true)
+    assert.deepEqual(h.order, ['save', 'notify'])
+    assert.deepEqual(h.messages[0].to, ['projects@targetroofers.com'])
+    assert.equal(h.inserts[0].record.service, 'repairs')
+    assert.match(h.inserts[0].record.message, /Commercial Roof Repair/)
+  }
+  for (const invalid of [{ firstName: ' ' }, { email: '' }, { email: 'bad' }, { phone: '12' }, { city: ' ' }, { message: ' ' }]) {
+    const h = harness()
+    assert.equal((await h.actions.submitContactLead({ ...repair, ...invalid })).success, false)
+    assert.deepEqual(h.order, [])
+  }
+})
