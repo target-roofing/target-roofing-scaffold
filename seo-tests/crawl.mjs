@@ -32,6 +32,8 @@ for (const city of ['fort-myers', 'naples', 'punta-gorda', 'sarasota']) {
   }
 }
 const repair = await read('/roofing-services/roof-repair')
+assert.deepEqual([...repair.matchAll(/<section id="([^"]+)"/g)].slice(0, 2).map(match => match[1]), ['hero', 'price'])
+assert.ok(repair.includes('id="lead-form"') && repair.includes('href="#request"'))
 assert.ok(repair.includes('id="commercial-repair"'))
 assert.ok(links(repair).includes('/commercial-hoa-roof-maintenance'))
 assert.ok(!repair.includes('often in under two hours'))

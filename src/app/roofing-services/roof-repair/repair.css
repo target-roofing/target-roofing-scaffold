@@ -1,0 +1,1281 @@
+.repairPage {
+  color: #101010;
+  line-height: 1.47;
+  --ink: #101010;
+  font-family: var(--font-source-sans), sans-serif;
+}
+.repairPage .wrap {
+  margin-inline: auto;
+}
+.repairPage section,
+.repairPage #request,
+.repairPage #lead-form,
+.repairPage #reviews,
+.repairPage #commercial-repair {
+  scroll-margin-top: 136px;
+}
+.repairPage h1,
+.repairPage h2,
+.repairPage h3 {
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.repairPage #hero {
+  background: #060606;
+  color: white;
+}
+.repairPage .opening {
+  display: grid;
+  align-items: center;
+}
+.repairPage .opening > *,
+.repairPage .split > *,
+.repairPage .lesson > * {
+  min-width: 0;
+}
+.repairPage #hero h1 span {
+  display: block;
+}
+.repairPage #hero .lead > p {
+  color: #eee;
+}
+.repairPage .movie {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: #141414;
+}
+.repairPage .movie iframe,
+.repairPage .movie a {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.repairPage .movie a svg {
+  background: var(--red);
+  width: 68px;
+  height: 48px;
+  padding: 12px;
+  border-radius: 10px;
+  color: white;
+}
+.repairPage .buttons,
+.repairPage .btn,
+.repairPage .quickreview {
+  display: flex;
+  align-items: center;
+}
+.repairPage .btn,
+.repairPage .quickreview {
+  gap: 8px;
+  font-weight: 700;
+}
+.repairPage .quickreview span {
+  color: #fbbf24;
+}
+.repairPage .btn {
+  display: inline-flex;
+  justify-content: center;
+  border-radius: 4px;
+  font-family: var(--font-poppins), sans-serif;
+  text-transform: uppercase;
+  color: white;
+  background: var(--red);
+  text-align: center;
+  line-height: 1.25;
+}
+.repairPage .btn:hover {
+  background: var(--red-dark);
+}
+.repairPage a svg {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+.repairPage .buttons .line {
+  display: none;
+  background: transparent;
+  border: 1px solid white;
+}
+.repairPage .buttons .line:hover {
+  background: #222;
+}
+.repairPage #lead-form > div {
+  border: 1px solid #444;
+  border-top: 4px solid var(--red);
+}
+.repairPage #lead-form form {
+  display: grid;
+  margin: 0;
+}
+.repairPage #lead-form form > * {
+  margin: 0;
+}
+.repairPage #lead-form form a,
+.repairPage #lead-form label span,
+.repairPage #lead-form form p svg {
+  color: #ff8686;
+}
+.repairPage #lead-form form p:last-child {
+  color: #ccc;
+}
+.repairPage #lead-form form a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.repairPage #lead-form form .grid {
+  min-width: 0;
+}
+.repairPage #lead-form input,
+.repairPage #lead-form select {
+  min-width: 0;
+}
+.repairPage #lead-form form [role='alert'],
+.repairPage #lead-form form [id$='-error'] {
+  font-size: 15px;
+}
+.repairPage #lead-form form [id$='-error'] {
+  color: #ff9090;
+}
+.repairPage #lead-form form input::placeholder {
+  color: #666;
+}
+.repairPage #lead-form form .grid:has(select) > div {
+  grid-column: auto;
+}
+.repairPage #lead-form h2 + p {
+  margin-bottom: 0;
+}
+.repairPage :where(.split, .lesson, .answers) p {
+  color: #404040;
+}
+.repairPage #systems button {
+  font-family: var(--font-source-sans), sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.repairPage button,
+.repairPage summary {
+  cursor: pointer;
+}
+.repairPage summary::-webkit-details-marker {
+  display: none;
+}
+.repairPage .answers a {
+  font-weight: 620;
+  color: #a51616;
+}
+.repairPage .answers a:hover {
+  text-decoration: underline;
+}
+.repairPage .cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.repairPage #dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  background: white;
+  box-shadow: 0 -2px 10px #0002;
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  z-index: 35;
+}
+.repairPage #dock .wrap {
+  justify-content: center;
+}
+.repairPage #dock a:hover:not(.btn) {
+  color: var(--red);
+}
+.repairPage #dock a:nth-child(3) {
+  margin-right: auto;
+}
+.repairPage {
+  font-size: clamp(20px, 1.33vw, 23px);
+}
+.repairPage .wrap {
+  width: min(92%, 1664px);
+}
+.repairPage .opening {
+  grid-template-columns: minmax(0, 1.47fr) minmax(466px, 1fr);
+  gap: 4%;
+  padding-block: clamp(30px, 2.6vw, 52px);
+}
+.repairPage #hero h1 {
+  font-size: clamp(32px, 3.6vw, 67px);
+  line-height: 1.02;
+  letter-spacing: -0.008em;
+  margin: 0 0 17px;
+}
+.repairPage #hero h1 span {
+  color: #ef4949;
+}
+.repairPage #hero .lead > p {
+  font-size: clamp(20px, 1.42vw, 26px);
+  max-width: 62ch;
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+.repairPage .movie {
+  border-radius: 4px;
+}
+.repairPage .buttons {
+  margin-top: 24px;
+  gap: 30px;
+}
+.repairPage .buttons .btn,
+.repairPage .btn {
+  min-height: 56px;
+  padding: 14px 26px;
+  font-size: 18px;
+}
+.repairPage .quickreview {
+  margin: 0;
+  font-size: 19px;
+}
+.repairPage .quickreview span {
+  font-size: 26px;
+}
+.repairPage #lead-form > div {
+  padding: clamp(24px, 2vw, 36px);
+  background: #101010;
+}
+.repairPage #lead-form h2 {
+  font-size: clamp(27px, 2.12vw, 38px);
+  letter-spacing: 0;
+}
+.repairPage #lead-form h2 + p {
+  font-size: clamp(16px, 1.08vw, 19px);
+  margin: 6px 0 19px;
+}
+.repairPage #lead-form form {
+  gap: clamp(13px, 1vw, 18px);
+}
+.repairPage #lead-form form label {
+  font-size: clamp(14px, 0.9vw, 16px);
+  line-height: 1.35;
+  letter-spacing: 0.025em;
+}
+.repairPage #lead-form form input,
+.repairPage #lead-form form select {
+  font-size: clamp(17px, 1.08vw, 20px);
+  height: clamp(48px, 3.08vw, 56px);
+  padding-block: 7px;
+}
+.repairPage #lead-form form .grid:has(select) {
+  grid-template-columns: minmax(154px, 1fr) minmax(0, 2fr);
+}
+.repairPage #lead-form button[type='submit'] {
+  font-size: clamp(16px, 1vw, 19px);
+  min-height: 54px;
+}
+.repairPage #lead-form form p:first-of-type {
+  font-size: 17px;
+}
+.repairPage #lead-form form p {
+  font-size: 14px;
+}
+.repairPage #lead-form form p:last-of-type {
+  max-width: 52ch;
+  margin: auto;
+}
+.repairPage h2 {
+  font-size: clamp(36px, 3vw, 54px);
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+.repairPage .lesson {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  column-gap: 4%;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  padding-block: clamp(60px, 5vw, 100px);
+}
+.repairPage .lessontext {
+  align-self: end;
+}
+.repairPage .lessontext h2 {
+  text-wrap: balance;
+}
+.repairPage .lessontext p {
+  line-height: 1.45;
+  margin: 20px 0 26px;
+  font-size: 1em;
+}
+.repairPage .causes {
+  align-self: start;
+}
+.repairPage .causes button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 12px;
+  border-top: 1px solid #ccc;
+  padding: 18px 0;
+  text-align: left;
+  width: 100%;
+  font-weight: 680;
+  font-size: clamp(22px, 1.54vw, 28px);
+  line-height: 1.26;
+}
+.repairPage .causes button:last-child {
+  border-bottom: 1px solid #ccc;
+}
+.repairPage .causes button:is([aria-pressed='true'], :hover) {
+  color: var(--red);
+}
+.repairPage .causes svg {
+  width: 20px;
+  height: 20px;
+}
+.repairPage .causes button[aria-pressed='true'] svg {
+  visibility: hidden;
+}
+.repairPage .causes small {
+  display: none;
+  grid-column: 1/-1;
+  font-size: clamp(19px, 1.22vw, 22px);
+  margin-top: 8px;
+  color: #464646;
+  line-height: 1.42;
+  font-weight: 400;
+}
+.repairPage .causes [aria-pressed='true'] small {
+  display: block;
+}
+.repairPage #sitework {
+  grid-column: 2;
+  grid-row: 1/3;
+  width: 100%;
+}
+.repairPage #faq {
+  background: #f6f6f6;
+  padding-block: clamp(54px, 4.7vw, 88px);
+}
+.repairPage .answers {
+  width: min(88%, 1130px);
+  margin: auto;
+}
+.repairPage .answers h2 {
+  margin-bottom: 30px;
+}
+.repairPage .answers details {
+  border-bottom: 1px solid #c9c9c9;
+}
+.repairPage .answers details:first-of-type {
+  border-top: 1px solid #c9c9c9;
+}
+.repairPage .answers summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 21px 0;
+  font-size: clamp(22px, 1.64vw, 29px);
+  line-height: 1.34;
+  list-style: none;
+  font-weight: 620;
+}
+.repairPage .answers summary:after {
+  content: '+';
+  font-size: 32px;
+  line-height: 1;
+  color: #a81919;
+  font-weight: 450;
+}
+.repairPage .answers details[open] summary:after {
+  content: '−';
+}
+.repairPage .answers details[open] {
+  padding-bottom: 28px;
+}
+.repairPage .answers details[open] summary,
+.repairPage .answers summary:hover {
+  color: var(--red);
+}
+.repairPage .answers p {
+  margin: 0 0 15px;
+  font-size: 1em;
+  max-width: 76ch;
+}
+.repairPage .answers a,
+.repairPage #notes a,
+.repairPage #systems button {
+  font-size: clamp(19px, 1.22vw, 22px);
+}
+.repairPage #contact,
+.repairPage #reviews {
+  background: #0a0a0a;
+  color: white;
+}
+.repairPage .end {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9%;
+  align-items: center;
+  padding-block: clamp(54px, 4.65vw, 82px);
+}
+.repairPage #reviews blockquote {
+  font-size: clamp(24px, 1.85vw, 34px);
+  line-height: 1.38;
+  font-weight: 520;
+}
+.repairPage #reviews figcaption {
+  margin-top: 20px;
+  font-size: 19px;
+  color: #d2d2d2;
+}
+.repairPage .last p {
+  color: #ddd;
+  font-size: 1em;
+  margin: 14px 0 26px;
+}
+.repairPage .actions,
+.repairPage #dock .wrap,
+.repairPage .actions a,
+.repairPage #dock a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-weight: 680;
+}
+.repairPage .actions,
+.repairPage #dock .wrap {
+  gap: clamp(20px, 2.2vw, 44px);
+}
+.repairPage .actions a:hover,
+.repairPage #reviews a:hover {
+  color: #ff9393;
+}
+.repairPage .actions .btn:hover {
+  color: white;
+}
+.repairPage #dock .btn {
+  min-height: 50px;
+  padding: 10px 22px;
+  font-size: 17px;
+}
+@media (max-width: 1250px) {
+  .repairPage .opening {
+    grid-template-columns: minmax(0, 1.28fr) minmax(412px, 1fr);
+    gap: 3.5%;
+  }
+  .repairPage #hero h1 {
+    font-size: 3.45vw;
+  }
+  .repairPage .buttons {
+    gap: 18px;
+  }
+  .repairPage .buttons .btn,
+  .repairPage .btn {
+    font-size: 16px;
+    padding: 12px 17px;
+  }
+  .repairPage .quickreview {
+    font-size: 17px;
+  }
+  .repairPage #lead-form > div {
+    padding: 23px;
+  }
+  .repairPage #lead-form h2 {
+    font-size: 25px;
+  }
+  .repairPage #lead-form form .grid {
+    gap: 12px;
+  }
+  .repairPage #lead-form form .grid:has(select) {
+    grid-template-columns: 139px minmax(0, 1fr);
+  }
+  .repairPage #lead-form form input,
+  .repairPage #lead-form form select {
+    font-size: 16px;
+    padding-left: 11px;
+  }
+  .repairPage #lead-form form {
+    gap: 12px;
+  }
+  .repairPage #lead-form form label {
+    font-size: 13px;
+  }
+  .repairPage .lesson {
+    grid-template-columns: 35% 1fr;
+  }
+  .repairPage .lessontext p {
+    font-size: 19px;
+    margin: 15px 0 18px;
+  }
+  .repairPage .causes button {
+    padding: 14px 0;
+  }
+  .repairPage .end {
+    gap: 5%;
+  }
+}
+@media (max-width: 1000px) {
+  .repairPage #hero h1 {
+    font-size: 3.13vw;
+  }
+  .repairPage .opening {
+    grid-template-columns: minmax(0, 1fr) 45%;
+  }
+  .repairPage #hero .lead > p {
+    font-size: 19px;
+  }
+  .repairPage .buttons {
+    gap: 10px;
+  }
+  .repairPage .buttons .btn {
+    font-size: 14px;
+    padding: 10px;
+    min-height: 50px;
+  }
+  .repairPage .quickreview {
+    display: none;
+  }
+  .repairPage .buttons .line {
+    display: flex;
+  }
+  .repairPage #lead-form > div {
+    padding: 18px;
+  }
+  .repairPage #lead-form h2 {
+    font-size: 22px;
+  }
+  .repairPage #lead-form h2 + p {
+    margin-bottom: 14px;
+  }
+  .repairPage #lead-form form input,
+  .repairPage #lead-form form select {
+    height: 44px;
+  }
+  .repairPage #lead-form form .grid:has(select) {
+    grid-template-columns: 132px minmax(0, 1fr);
+  }
+  .repairPage #lead-form form label {
+    font-size: 12px;
+  }
+  .repairPage #lead-form form p:first-of-type {
+    font-size: 15px;
+  }
+  .repairPage #lead-form button[type='submit'] {
+    padding: 11px;
+    font-size: 15px;
+  }
+  .repairPage .lesson {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 880px;
+    padding-block: 50px;
+  }
+  .repairPage .lessontext,
+  .repairPage .causes {
+    align-self: stretch;
+  }
+  .repairPage .lessontext p {
+    max-width: 65ch;
+  }
+  .repairPage .causes {
+    margin-top: 20px;
+    order: 3;
+  }
+  .repairPage .end {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .repairPage .last {
+    order: -1;
+  }
+  .repairPage #reviews {
+    border-top: 1px solid #444;
+    padding-top: 32px;
+  }
+}
+@media (max-width: 850px) {
+  .repairPage .wrap {
+    width: min(91%, 705px);
+  }
+  .repairPage .opening {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding-block: 29px;
+  }
+  .repairPage #hero h1 {
+    font-size: min(6.26vw, 48px);
+    margin-bottom: 13px;
+  }
+  .repairPage #hero .lead > p {
+    font-size: clamp(18px, 3vw, 22px);
+    margin: 0 0 18px;
+  }
+  .repairPage .buttons {
+    margin-top: 16px;
+    gap: 12px;
+  }
+  .repairPage .buttons .btn {
+    flex: 1 1 auto;
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+  .repairPage #lead-form > div {
+    padding: 24px;
+  }
+  .repairPage #lead-form h2 {
+    font-size: 26px;
+  }
+  .repairPage #lead-form form {
+    gap: 15px;
+  }
+  .repairPage #lead-form form label {
+    font-size: 14px;
+  }
+  .repairPage #lead-form form input,
+  .repairPage #lead-form form select {
+    height: 49px;
+    font-size: 17px;
+  }
+  .repairPage #lead-form form .grid:has(select) {
+    grid-template-columns: 155px minmax(0, 1fr);
+  }
+  .repairPage #lead-form form p:first-of-type {
+    font-size: 16px;
+  }
+  .repairPage #dock {
+    top: auto;
+    bottom: 0;
+    box-shadow: 0 -2px 10px #0002;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  .repairPage #dock .wrap {
+    justify-content: center;
+    gap: 20px;
+  }
+  .repairPage #dock .btn {
+    flex: 0 1 auto;
+    padding: 10px 15px;
+    font-size: 16px;
+  }
+  .repairPage #dock a {
+    font-size: 18px;
+    gap: 6px;
+  }
+}
+@media (max-width: 639px) {
+  .repairPage #lead-form form .grid:has(select) {
+    grid-template-columns: 1fr;
+  }
+  .repairPage #lead-form form .grid {
+    gap: 15px;
+  }
+  .repairPage #lead-form > div {
+    padding: 19px;
+  }
+  .repairPage #lead-form form label {
+    font-size: 13px;
+  }
+  .repairPage #lead-form button[type='submit'] {
+    font-size: 15px;
+  }
+  .repairPage #lead-form form p:first-of-type {
+    font-size: 15px;
+  }
+  .repairPage #lead-form form p {
+    font-size: 13px;
+  }
+  .repairPage {
+    font-size: 19px;
+  }
+  .repairPage h2 {
+    font-size: clamp(29px, 7.65vw, 39px);
+  }
+  .repairPage #hero h1 {
+    line-height: 1.09;
+    text-wrap: balance;
+    font-size: clamp(29px, 7.76vw, 40px);
+  }
+  .repairPage #hero h1 span {
+    font-size: 0.9em;
+  }
+  .repairPage #hero .lead > p {
+    font-size: 18px;
+    line-height: 1.36;
+  }
+  .repairPage #primary,
+  .repairPage #sitework {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0;
+  }
+  .repairPage .buttons .btn {
+    font-size: 14px;
+    padding: 11px 8px;
+  }
+  .repairPage .buttons .line svg {
+    display: none;
+  }
+  .repairPage .lesson,
+  .repairPage #faq,
+  .repairPage .end {
+    padding-block: 40px;
+  }
+  .repairPage .causes {
+    margin-top: 10px;
+  }
+  .repairPage .causes button {
+    font-size: 21px;
+    padding: 16px 0;
+  }
+  .repairPage .answers {
+    width: 91%;
+  }
+  .repairPage .answers summary {
+    font-size: 21px;
+    padding: 18px 0;
+  }
+  .repairPage .answers h2 {
+    margin-bottom: 21px;
+  }
+  .repairPage .answers a,
+  .repairPage #notes a,
+  .repairPage #systems button {
+    font-size: 18px;
+  }
+  .repairPage .actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 20px;
+  }
+  .repairPage .actions a {
+    justify-content: center;
+    font-size: 20px;
+  }
+  .repairPage .actions .btn {
+    font-size: 17px;
+  }
+  .repairPage #reviews blockquote {
+    font-size: 22px;
+  }
+  .repairPage #reviews figcaption {
+    font-size: 17px;
+  }
+  .repairPage #dock .wrap {
+    gap: 13px;
+    justify-content: space-between;
+  }
+  .repairPage #dock .btn {
+    font-size: 14px;
+    padding: 10px 11px;
+  }
+  .repairPage #dock a {
+    font-size: 16px;
+  }
+}
+@media (max-width: 389px) {
+  .repairPage .buttons .btn,
+  .repairPage #dock .btn {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .repairPage #lead-form form label {
+    font-size: 12px;
+  }
+  .repairPage #lead-form button[type='submit'] {
+    font-size: 13px;
+  }
+  .repairPage #lead-form > div {
+    padding: 16px;
+  }
+  .repairPage #lead-form form .grid {
+    gap: 10px;
+  }
+  .repairPage #dock a {
+    font-size: 15px;
+  }
+  .repairPage #hero h1 span {
+    font-size: 0.82em;
+  }
+}
+
+@media (min-width: 1001px) and (max-width: 1350px) {
+  .repairPage #hero h1 {
+    font-size: 3.32vw;
+  }
+}
+.repairPage #price {
+  background: #f5f5f5;
+}
+.repairPage #repairs {
+  background: #fff;
+}
+.repairPage .split {
+  padding-block: clamp(48px, 4.6vw, 88px);
+}
+
+.repairPage .suggest,
+.repairPage #notes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 680;
+  text-decoration: none;
+  color: #aa1515;
+  line-height: 1.3;
+  min-height: 44px;
+}
+
+.repairPage .suggest:hover,
+.repairPage #notes a:hover,
+.repairPage .cost p a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.repairPage .split p {
+  font-size: 1em;
+  line-height: 1.47;
+  margin-top: 9px;
+}
+.repairPage .causes button:last-of-type {
+  border-bottom: 1px solid #ccc;
+}
+.repairPage .suggest {
+  margin-top: 15px;
+}
+.repairPage #dock .jump {
+  font-size: 17px;
+  font-weight: 560;
+}
+.repairPage .split {
+  display: grid;
+  grid-template-columns: minmax(0, 41fr) minmax(0, 55fr);
+  gap: 0 5%;
+  align-items: center;
+}
+.repairPage #repairs .split {
+  grid-template-columns: minmax(0, 54fr) minmax(0, 42fr);
+  align-items: start;
+}
+.repairPage .guidefilm {
+  grid-area: 1/1/3/2;
+  position: sticky;
+  top: clamp(150px, 21vh, 260px);
+}
+.repairPage #systems {
+  display: block;
+  margin: 18px 0 0;
+}
+.repairPage #systems > div {
+  border-top: 1px solid #c5c5c5;
+  padding: 13px 0 18px;
+}
+.repairPage #systems > div:last-child {
+  padding-bottom: 0;
+}
+.repairPage #systems h3 {
+  line-height: 1.1;
+}
+.repairPage #systems button {
+  font:
+    680 clamp(21px, 1.55vw, 28px)/1.22 var(--font-source-sans),
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: none;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+  min-height: 44px;
+  border: none;
+  text-align: left;
+  border-radius: 0;
+}
+.repairPage #systems button:hover,
+.repairPage #systems button[aria-pressed='true'] {
+  color: var(--red);
+  box-shadow: none;
+  background: none;
+}
+.repairPage #systems button svg {
+  width: 18px;
+}
+.repairPage #systems button[aria-pressed='true'] svg {
+  visibility: hidden;
+}
+.repairPage #systems p {
+  margin-top: 2px;
+  font-size: 0.94em;
+}
+.repairPage #notes {
+  min-height: 0;
+  margin: 16px 0 0;
+}
+.repairPage #notes > div:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+.repairPage #notes a {
+  margin: 0;
+  font-size: clamp(17px, 1.15vw, 22px);
+}
+.repairPage #notes a:first-child {
+  color: #444;
+  font-weight: 500;
+}
+.repairPage .cost h3 {
+  font-size: clamp(22px, 1.6vw, 30px);
+  letter-spacing: 0;
+  margin-top: 25px;
+}
+.repairPage .cost p a {
+  font-weight: 630;
+  color: #a51616;
+}
+.repairPage .cost .btn {
+  margin-top: 26px;
+}
+.repairPage #price .caption {
+  font-size: 0.9em;
+  margin-top: 16px;
+}
+.repairPage #areas {
+  margin-top: 48px;
+}
+.repairPage #areas h2 {
+  font-size: clamp(24px, 2vw, 36px);
+  margin-bottom: 12px;
+}
+.repairPage #areas .cities a {
+  color: #9c1717;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+}
+@media (max-width: 1150px) {
+  .repairPage #dock .jump {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .repairPage .split,
+  .repairPage #repairs .split {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 26px;
+    max-width: 880px;
+  }
+  .repairPage .guidefilm {
+    position: static;
+    order: 1;
+  }
+  .repairPage #systems {
+    order: 2;
+    margin: 0;
+  }
+}
+@media (max-width: 639px) {
+  .repairPage .split {
+    padding-block: 40px;
+  }
+  .repairPage #estimate,
+  .repairPage #material {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0;
+  }
+
+  .repairPage #notes {
+    margin-top: 8px;
+  }
+  .repairPage #price .btn {
+    width: 100%;
+  }
+  .repairPage #areas {
+    margin-top: 34px;
+  }
+}
+@media (max-width: 639px) {
+  .repairPage #hero .lead > p {
+    max-width: 35ch;
+  }
+  .repairPage #lead-form h2 {
+    font-size: clamp(20px, 5.45vw, 27px);
+  }
+}
+
+.repairPage #repairs {
+  background: #f5f5f5;
+}
+.repairPage #faq {
+  background: white;
+}
+.repairPage #lead-form h2 + p {
+  margin-bottom: 0;
+}
+.repairPage #lead-form form .grid:has(select) {
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr);
+}
+.repairPage #dock .wrap {
+  padding-right: 180px;
+}
+body:has(.repairPage) footer > .bg-brand-gradient {
+  display: none;
+}
+@media (max-width: 1150px) {
+  .repairPage #dock .wrap {
+    padding-right: 60px;
+  }
+  body:has(.repairPage #dock) button[aria-label='Chat with Target Roofing'] {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    right: 10px;
+    padding: 11px;
+  }
+}
+@media (max-width: 639px) {
+  .repairPage #lead-form form .grid:has(select) {
+    grid-template-columns: 1fr;
+  }
+  .repairPage .wrap.opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .repairPage .buttons .btn {
+    white-space: nowrap;
+    gap: 5px;
+    min-width: 0;
+  }
+  .repairPage #lead-form button[type='submit'] {
+    padding-inline: 6px;
+  }
+  body:has(.repairPage) button[aria-label='Chat with Target Roofing'] {
+    right: 8px;
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.repairPage) {
+    scroll-behavior: auto;
+  }
+}
+
+.repairPage .movie a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: #141414;
+}
+.repairPage .movie a span {
+  background: #111e;
+  color: white;
+  border-radius: 4px;
+  padding: 7px 12px;
+  font-weight: 650;
+  font-size: 17px;
+}
+.repairPage .btn {
+  font-size: clamp(15px, 1.07vw, 18px);
+}
+.repairPage .buttons .btn {
+  font-size: clamp(15px, 1.07vw, 18px);
+}
+.repairPage #lead-form label span.normal-case {
+  color: #ccc;
+}
+
+@media (max-width: 1150px) {
+  body:has(.repairPage) button[aria-label='Chat with Target Roofing'] span:first-of-type {
+    display: none;
+  }
+  body:has(.repairPage #request:focus-within) button[aria-label='Chat with Target Roofing'] {
+    visibility: hidden;
+  }
+}
+@media (max-width: 1000px) {
+  .repairPage #price .cost {
+    display: contents;
+  }
+  .repairPage #price .split {
+    gap: 0;
+  }
+  .repairPage #price .pricingDetails {
+    order: 4;
+  }
+  .repairPage #price .pricingVideo {
+    order: 3;
+  }
+  .repairPage #price .btn {
+    margin: 20px 0 25px;
+    align-self: start;
+  }
+  .repairPage #price .caption {
+    font-size: 16px;
+    margin-top: 9px;
+  }
+  .repairPage .buttons .btn span {
+    display: none;
+  }
+  .repairPage .buttons .btn {
+    font-size: 14px;
+  }
+}
+@media (max-width: 639px) {
+  .repairPage {
+    font-size: 18px;
+  }
+  .repairPage #hero h1 {
+    font-size: clamp(26px, 7.55vw, 36px);
+    text-wrap: balance;
+    line-height: 1.06;
+    margin-bottom: 11px;
+  }
+  .repairPage #hero h1 span {
+    font-size: 0.88em;
+  }
+  .repairPage #hero .lead > p {
+    font-size: 18px;
+    max-width: 100%;
+    margin-bottom: 16px;
+  }
+  .repairPage .opening {
+    padding: 20px 0 24px;
+    gap: 18px;
+  }
+  .repairPage .buttons {
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .repairPage .buttons .btn {
+    font-size: clamp(12px, 3.45vw, 15px);
+    min-height: 48px;
+    padding: 8px 4px;
+    flex: 1;
+  }
+  .repairPage #lead-form > div {
+    padding: 16px;
+  }
+  .repairPage #lead-form > div > div.mb-6 {
+    margin-bottom: 16px;
+  }
+  .repairPage #lead-form h2 + p {
+    margin-top: 4px;
+  }
+  .repairPage #lead-form h2 + p + p {
+    margin-top: 3px;
+  }
+  .repairPage #lead-form form {
+    gap: 11px;
+  }
+  .repairPage #lead-form form .grid {
+    gap: 10px;
+  }
+  .repairPage #lead-form form .grid:has(#lead-firstName) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .repairPage #lead-form form label {
+    font-size: 12px;
+  }
+  .repairPage #lead-form form input,
+  .repairPage #lead-form form select {
+    font-size: 16px;
+    padding-left: 9px;
+    padding-right: 5px;
+    height: 45px;
+  }
+  .repairPage #lead-form button[type='submit'] {
+    font-size: 14px;
+    letter-spacing: 0.01em;
+  }
+  .repairPage #lead-form form p:first-of-type {
+    font-size: 14px;
+  }
+  .repairPage .lesson,
+  .repairPage .split,
+  .repairPage #faq,
+  .repairPage .end {
+    padding-block: 32px;
+  }
+  .repairPage #dock .wrap {
+    gap: 8px;
+    justify-content: space-between;
+    padding-right: 50px;
+  }
+  .repairPage #dock .btn {
+    gap: 3px;
+    padding: 10px 8px;
+    font-size: 13px;
+    min-height: 46px;
+  }
+  .repairPage #dock a {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .repairPage .dockExtra {
+    display: none;
+  }
+  body:has(.repairPage):not(:has(.repairPage #dock)) button[aria-label='Chat with Target Roofing'] {
+    display: none;
+  }
+}
+@media (min-width: 370px) and (max-width: 639px) {
+  .repairPage #lead-form form .grid:has(#lead-phone) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 359px) {
+  .repairPage #dock .wrap {
+    width: 95%;
+  }
+  .repairPage #dock .btn {
+    font-size: 12px;
+  }
+  .repairPage #dock a {
+    font-size: 14px;
+  }
+  .repairPage #dock svg {
+    display: none;
+  }
+  .repairPage #hero h1 span {
+    font-size: 0.81em;
+  }
+}
+
+@media (max-width: 639px) {
+  .repairPage #lead-form input#lead-email::placeholder {
+    color: transparent;
+  }
+  .repairPage #lead-form form .grid:has(#lead-phone) input {
+    padding-inline: 7px;
+  }
+  .repairPage #price h2 {
+    text-wrap: balance;
+  }
+}
+@media (min-width: 640px) {
+  body:has(.repairPage):not(:has(.repairPage #dock)) button[aria-label='Chat with Target Roofing'] {
+    padding: 12px;
+    right: 8px;
+    bottom: 10px;
+  }
+  body:has(.repairPage):not(:has(.repairPage #dock))
+    button[aria-label='Chat with Target Roofing']
+    span:first-of-type {
+    display: none;
+  }
+}
