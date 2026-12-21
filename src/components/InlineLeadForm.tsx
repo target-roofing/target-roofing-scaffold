@@ -4,7 +4,7 @@ import { useState, type FormEvent } from 'react'
 import Image from 'next/image'
 import { Send, CheckCircle, Phone } from 'lucide-react'
 import { submitContactLead } from '@/app/actions'
-import { trackLead, attributionSummary } from '@/lib/tracking'
+import { trackLead, attributionSummary, getAttribution } from '@/lib/tracking'
 
 interface InlineLeadFormProps {
   defaultService?: string
@@ -14,6 +14,7 @@ interface InlineLeadFormProps {
   darkTheme?: boolean
   formId?: string
   headingLevel?: 2 | 3
+  repairType?: 'commercial' | 'residential'
 }
 
 export default function InlineLeadForm({
@@ -24,6 +25,7 @@ export default function InlineLeadForm({
   darkTheme = false,
   formId = 'lead',
   headingLevel = 3,
+  repairType,
 }: InlineLeadFormProps) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
   const [form, setForm] = useState({
@@ -65,7 +67,10 @@ export default function InlineLeadForm({
     setNotificationFailed(false)
 
     try {
-      const res = await submitContactLead({ ...form, attribution: attributionSummary(), source: 'estimate' })
+      const res = await submitContactLead({
+        ...form, attribution: attributionSummary(), source: 'estimate',
+        ...(repairType ? { repairType, repairAd: getAttribution() } : {}),
+      })
       if (res.success) {
         trackLead(res.leadId, { form_id: formId, service: form.service })
         setNotificationFailed('notified' in res && res.notified === false)
@@ -85,7 +90,7 @@ export default function InlineLeadForm({
         setErrors(res.errors || {})
         setError(res.error || 'Please correct the highlighted fields.')
       }
-    } catch (err) {
+    } catch {
       setError('A connection error occurred. Please try again later.')
     } finally {
       setLoading(false)
@@ -150,6 +155,11 @@ export default function InlineLeadForm({
         <p className={`text-sm mt-1 leading-relaxed ${subtextClass}`}>
           {subtitle}
         </p>
+        {repairType && (
+          <p className={`mt-3 text-sm font-semibold ${textClass}`}>
+            Active leak? <a href="tel:+12393325707" className="underline underline-offset-4">Call 239-332-5707</a>
+          </p>
+        )}
       </div>
 
       <form onSubmit={handleSubmit} className="relative z-10 space-y-4" noValidate>

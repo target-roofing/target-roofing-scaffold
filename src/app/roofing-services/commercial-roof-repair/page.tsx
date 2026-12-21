@@ -93,7 +93,14 @@ export default function CommercialRoofRepairPage() {
       <div className="divide-y divide-[var(--gray-200)]">{questions.map(item => <div key={item.q} className="py-6"><h3 className="text-xl font-bold mb-3">{item.q}</h3><p className="text-[var(--gray-600)] leading-relaxed">{item.a}</p></div>)}</div>
     </div></section>
     <section id="lead-form" className="bg-[var(--red)] py-16 scroll-mt-28"><div className="mx-auto max-w-3xl px-4 sm:px-6">
-      <InlineLeadForm defaultService="repairs" title="Request a Commercial Roof Repair Evaluation" subtitle="Describe the property, affected areas and access needs. Our team will follow up to discuss the next step." buttonText="Submit Commercial Repair Request" formId="commercial-repair" />
+      <InlineLeadForm
+        defaultService="repairs"
+        repairType="commercial"
+        title="Get a Plan for Recurring Roof Leaks"
+        subtitle="Tell us where water gets in and what’s been tried. We’ll investigate the leak, document our findings with photos and prepare a written repair scope for your building or association."
+        buttonText="Request a Commercial Roof Evaluation"
+        formId="commercial-repair"
+      />
     </div></section>
   </>
 }

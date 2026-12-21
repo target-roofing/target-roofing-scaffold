@@ -729,9 +729,10 @@ export default function RoofRepairPage() {
           <AnimateIn animation="scale">
             <InlineLeadForm
               defaultService="repairs"
-              title="Request a Free Repair Survey"
-              subtitle="Tell us where the roof is leaking and our team will trace the source, document the damage, and send an itemized repair estimate. For active leaks, call 239-332-5707 directly."
-              buttonText="Request My Repair Survey"
+              repairType="residential"
+              title="Find the Leak Before You Replace the Roof"
+              subtitle="Request a free roof survey. We’ll trace the leak, show you photos of what we find and explain your repair options with an itemized estimate."
+              buttonText="Request My Free Roof Survey"
               darkTheme={true}
             />
           </AnimateIn>

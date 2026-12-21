@@ -26,6 +26,8 @@ function loadActions() {
       setAdminSession: async () => {},
       clearAdminSession: async () => {},
     },
+    'next/server': { after() { throw Error('Unexpected delivery') } },
+    '@/lib/repair-ads': { repairSource() {}, reportRepair() { throw Error('Unexpected delivery') } },
     '@/lib/notify': { sendNotification: async () => ({ sent: true }), recipientList: () => [] },
   }
   const actionModule = { exports: {} }

@@ -28,7 +28,7 @@ export const UTM_KEYS = [
 ] as const
 
 type UtmKey = (typeof UTM_KEYS)[number]
-export type Attribution = Partial<Record<UtmKey | 'oai_click_id' | 'landing_page' | 'referrer', string>>
+export type Attribution = Partial<Record<UtmKey | 'campaign_id' | 'ad_group_id' | 'oai_click_id' | 'landing_page' | 'referrer', string>>
 
 const STORAGE_KEY = 'tr_attribution'
 
@@ -42,9 +42,17 @@ export function captureAttribution(): void {
       const v = params.get(k)
       if (v) found[k] = v.slice(0, 200)
     }
-    // OpenAI ad click identifier — param name confirmed against Casey's setup code.
-    const oai = params.get('oai_click_id') || params.get('oaiclid') || params.get('utm_id')
-    if (oai) found.oai_click_id = oai.slice(0, 200)
+    for (const key of ['campaign_id', 'ad_group_id'] as const) {
+      const id = params.get(key)
+      if (id && /^[a-zA-Z0-9_-]{1,160}$/.test(id)) found[key] = id
+    }
+    // Accept the native reference and the aliases used by older Target ads.
+    // utm_id is a campaign identifier. Never treat it as a click reference.
+    const oai = params.get('oppref') || params.get('oai_click_id') || params.get('oaiclid')
+    const optedOut = typeof navigator !== 'undefined' && (
+      (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl || navigator.doNotTrack === '1'
+    )
+    if (!optedOut && oai && oai !== 'preview_mock' && /^[A-Za-z0-9._~+/=-]{1,4096}$/.test(oai)) found.oai_click_id = oai
 
     const existing = getAttribution()
     if (UTM_KEYS.some(key => existing?.[key]) || existing?.oai_click_id) return
@@ -86,7 +94,9 @@ export function attributionSummary(): string {
   if (a.utm_campaign) parts.push(`campaign=${a.utm_campaign}`)
   if (a.utm_content) parts.push(`content=${a.utm_content}`)
   if (a.utm_term) parts.push(`term=${a.utm_term}`)
-  if (a.oai_click_id) parts.push(`oai_click_id=${a.oai_click_id}`)
+  if (a.campaign_id) parts.push(`campaign_id=${a.campaign_id}`)
+  if (a.ad_group_id) parts.push(`ad_group_id=${a.ad_group_id}`)
+  if (a.oai_click_id) parts.push('OpenAI click reference present')
   if (a.referrer) parts.push(`referrer=${a.referrer}`)
   return parts.join(' | ')
 }
@@ -105,7 +115,7 @@ export function attributionSummary(): string {
 
 // Campaign labels only. Never send inquiry text, names, email, address or raw referrer URLs.
 const GA_PARAM_KEYS = ['form_id', 'service', 'phone_number', 'lead_id']
-const GA_CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const
+const GA_CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
 function fireGa(event: string, params: Record<string, unknown>): void {
   try {
     const safe: Record<string, string> = {}

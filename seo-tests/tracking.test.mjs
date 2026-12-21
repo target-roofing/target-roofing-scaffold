@@ -13,7 +13,8 @@ function load(storageBlocked = false) {
   const window = { location: { pathname: '/roofing-services/roof-replacement', search: '?utm_source=search&utm_campaign=roof-replacement' }, gtag: (...args) => calls.push(['ga', ...args]), oaiq: (...args) => calls.push(['ads', ...args]) }
   const source = fs.readFileSync('src/lib/tracking.ts', 'utf8')
   vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText,
-    { module, exports: module.exports, window, sessionStorage, URLSearchParams, document: { referrer: 'https://example.com/' }, crypto: { randomUUID: () => 'test-event' }, Date, Math })
+    { module, exports: module.exports, window, sessionStorage, URLSearchParams, document: { referrer: 'https://example.com/' }, crypto: { randomUUID: () => 'test-event' }, Date, Math,
+      require(name) { assert.equal(name, './meta-pixel'); return { trackMeta() {} } } })
   return { ...module.exports, calls, values, window }
 }
 
@@ -63,4 +64,26 @@ test('saved inquiry attribution includes the original landing page after interna
   captureAttribution()
   assert.match(attributionSummary(), /landing_page=\/roofing-services\/roof-replacement/)
   assert.match(attributionSummary(), /source=search/)
+})
+
+test('native and aliased OpenAI references remain intact without leaking into the lead summary', () => {
+  for (const key of ['oppref', 'oai_click_id']) {
+    const { window, captureAttribution, attributionSummary, getAttribution } = load()
+    const ref = 'test-' + 'A'.repeat(320) + '=='
+    window.location.search = '?utm_source=chatgpt&utm_medium=cpc&utm_campaign=swfl_commercial_repair&campaign_id=cmp_1&ad_group_id=ag_2&utm_term=commercial&utm_content=ad_3&' + key + '=' + encodeURIComponent(ref)
+    captureAttribution()
+    assert.equal(getAttribution().oai_click_id, ref)
+    const text = attributionSummary()
+    for (const item of ['source=chatgpt', 'campaign_id=cmp_1', 'ad_group_id=ag_2', 'content=ad_3', 'term=commercial']) assert.ok(text.includes(item))
+    assert.ok(!text.includes('test-'))
+  }
+})
+
+test('preview placeholders and unrelated campaign IDs never count as paid clicks', () => {
+  for (const q of ['?oppref=preview_mock', '?utm_id=other', '?oai_click_id={oppref}']) {
+    const { window, captureAttribution, getAttribution } = load()
+    window.location.search = q
+    captureAttribution()
+    assert.equal(getAttribution().oai_click_id, undefined)
+  }
 })
