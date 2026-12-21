@@ -49,7 +49,7 @@ const WHY_CITY: Record<CitySlug, string> = {
   'southwest-florida':
     'From Sarasota down to Naples, Southwest Florida takes the brunt of Gulf storms every hurricane season. We keep repair crews staged across all five counties, so a wind-lifted shingle or a fresh leak gets handled before the next afternoon downpour turns it into a ceiling stain.',
   'fort-myers':
-    'Fort Myers roofs fight salt air off the Caloosahatchee, blistering summer UV, and the wind loads Hurricane Ian proved are real. A surprising number of our re-roofs here start as a single repair call — a downtown flat-roof seam or a leaking valley out in McGregor — that we catch early.',
+    'Our headquarters is at 7011 Nalle Grade Rd in North Fort Myers. For a home along McGregor Boulevard, tell us which room gets wet and whether the leak follows wind-driven rain. For a River District business, include the suite number and who can arrange roof access.',
   'cape-coral':
     'With more than 400 miles of canals, Cape Coral roofs live in salt spray that chews through fasteners and flashing faster than inland homes. A quick repair on a lifted ridge cap or a corroded pipe boot is often all it takes to add years before a full replacement is ever needed.',
   'bonita-springs':
@@ -189,13 +189,19 @@ export default async function CityHubPage({ params }: PageProps) {
             </h1>
 
             <p className="text-lg md:text-xl text-[var(--gray-300)] leading-relaxed max-w-2xl">
-              A leak doesn&apos;t wait for business hours — and neither do we. Target Roofing leads
-              with fast, honest <strong className="text-white">roof repair</strong> in {cityName},
-              backed by 24/7 emergency storm response and the option to re-roof only when it truly
-              makes sense.
+              {city === 'fort-myers' ? (
+                <>Target Roofing serves homes and businesses in Fort Myers and North Fort Myers.
+                  We trace leaks and repair tile, shingle, metal and flat roofs. For water coming
+                  in now, call our 24/7 emergency line.</>
+              ) : (
+                <>A leak doesn&apos;t wait for business hours — and neither do we. Target Roofing leads
+                  with fast, honest <strong className="text-white">roof repair</strong> in {cityName},
+                  backed by 24/7 emergency storm response and the option to re-roof only when it truly
+                  makes sense.</>
+              )}
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <div className={`mt-8 flex flex-col sm:flex-row gap-3${city === 'fort-myers' ? ' sm:flex-wrap' : ''}`}>
               <a
                 href={PHONE_HREF}
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[var(--red)] text-white text-sm font-bold uppercase tracking-wider rounded hover:bg-[var(--red-dark)] transition-colors shadow-lg font-[family-name:var(--font-display)]"
@@ -203,11 +209,19 @@ export default async function CityHubPage({ params }: PageProps) {
                 <Phone className="h-4 w-4" />
                 Call {PHONE_DISPLAY}
               </a>
+              {city === 'fort-myers' && (
+                <a
+                  href="#request-repair"
+                  className="inline-flex items-center justify-center rounded bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[var(--black)] hover:bg-[var(--gray-100)] font-[family-name:var(--font-display)]"
+                >
+                  Request a roof repair
+                </a>
+              )}
               <Link
                 href={`/locations/${city}/roof-repair`}
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/25 text-white text-sm font-bold uppercase tracking-wider rounded hover:border-[var(--red)] hover:text-[var(--red)] transition-colors font-[family-name:var(--font-display)]"
               >
-                {cityName} Roof Repair
+                {city === 'fort-myers' ? 'Fort Myers repair services' : `${cityName} Roof Repair`}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -267,6 +281,7 @@ export default async function CityHubPage({ params }: PageProps) {
                     </h3>
                     <p className="text-sm text-[var(--gray-600)] mt-0.5">
                       {cityData.county} — ZIP codes {cityData.zipRange}.
+                      {city === 'fort-myers' && ' We also serve North Fort Myers, including 33917.'}
                     </p>
                   </div>
                 </div>
@@ -373,12 +388,14 @@ export default async function CityHubPage({ params }: PageProps) {
       </section>
 
       {/* Lead form */}
-      <section className="bg-[var(--red)] text-white noise-overlay py-16 md:py-24">
+      <section id={city === 'fort-myers' ? 'request-repair' : undefined} className={`bg-[var(--red)] text-white noise-overlay py-16 md:py-24${city === 'fort-myers' ? ' scroll-mt-24' : ''}`}>
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <InlineLeadForm
             defaultService="repairs"
             title={`Request a Roof Repair in ${cityName}`}
-            subtitle={`Tell us what's going on with your roof. A Target Roofing technician in a red polo will inspect your ${cityName} property and send a same-day report with clear next steps — repair first, always.`}
+            subtitle={city === 'fort-myers'
+              ? 'Include your Fort Myers or North Fort Myers property address, where you see damage and whether water is coming in now.'
+              : `Tell us what's going on with your roof. A Target Roofing technician in a red polo will inspect your ${cityName} property and send a same-day report with clear next steps — repair first, always.`}
             buttonText="Request My Estimate"
             darkTheme={true}
             formId={`lead-${city}`}
