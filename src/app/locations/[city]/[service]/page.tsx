@@ -35,6 +35,76 @@ export const dynamicParams = false
 
 const PHONE_DISPLAY = '239-332-5707'
 const PHONE_HREF = 'tel:+12393325707'
+const COMMERCIAL_REPAIR = '/roofing-services/commercial-roof-repair#lead-form'
+// Match the service area published on the commercial repair page.
+const COMMERCIAL_REPAIR_COUNTIES = new Set(['Lee County', 'Collier County', 'Charlotte County', 'Sarasota County'])
+
+const LEAK_CHECKS: Record<CitySlug, { question: string; check: string }> = {
+  'southwest-florida': {
+    question: 'Does the leak start with the rain or hours later?',
+    check: 'Tell us when the first drops appear and when they stop. We compare that pattern with the roof slope, drainage and any places where water can collect.',
+  },
+  'fort-myers': {
+    question: 'Does the stain follow a roof valley?',
+    check: 'On a tile roof in McGregor, water can run down the valley before it reaches the ceiling. We check the tile edges and the waterproof layer beneath them, then trace the path back to the opening.',
+  },
+  'cape-coral': {
+    question: 'Does it leak only when the wind shifts?',
+    check: 'Tell us which side of the house gets wet and whether the leak reaches the garage. On canal properties we check exposed fasteners for corrosion and look for openings around vents and roof joints.',
+  },
+  'bonita-springs': {
+    question: 'Are several units getting wet after the same storm?',
+    check: 'For a condo near the Imperial River, mark the affected units on a floor plan. We compare their locations with low spots, drains and membrane seams to see whether the leaks share a source.',
+  },
+  sanibel: {
+    question: 'Did the leak begin after strong coastal winds?',
+    check: 'On an exposed island roof, a tile can shift without breaking. We check how the tiles are secured and whether wind or salt exposure has damaged the fasteners or the layer below.',
+  },
+  naples: {
+    question: 'Is the stain near a skylight or a tile valley?',
+    check: 'On a Naples tile roof, resetting a slipped tile may leave a tear underneath. We follow the moisture path and inspect the flashing and underlayment before recommending which tiles need to come up.',
+  },
+  'punta-gorda': {
+    question: 'Is water coming in along the roof edge?',
+    check: 'On a Charlotte Harbor property, wind can lift an edge or loosen a metal panel. We check the edge flashing, panel seams and fasteners above the wet area for a path inside.',
+  },
+  'port-charlotte': {
+    question: 'Does water show up where two roofs meet?',
+    check: 'If a lanai or carport meets the main roof, tell us which side gets wet first. We check the flashing at the joint and look for standing water on the lower roof before recommending a patch.',
+  },
+  sarasota: {
+    question: 'Does the ceiling stay wet after the rain stops?',
+    check: 'On a downtown flat roof, water can collect near a drain and reach an open seam. We compare the stain with the drainage path and check nearby equipment mounts for gaps.',
+  },
+  arcadia: {
+    question: 'Is the leak below a metal ridge or a row of screws?',
+    check: 'Tell us which building is leaking and where the drip falls inside. On a barn or workshop we check loose ridge caps, lifted panel edges and worn fastener washers along that line.',
+  },
+}
+
+function RepairVisit({ city }: { city: CitySlug }) {
+  const { question, check } = LEAK_CHECKS[city]
+  return (
+    <section className="mx-auto grid max-w-7xl gap-6 px-4 py-9 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-14">
+      <div>
+        <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--red)]">Finding the leak</p>
+        <h2 className="text-2xl font-bold leading-tight sm:text-3xl">{question}</h2>
+        <p className="mt-3 leading-relaxed text-[var(--gray-700)]">{check}</p>
+      </div>
+      <div className="border-l-4 border-[var(--red)] pl-5">
+        <h3 className="text-xl font-bold">What happens during your survey?</h3>
+        <p className="mt-2 leading-relaxed text-[var(--gray-700)]">
+          If the entry point is unclear, one technician can test a small area with water while another checks inside for drips.
+          We show you photos and explain the proposed repair in an itemized estimate.
+        </p>
+        <h3 className="mt-4 text-xl font-bold">What affects the price?</h3>
+        <p className="mt-2 leading-relaxed text-[var(--gray-700)]">
+          The survey is free. Access, materials and the amount of wet decking we find affect the repair cost. Ask which items have a fixed price and which are billed by the hour plus materials.
+        </p>
+      </div>
+    </section>
+  )
+}
 
 /**
  * Curated geographic adjacency for the "nearby cities" internal-link block.
@@ -443,19 +513,16 @@ export default async function LocationPage({ params }: PageProps) {
     return name.includes(cleanCity)
   })
 
-  // Fallback to a service-appropriate list of projects if fewer than 4 local ones are found.
-  let displayProjects = localProjects
-  let isFallbackProjects = false
-  if (localProjects.length < 4 && city !== 'cape-coral' && city !== 'fort-myers') {
-    isFallbackProjects = true
+  // A building category alone cannot establish that Target repaired its roof.
+  const needsPortfolioFallback = localProjects.length < 4 && city !== 'cape-coral' && city !== 'fort-myers'
+  const isFallbackProjects = needsPortfolioFallback && service !== 'roof-repair'
+  let displayProjects = needsPortfolioFallback ? [] : localProjects
+  if (isFallbackProjects) {
     let serviceCategories: string[] = []
     if (service === 'commercial-roofing') {
       serviceCategories = ['Office', 'Retail', 'Warehouses', 'Government', 'Healthcare', 'High Rises', 'Hospitality', 'Schools', 'Theaters']
-    } else if (service === 'roof-replacement') {
-      serviceCategories = ['Condos/HOA', 'Country Clubs', 'RV Parks', 'Churches']
     } else {
-      // Roof repair leans residential / community rather than commercial.
-      serviceCategories = ['Condos/HOA', 'Country Clubs', 'RV Parks', 'Churches', 'Schools']
+      serviceCategories = ['Condos/HOA', 'Country Clubs', 'RV Parks', 'Churches']
     }
 
     const categoryMatchedProjects = projectsData.filter((project) =>
@@ -472,6 +539,13 @@ export default async function LocationPage({ params }: PageProps) {
   }
 
   const isRepair = service === 'roof-repair'
+  const regionalCommercial = service === 'commercial-roofing' && citySlug === 'southwest-florida'
+  const commercialChoice = regionalCommercial ||
+    (service === 'commercial-roofing' && COMMERCIAL_REPAIR_COUNTIES.has(cityData.county))
+  const commercialLabel = regionalCommercial
+    ? 'Commercial roof repair in Lee, Collier, Charlotte and Sarasota counties'
+    : 'Commercial roof repair'
+  const earlyActions = isRepair || commercialChoice
 
   // Sibling services within the SAME city (repair <-> replacement <-> commercial).
   const siblingServices = SERVICES.filter((s) => s !== service)
@@ -543,8 +617,28 @@ export default async function LocationPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
+      {/* Keep the delayed chat launcher clear of the mobile actions and survey. */}
+      {earlyActions && (
+        <style>{`
+          @media (width < 64rem) {
+            header nav a[href="/"] img { max-width: calc(100vw - 10rem); }
+            button[aria-label="Chat with Target Roofing"] {
+              top: 4rem;
+              bottom: auto;
+              right: 4.75rem;
+              width: 3rem;
+              height: 3rem;
+              padding: 0;
+              justify-content: center;
+            }
+            button[aria-label="Chat with Target Roofing"] span:first-of-type { display: none; }
+          }
+          ${isRepair ? '@media (width >= 64rem) { button[aria-label="Chat with Target Roofing"] { left: 1.5rem; right: auto; } }' : ''}
+        `}</style>
+      )}
+
       {/* Hero Section */}
-      <section className="relative bg-[var(--black)] text-white overflow-hidden noise-overlay py-20 md:py-28">
+      <section className={`relative bg-[var(--black)] text-white overflow-hidden noise-overlay ${earlyActions ? 'py-5 lg:py-10' : 'py-20 md:py-28'}`}>
         <RoofSchematic className="text-white/[0.04] z-0" />
         <div className="absolute inset-0 opacity-[0.04]">
           <div className="absolute top-0 right-0 w-[600px] h-[600px] border-r-2 border-white/20 transform rotate-12 translate-x-1/2 -translate-y-1/4" />
@@ -558,57 +652,107 @@ export default async function LocationPage({ params }: PageProps) {
               { name: cityData.name, href: `/locations/${city}` },
               { name: serviceData.title },
             ]}
-            className="mb-8 [&_*]:text-white/75 [&_a:hover]:text-[var(--red)]"
+            className={earlyActions ? 'mb-4 [&_*]:text-white/75 [&_a:hover]:text-white' : 'mb-8 [&_*]:text-white/75 [&_a:hover]:text-[var(--red)]'}
           />
 
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="h-px w-12 bg-[var(--red)]" />
-              <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--red)] font-[family-name:var(--font-display)]">
-                Target Roofing Locations
-              </span>
+          {earlyActions ? (
+            <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-14">
+              <div className="min-w-0">
+                <h1 className="text-3xl font-bold leading-tight uppercase sm:text-5xl xl:text-6xl">
+                  {serviceData.title} in <span className="block">{cityData.name}, FL</span>
+                </h1>
+                <p className="mt-3 max-w-xl text-base text-white/90 sm:text-lg">
+                  {isRepair
+                    ? 'Water coming in now? Call and tell us where you see it and when it started. We trace the leak and give you a written repair estimate.'
+                    : regionalCommercial
+                      ? 'Commercial and HOA repairs in Lee, Collier, Charlotte and Sarasota counties.'
+                      : 'For a leak at a business, condo or HOA, tell us which rooms are wet and who can arrange roof access.'}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3 text-center text-sm font-bold uppercase">
+                  <a href={PHONE_HREF} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded bg-[var(--red)] px-4 py-3 hover:bg-[var(--red-dark)] sm:w-auto">
+                    <Phone aria-hidden="true" className="size-4" /> Call {PHONE_DISPLAY}
+                  </a>
+                  <a href={isRepair ? '#free-survey' : COMMERCIAL_REPAIR} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded border border-white px-3 py-3 hover:bg-white/10 sm:w-auto">
+                    {isRepair ? 'Request a roof repair estimate' : regionalCommercial ? 'Request roof repair' : 'Request commercial roof repair'}
+                    <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                  </a>
+                </div>
+                {commercialChoice && (
+                  <a href="#free-survey" className="mt-3 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+                    Request a new roof survey
+                  </a>
+                )}
+              </div>
+              {isRepair ? (
+                <div id="free-survey" tabIndex={-1} className="min-w-0 scroll-mt-36 [&>div]:p-4 [&_form]:space-y-3 [&_form_.grid]:gap-2
+                  [&_form_input]:px-2 [&_form_select]:px-2 [&_form_.grid:has([name=firstName])]:grid-cols-2
+                  min-[380px]:[&_form_.grid:has([name=phone])]:grid-cols-2
+                  [&_form_.grid:has(select)]:grid-cols-1 [&_form_.grid:has(select)>div]:col-span-1">
+                  <InlineLeadForm
+                    defaultService={serviceData.defaultService}
+                    title="Free roof repair survey"
+                    subtitle={`Tell us where you see water in ${cityData.name} and when it started.`}
+                    buttonText="Request my free survey"
+                    darkTheme
+                  />
+                </div>
+              ) : (
+                <div className="border-l-4 border-[var(--red)] bg-white/5 p-5 sm:p-7">
+                  <h2 className="text-xl font-bold">What to expect at your building</h2>
+                  <p className="mt-3 leading-relaxed text-white/90">
+                    We compare the leak location with roof seams, drains and equipment curbs. We’ll discuss access around tenants and explain what a localized repair would cover.
+                  </p>
+                  <a className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4" href="/resources/property-manager-roof-leak-checklist.pdf">
+                    Property manager leak checklist (PDF)
+                  </a>
+                </div>
+              )}
             </div>
+          ) : (
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="h-px w-12 bg-[var(--red)]" />
+                <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--red)] font-[family-name:var(--font-display)]">
+                  Target Roofing Locations
+                </span>
+              </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 font-[family-name:var(--font-display)] uppercase">
-              {serviceData.title} in <br />
-              <span className="text-[var(--red)]">{cityData.name}, FL</span>
-            </h1>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 font-[family-name:var(--font-display)] uppercase">
+                {serviceData.title} in <br />
+                <span className="text-[var(--red)]">{cityData.name}, FL</span>
+              </h1>
 
-            <p className="text-lg md:text-xl text-white font-semibold leading-relaxed max-w-2xl mb-4">
-              {content.heroLead}
-            </p>
-
-            <p className="text-base md:text-lg text-[var(--gray-300)] leading-relaxed max-w-2xl">
-              {content.cityDescription}
-            </p>
-
-            {isRepair && (
-              <p className="mt-6 text-lg font-bold text-white bg-[var(--red)]/90 inline-block px-4 py-2 rounded">
-                Roof leaking? Call {PHONE_DISPLAY} — 24/7 emergency repair in {cityData.name}.
+              <p className="text-lg md:text-xl text-white font-semibold leading-relaxed max-w-2xl mb-4">
+                {content.heroLead}
               </p>
-            )}
 
-            {/* Above-the-fold click-to-call + survey CTAs */}
-            <div className="mt-8 flex flex-col sm:flex-row gap-4">
-              <a
-                href={PHONE_HREF}
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[var(--red)] text-white text-base font-bold uppercase tracking-wider rounded hover:bg-[var(--red-dark)] transition-colors shadow-lg font-[family-name:var(--font-display)]"
-              >
-                <Phone className="h-5 w-5" />
-                Call {PHONE_DISPLAY}
-              </a>
-              <a
-                href="#free-survey"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 border border-white/25 text-white text-base font-bold uppercase tracking-wider rounded hover:bg-white/20 transition-colors font-[family-name:var(--font-display)]"
-              >
-                Get a Free Survey
-                <ArrowRight className="h-5 w-5" />
-              </a>
+              <p className="text-base md:text-lg text-[var(--gray-300)] leading-relaxed max-w-2xl">
+                {content.cityDescription}
+              </p>
+
+              {/* Above-the-fold click-to-call + survey CTAs */}
+              <div className="mt-8 flex flex-col sm:flex-row gap-4">
+                <a
+                  href={PHONE_HREF}
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[var(--red)] text-white text-base font-bold uppercase tracking-wider rounded hover:bg-[var(--red-dark)] transition-colors shadow-lg font-[family-name:var(--font-display)]"
+                >
+                  <Phone className="h-5 w-5" />
+                  Call {PHONE_DISPLAY}
+                </a>
+                <a
+                  href="#free-survey"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 border border-white/25 text-white text-base font-bold uppercase tracking-wider rounded hover:bg-white/20 transition-colors font-[family-name:var(--font-display)]"
+                >
+                  Get a Free Survey
+                  <ArrowRight className="h-5 w-5" />
+                </a>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
+      {isRepair && <RepairVisit city={citySlug} />}
       <LocalRoofPlanning city={citySlug} service={serviceSlug} />
 
       {/* Localized Details Section */}
@@ -631,6 +775,7 @@ export default async function LocationPage({ params }: PageProps) {
                   {content.description}
                 </p>
               </div>
+              {earlyActions && <p className="text-[var(--gray-600)] leading-relaxed">{content.cityDescription}</p>}
               <div className="pt-4 grid sm:grid-cols-2 gap-6">
                 <div className="p-5 bg-[var(--gray-50)] border border-[var(--gray-200)] rounded-lg">
                   <h4 className="font-bold text-[var(--black)] font-[family-name:var(--font-display)] uppercase mb-2">
@@ -777,46 +922,47 @@ export default async function LocationPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Dynamic Projects Portfolio Section */}
-      <section className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-12 text-center">
-            <h2 className="text-3xl font-bold text-[var(--black)] uppercase font-[family-name:var(--font-display)]">
-              {isFallbackProjects ? `Featured Portfolio Projects` : `Portfolio Projects in ${cityData.name}`}
-            </h2>
-            <div className="mt-2 h-1 w-16 bg-[var(--red)] mx-auto" />
-            <p className="mt-4 text-[var(--gray-500)] max-w-xl mx-auto">
-              {isFallbackProjects
-                ? `Take a look at some of our premium projects completed within this service category across Southwest Florida.`
-                : `Explore properties from our ${cityData.name} portfolio across all roofing services.`}
-            </p>
-          </div>
+      {displayProjects.length > 0 && (
+        <section className="bg-white py-16 md:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-12 text-center">
+              <h2 className="text-3xl font-bold text-[var(--black)] uppercase font-[family-name:var(--font-display)]">
+                {isFallbackProjects ? `Featured Portfolio Projects` : `Portfolio Projects in ${cityData.name}`}
+              </h2>
+              <div className="mt-2 h-1 w-16 bg-[var(--red)] mx-auto" />
+              <p className="mt-4 text-[var(--gray-500)] max-w-xl mx-auto">
+                {isFallbackProjects
+                  ? `Take a look at some of our premium projects completed within this service category across Southwest Florida.`
+                  : `Explore properties from our ${cityData.name} portfolio across all roofing services.`}
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {displayProjects.map((project) => (
-              <div
-                key={project.name}
-                className="bg-[var(--gray-50)] rounded-lg shadow-sm border border-[var(--gray-200)] p-6 hover:shadow-lg transition-all hover:border-[var(--red)] relative overflow-hidden group"
-              >
-                <div className="absolute top-0 left-0 w-2 h-full bg-[var(--red)] opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="flex flex-wrap gap-1 mb-3">
-                  {project.categories.map((cat) => (
-                    <span
-                      key={cat}
-                      className="bg-white text-[var(--gray-500)] text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[var(--gray-200)]"
-                    >
-                      {cat}
-                    </span>
-                  ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {displayProjects.map((project) => (
+                <div
+                  key={project.name}
+                  className="bg-[var(--gray-50)] rounded-lg shadow-sm border border-[var(--gray-200)] p-6 hover:shadow-lg transition-all hover:border-[var(--red)] relative overflow-hidden group"
+                >
+                  <div className="absolute top-0 left-0 w-2 h-full bg-[var(--red)] opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="flex flex-wrap gap-1 mb-3">
+                    {project.categories.map((cat) => (
+                      <span
+                        key={cat}
+                        className="bg-white text-[var(--gray-500)] text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[var(--gray-200)]"
+                      >
+                        {cat}
+                      </span>
+                    ))}
+                  </div>
+                  <h4 className="text-base font-bold text-[var(--black)] font-[family-name:var(--font-display)] uppercase tracking-wide">
+                    {project.name}
+                  </h4>
                 </div>
-                <h4 className="text-base font-bold text-[var(--black)] font-[family-name:var(--font-display)] uppercase tracking-wide">
-                  {project.name}
-                </h4>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Dynamic Testimonials Section */}
       <section className="bg-[var(--gray-50)] py-16 md:py-24">
@@ -961,11 +1107,11 @@ export default async function LocationPage({ params }: PageProps) {
                 ))}
                 <li>
                   <Link
-                    href="/roofing-services/roof-repair"
+                    href={commercialChoice ? COMMERCIAL_REPAIR : '/roofing-services/roof-repair'}
                     className="inline-flex items-center gap-2 text-[var(--gray-700)] hover:text-[var(--red)] font-semibold transition-colors"
                   >
                     <CheckCircle className="h-4 w-4 text-[var(--red)] flex-shrink-0" />
-                    All Roof Repair Services
+                    {commercialChoice ? commercialLabel : 'All Roof Repair Services'}
                   </Link>
                 </li>
               </ul>
@@ -1008,11 +1154,11 @@ export default async function LocationPage({ params }: PageProps) {
                 </li>
                 <li>
                   <Link
-                    href="/contact"
+                    href={isRepair ? '#free-survey' : '/contact'}
                     className="inline-flex items-center gap-2 text-[var(--gray-700)] hover:text-[var(--red)] font-semibold transition-colors"
                   >
                     <ArrowRight className="h-4 w-4 text-[var(--red)] flex-shrink-0" />
-                    Contact us for a free survey
+                    {isRepair ? 'Request a roof repair estimate' : 'Contact us for a free survey'}
                   </Link>
                 </li>
                 <li>
@@ -1030,18 +1176,19 @@ export default async function LocationPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Inline Lead Capture Form */}
-      <section id="free-survey" className="bg-[var(--red)] text-white noise-overlay py-20 md:py-28 scroll-mt-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <InlineLeadForm
-            defaultService={serviceData.defaultService}
-            title={`Get a Free ${serviceData.title} Survey`}
-            subtitle={`Fill out the form below to schedule a detailed roof survey for your property in ${cityData.name}, FL. Our technicians in red Target Roofing polos will inspect your roof and provide a comprehensive report. Prefer to talk? Call ${PHONE_DISPLAY}.`}
-            buttonText={`Submit Estimate Request`}
-            darkTheme={true}
-          />
-        </div>
-      </section>
+      {!isRepair && (
+        <section id="free-survey" className="bg-[var(--red)] text-white noise-overlay py-20 md:py-28 scroll-mt-24">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <InlineLeadForm
+              defaultService={serviceData.defaultService}
+              title={commercialChoice ? 'Request a new commercial roof survey' : `Get a Free ${serviceData.title} Survey`}
+              subtitle={`Fill out the form below to schedule a detailed roof survey for your property in ${cityData.name}, FL. Our technicians in red Target Roofing polos will inspect your roof and provide a comprehensive report. Prefer to talk? Call ${PHONE_DISPLAY}.`}
+              buttonText={`Submit Estimate Request`}
+              darkTheme={true}
+            />
+          </div>
+        </section>
+      )}
     </>
   )
 }
