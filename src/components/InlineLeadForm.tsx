@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Image from 'next/image'
 import { Send, CheckCircle, Phone } from 'lucide-react'
 import { submitContactLead } from '@/app/actions'
@@ -27,6 +27,8 @@ export default function InlineLeadForm({
   headingLevel = 3,
   repairType,
 }: InlineLeadFormProps) {
+  const commercial = repairType === 'commercial'
+  const pending = useRef(false)
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
   const [form, setForm] = useState({
     firstName: '',
@@ -45,10 +47,24 @@ export default function InlineLeadForm({
   const [notificationFailed, setNotificationFailed] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const formRef = useRef<HTMLFormElement>(null)
+  const confirmation = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!commercial || loading || (!error && !success)) return
+    const target = success ? confirmation.current :
+      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]') ??
+      formRef.current?.querySelector<HTMLElement>('[role="alert"]')
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView({ block: 'center', behavior: 'instant' })
+  }, [commercial, loading, error, success])
+
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+    if (commercial && e.target.name === 'email' && !form.phone) {
+      setErrors(prev => ({ ...prev, phone: '' }))
+    }
     if (errors[e.target.name]) {
       setErrors((prev) => {
         const next = { ...prev }
@@ -60,6 +76,8 @@ export default function InlineLeadForm({
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
+    if (pending.current) return
+    pending.current = true
     setLoading(true)
     setError(null)
     setErrors({})
@@ -67,12 +85,19 @@ export default function InlineLeadForm({
     setNotificationFailed(false)
 
     try {
+      const [firstName, ...rest] = form.firstName.trim().split(/\s+/)
       const res = await submitContactLead({
-        ...form, attribution: attributionSummary(), source: 'estimate',
+        ...form,
+        ...(commercial ? { firstName, lastName: rest.join(' ') } : {}),
+        attribution: attributionSummary(), source: 'estimate',
         ...(repairType ? { repairType, repairAd: getAttribution() } : {}),
       })
       if (res.success) {
-        trackLead(res.leadId, { form_id: formId, service: form.service })
+        try {
+          trackLead(res.leadId, { form_id: formId, service: form.service })
+        } catch {
+          // Analytics failure must never invite a second submission.
+        }
         setNotificationFailed('notified' in res && res.notified === false)
         setSuccess(true)
         setForm({
@@ -93,6 +118,7 @@ export default function InlineLeadForm({
     } catch {
       setError('A connection error occurred. Please try again later.')
     } finally {
+      pending.current = false
       setLoading(false)
     }
   }
@@ -114,9 +140,31 @@ export default function InlineLeadForm({
     'aria-required': required || undefined,
   })
 
+  function repairField(name: 'firstName' | 'phone' | 'email' | 'city' | 'message', label: string, autoComplete: string) {
+    const id = formId + '-' + name
+    const required = name !== 'phone' && name !== 'email'
+    const props = {
+      id, name, value: form[name], autoComplete, required, onChange: handleChange,
+      className: inputClass(name), ...ariaProps(name, required),
+    }
+    return (
+      <div>
+        <label htmlFor={id} className="block text-sm font-semibold mb-1">
+          {label}{required && ' (required)'}
+        </label>
+        {name === 'message'
+          ? <textarea {...props} rows={3} placeholder="Example: Water drips near the lobby after rain." />
+          : <input {...props} type={name === 'phone' ? 'tel' : name === 'email' ? 'email' : 'text'} />}
+        {errors[name] && <p id={id + '-error'} className="mt-1 text-sm font-medium text-red-700">{errors[name]}</p>}
+      </div>
+    )
+  }
+
   if (success) {
     return (
       <div
+        ref={confirmation}
+        tabIndex={-1}
         role="status"
         aria-live="polite"
         className={`rounded-lg p-8 text-center border-t-4 border-[var(--red)] ${bgClass}`}
@@ -162,13 +210,23 @@ export default function InlineLeadForm({
         )}
       </div>
 
-      <form onSubmit={handleSubmit} className="relative z-10 space-y-4" noValidate>
+      <form ref={formRef} onSubmit={handleSubmit} className="relative z-10 space-y-4" noValidate>
         {error && (
-          <div role="alert" className="p-3.5 bg-red-50 border-l-4 border-red-500 rounded text-red-700 text-xs font-semibold">
+          <div tabIndex={-1} role="alert" className="p-3.5 bg-red-50 border-l-4 border-red-500 rounded text-red-700 text-xs font-semibold">
             {error}
           </div>
         )}
 
+        {commercial ? <>
+          {repairField('firstName', 'Your name', 'name')}
+          <fieldset className="grid gap-3 sm:grid-cols-2">
+            <legend className="mb-2 text-sm font-semibold">Phone or email (at least one required)</legend>
+            {repairField('phone', 'Phone', 'tel')}
+            {repairField('email', 'Email', 'email')}
+          </fieldset>
+          {repairField('city', 'Property city', 'address-level2')}
+          {repairField('message', 'Briefly describe the roof problem', 'off')}
+        </> : <>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor={`${formId}-firstName`} className={`block text-xs font-semibold mb-1 uppercase tracking-wider font-[family-name:var(--font-display)] ${labelClass}`}>
@@ -380,6 +438,8 @@ export default function InlineLeadForm({
             )}
           </div>
         </div>
+
+        </>}
 
         <button
           type="submit"

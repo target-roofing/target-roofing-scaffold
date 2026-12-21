@@ -171,18 +171,29 @@ export async function submitContactLead(formData: {
 }) {
   const errors: Record<string, string> = {}
 
-  if (!formData.firstName || formData.firstName.trim().length < 2) {
+  const commercial = formData.repairType === 'commercial'
+  if (commercial) {
+    formData = { ...formData, service: 'repairs', source: 'estimate',
+      phone: (formData.phone || '').trim().replace(/^\+?1[ .-]?(?=\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$)/, ''),
+      email: (formData.email || '').trim() }
+  }
+
+  const name = commercial ? [formData.firstName, formData.lastName].join('').trim() : formData.firstName?.trim()
+  if (!name || name.length < 2) {
     errors.firstName = 'First Name is required and must be at least 2 characters.'
   }
-  if (!formData.lastName || formData.lastName.trim().length < 2) {
+  if (!commercial && (!formData.lastName || formData.lastName.trim().length < 2)) {
     errors.lastName = 'Last Name is required and must be at least 2 characters.'
   }
 
   const phoneRegex = /^\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$/
-  if (!formData.phone || !phoneRegex.test(formData.phone.trim())) {
+  if (commercial && !formData.phone) {
+    if (!formData.email) errors.phone = 'Enter a phone number or email address.'
+  } else if (!formData.phone || !phoneRegex.test(formData.phone.trim())) {
     errors.phone = 'A valid phone number is required (e.g., 239-332-5707).'
   }
 
+  if (commercial && errors.firstName) errors.firstName = 'Enter your name (at least two characters).'
   if (!formData.city || !formData.city.trim()) {
     errors.city = 'City is required.'
   }
@@ -218,7 +229,7 @@ export async function submitContactLead(formData: {
     : formData.message
 
   const source = formData.service === 'free-estimate' ? 'estimate' : formData.source || 'estimate'
-  const formName = source === 'contact-page' ? 'Contact Us' : 'Free Estimate'
+  const formName = commercial ? 'Commercial Roof Repair' : source === 'contact-page' ? 'Contact Us' : 'Free Estimate'
   const { repairType, repairAd, ...fields } = formData
   const ad = repairSource(repairType, repairAd)
   const channel = ad ? '\nReported channel: ChatGPT Ads | ' + ad.placement + ' repair' : ''
