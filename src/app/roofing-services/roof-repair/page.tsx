@@ -26,7 +26,7 @@ import { CITIES, CITY_MAP } from '@/lib/locations'
 export const metadata: Metadata = {
   title: 'Roof Repair in Fort Myers & SW Florida',
   description:
-    'Roof repair and leak evaluation for Southwest Florida homes, businesses and HOAs. Discuss storm damage, repair options and current availability. Call 239-332-5707.',
+    'Need roof leak repair in Fort Myers, Cape Coral or Naples? We repair tile, shingle, metal and flat roofs for homes and businesses. Request a repair estimate.',
   alternates: { canonical: '/roofing-services/roof-repair' },
   keywords: [
     'roof repair',
@@ -173,19 +173,18 @@ export default function RoofRepairPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-[var(--black)]/90 via-[var(--black)]/70 to-[var(--black)]/50" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 md:py-20">
           <div className="max-w-3xl">
-            <p className="text-[var(--red)] font-semibold uppercase tracking-widest text-sm mb-4 font-[family-name:var(--font-display)]">
-              Leak Fixes &amp; Storm Repair
+            <p className="text-[var(--red-light)] font-semibold uppercase tracking-widest text-sm mb-3 font-[family-name:var(--font-display)]">
+              Homes &amp; Commercial Buildings
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-[family-name:var(--font-display)] leading-tight uppercase">
-              Roof Repair
+              Roof Repair in Southwest Florida
             </h1>
             <p className="text-lg md:text-xl text-[var(--gray-300)] leading-relaxed mb-8 max-w-2xl">
-              Target Roofing evaluates roof leaks, storm damage and failing
-              flashing across Southwest Florida. Discuss the roof condition,
-              repair scope, current availability and written warranty terms
-              with our team.
+              We trace leaks and repair tile, shingle, metal and flat roofs in
+              Fort Myers, Cape Coral, Naples and surrounding communities.
+              For an active leak, call to check availability.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a
@@ -197,10 +196,18 @@ export default function RoofRepairPage() {
               </a>
               <a
                 href="#lead-form"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 border-2 border-white text-white font-bold uppercase tracking-wide rounded hover:bg-white/10 transition-colors text-sm"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3.5 border-2 border-white text-white font-bold uppercase tracking-wide rounded hover:bg-white/10 transition-colors text-sm"
               >
                 <FileText className="h-4 w-4" />
-                Get a Free Repair Survey
+                Free Residential Roof Survey
+              </a>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-x-6 font-semibold underline-offset-4">
+              <Link href="/roofing-services/commercial-roof-repair#lead-form" className="inline-flex items-center min-h-11 underline">
+                Request commercial roof repair
+              </Link>
+              <a href="#repair-areas" className="inline-flex items-center min-h-11 underline">
+                Find roof repair by city
               </a>
             </div>
           </div>
@@ -253,42 +260,35 @@ export default function RoofRepairPage() {
                   </span>
                 </div>
                 <h2 className="text-3xl md:text-4xl font-bold text-[var(--black)] mb-6">
-                  We Fix Roofs Before We Sell Them
+                  Roof Leak Repair for Your Home or Business
                 </h2>
               </AnimateIn>
 
               <AnimateIn animation="fade-up" delay={100}>
                 <div className="red-accent-left mb-8">
                   <p className="text-lg text-[var(--gray-600)] leading-relaxed">
-                    Most roofing companies want to sell you a new roof on the
-                    first visit. We do it backward, on purpose. A repair is the
-                    fastest way to stop water from destroying your ceilings,
-                    insulation, and drywall - and it is the honest first step
-                    for a roof that still has years of life left in it.
+                    A ceiling stain after heavy rain, a slipped tile or a missing
+                    shingle can point to different problems. Tell us where you
+                    see water and whether it happens every time it rains or
+                    only when the wind blows from one direction.
                   </p>
                 </div>
               </AnimateIn>
 
               <AnimateIn animation="fade-up" delay={200}>
                 <p className="text-[var(--gray-600)] leading-relaxed mb-6">
-                  When a repair genuinely will not hold, we tell you that too,
-                  with photos and a straight explanation of why. That is how a
-                  leaky-shingle call in Fort Myers becomes a customer who trusts
-                  us with the full re-roof three years later. A repair earns the
-                  relationship; the replacement follows when the roof actually
-                  needs it, not before.
+                  On a tile roof, we check the underlayment beneath damaged
+                  tiles. On a flat roof, we look for split seams and gaps around
+                  rooftop equipment. A photo of the affected area inside and a
+                  record of past repairs can help us narrow down where to look.
                 </p>
               </AnimateIn>
 
               <AnimateIn animation="fade-up" delay={300}>
                 <p className="text-[var(--gray-600)] leading-relaxed">
-                  Target Roofing has repaired roofs across Lee, Collier,
-                  Charlotte, Sarasota, and DeSoto counties for more than 30
-                  years. Every technician who climbs your ladder is a direct,
-                  background-checked Target Roofing employee in a red polo -
-                  never a day-labor subcontractor. We repair asphalt shingle,
-                  tile, metal, TPO, PVC, modified bitumen, and built-up roofs,
-                  so we can diagnose the leak no matter what is over your head.
+                  We show you what we find with photos and explain which
+                  areas need work. Ask for an itemized estimate covering the
+                  materials, labor and any limits on the proposed repair.
                 </p>
               </AnimateIn>
             </div>
@@ -330,7 +330,7 @@ export default function RoofRepairPage() {
               <AnimateIn animation="fade-up" delay={200}>
                 <div className="bg-[var(--gray-50)] rounded-lg p-6 border border-[var(--gray-200)] shadow-sm">
                   <h4 className="font-bold text-[var(--black)] mb-4 font-[family-name:var(--font-display)] uppercase tracking-wide text-sm">
-                    Leaks We Repair Every Week
+                    Common Roof Leak Sources
                   </h4>
                   <ul className="space-y-3">
                     {[
@@ -378,27 +378,21 @@ export default function RoofRepairPage() {
                   </span>
                 </div>
                 <h2 className="text-3xl md:text-4xl font-bold text-[var(--black)] mb-6">
-                  Finding the Leak Is 90% of the Repair
+                  How We Find the Source of a Roof Leak
                 </h2>
               </AnimateIn>
               <AnimateIn animation="fade-up" delay={100}>
                 <p className="text-[var(--gray-600)] leading-relaxed mb-6">
-                  Water rarely enters where it drips. It travels along the
-                  underside of the deck, down the rafters, and across the ceiling
-                  joists before it finally shows up as a stain three feet from the
-                  actual breach. Patch the stain and the roof keeps leaking. Trace
-                  it to the source and the repair holds.
+                  Water can follow the roof deck or rafters before it drips
+                  through the ceiling. We compare the location of the stain
+                  inside with the slope of the roof and nearby openings outside.
                 </p>
               </AnimateIn>
               <AnimateIn animation="fade-up" delay={200}>
                 <p className="text-[var(--gray-600)] leading-relaxed mb-6">
-                  Our technicians map interior staining, inspect every flashing,
-                  penetration, and fastener on the exterior, and - on flat
-                  commercial roofs - run infrared moisture scans that reveal wet
-                  insulation invisible from the surface. In Southwest Florida the
-                  usual culprits are cracked pipe boots, failed sealant around
-                  rooftop equipment, wind-lifted shingles, corroded valley metal,
-                  and tile that shifted and tore the underlayment.
+                  We check flashing, pipe boots and fasteners for gaps. On a
+                  flat commercial roof, an infrared scan can help identify areas
+                  that need closer inspection for wet insulation.
                 </p>
               </AnimateIn>
               <AnimateIn animation="fade-up" delay={300}>
@@ -421,15 +415,13 @@ export default function RoofRepairPage() {
           <div className="text-center mb-14">
             <AnimateIn animation="fade-up">
               <h2 className="text-3xl md:text-4xl font-bold text-[var(--black)] mb-6">
-                Repair for Every Roof We Build
+                Roof Repairs by Material
               </h2>
             </AnimateIn>
             <AnimateIn animation="fade-up" delay={100}>
               <p className="text-[var(--gray-600)] leading-relaxed text-lg max-w-3xl mx-auto">
-                A tile leak and a flat-roof leak fail for completely different
-                reasons. Because we install every one of these systems, we know
-                exactly where each type breaks down and how to make the repair
-                last.
+                The repair depends on the roof covering and the condition of
+                the layers underneath. Here’s what we check on each system.
               </p>
             </AnimateIn>
           </div>
@@ -619,7 +611,7 @@ export default function RoofRepairPage() {
           <div className="bg-[var(--gray-50)] border-t-4 border-[var(--red)] p-8">
             <h3 className="text-2xl font-bold uppercase mb-5 font-[family-name:var(--font-display)]">Choose the next step from the findings</h3>
             <ul className="list-disc pl-5 space-y-4 text-[var(--gray-600)]"><li>An isolated defect may need a targeted repair.</li><li>Recurring water entry or deterioration across the assembly needs a broader condition review.</li><li>A maintenance plan can organize inspections and documented follow-up after the repair.</li><li>Compare replacement when the repair scope or remaining condition no longer supports a practical repair.</li></ul>
-            <div className="mt-7 flex flex-col gap-4"><Link href="/roofing-services/commercial-roof-repair" className="text-[var(--red)] font-bold underline underline-offset-4">Commercial repair scope and occupied-building planning</Link><Link href="/roofing-services/tpo-pvc-membrane-roofing" className="text-[var(--red)] font-bold underline underline-offset-4">TPO &amp; PVC roof systems</Link><Link href="/commercial-hoa-roof-maintenance" className="text-[var(--red)] font-bold underline underline-offset-4">Commercial &amp; HOA maintenance</Link><Link href="/roofing-services/roof-replacement" className="text-[var(--red)] font-bold underline underline-offset-4">Repair versus replacement planning</Link><a href="#lead-form" className="text-[var(--red)] font-bold underline underline-offset-4">Request a roof repair evaluation</a></div>
+            <div className="mt-7 flex flex-col gap-4"><Link href="/roofing-services/commercial-roof-repair" className="text-[var(--red)] font-bold underline underline-offset-4">Commercial repair scope and occupied-building planning</Link><Link href="/roofing-services/tpo-pvc-membrane-roofing" className="text-[var(--red)] font-bold underline underline-offset-4">TPO &amp; PVC roof systems</Link><Link href="/commercial-hoa-roof-maintenance" className="text-[var(--red)] font-bold underline underline-offset-4">Commercial &amp; HOA maintenance</Link><Link href="/roofing-services/roof-replacement" className="text-[var(--red)] font-bold underline underline-offset-4">Repair versus replacement planning</Link><Link href="/roofing-services/commercial-roof-repair#lead-form" className="text-[var(--red)] font-bold underline underline-offset-4">Request commercial roof repair</Link></div>
           </div>
         </div>
       </section>
@@ -659,7 +651,7 @@ export default function RoofRepairPage() {
       </section>
 
       {/* ==================== ROOF REPAIR BY CITY ==================== */}
-      <section className="bg-white py-20 md:py-28">
+      <section id="repair-areas" tabIndex={-1} className="bg-white py-20 md:py-28 scroll-mt-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <AnimateIn animation="fade-up">
