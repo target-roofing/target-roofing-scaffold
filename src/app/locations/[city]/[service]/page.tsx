@@ -92,7 +92,7 @@ const CITY_CONTENT: Record<CitySlug, CityContent> = {
       'Newer construction with modern building codes',
     ],
     repairDetail:
-      'With more than 400 miles of saltwater canals, Cape Coral roofs corrode from the fasteners up. The leaks we chase most here are rusted-through nail heads, dried and cracked sealant at penetrations, salt-driven corrosion on metal roofs, and slipped tile after summer squall lines. Hurricane Ian punished exposed roofs across the SW and SE Cape in 2022. We work every corner of the city, from Pelican to Palmetto-Pine, across ZIP codes 33904 through 33993.',
+      'If water appears near a vent during wind-driven rain, the flashing or pipe boot may be leaking. If a tile has slipped, the underlayment beneath it may also be damaged. We trace the water back to its entry point and explain which parts need repair before you approve the work.',
   },
   'bonita-springs': {
     description:
@@ -304,18 +304,38 @@ function getLocalizedContent(city: CitySlug, service: ServiceSlug) {
   const regulations = cityData.reg
   const cityContent = CITY_CONTENT[city]
 
+  const capeRepair = city === 'cape-coral' && service === 'roof-repair'
+  const faqs = getServiceFaqs(service, cityName, county, regulations)
+  if (capeRepair) {
+    // City of Cape Coral, Roofing Various – Residential, January 2026, p. 2
+    // https://www.capecoral.gov/Documents/Document%20Hub/Permit%20Document%20Center/Guidelines/Roofing/REROOF%20GUIDELINES%20RESIDENTIAL.pdf
+    faqs.unshift({
+      q: 'What inspections does Cape Coral list for a home roof repair?',
+      a: 'Cape Coral’s residential roofing guide lists a Roof Final inspection for surface-only repairs. If the work goes below the surface, the city lists the same inspections as for a full re-roof. That does not mean you need a new roof. Ask whether your estimate includes underlayment or decking work and confirm the inspection schedule with the city.',
+    })
+  }
   const copy = getServiceCopy(service, cityName, county, regulations, cityContent.repairDetail)
 
   return {
     heading: `${serviceTitle} in ${cityName}, FL`,
-    heroLead: copy.heroLead,
+    heroLead: capeRepair
+      ? 'We find and repair leaks on tile, shingle, metal and flat roofs in Cape Coral.'
+      : copy.heroLead,
     h2: copy.h2,
-    description: copy.body,
-    cityDescription: cityContent.description,
-    highlights: cityContent.highlights,
+    description: capeRepair ? cityContent.repairDetail : copy.body,
+    cityDescription: capeRepair
+      ? 'For a repair estimate, tell us where you see water, when it started and whether it’s still leaking.'
+      : cityContent.description,
+    highlights: capeRepair
+      ? [
+          'Wind can lift shingles or shift tiles without leaving an obvious opening.',
+          'On Cape Coral roofs exposed to salt spray, fasteners and flashing can corrode.',
+          'On flat roofs, a leak near a drain can start at a membrane seam farther away.',
+        ]
+      : cityContent.highlights,
     county,
     regulations,
-    faqs: getServiceFaqs(service, cityName, county, regulations),
+    faqs,
   }
 }
 
@@ -358,7 +378,9 @@ export async function generateMetadata({ params }: PageProps) {
   const serviceTitle = serviceData.title
 
   const canonical = `https://targetroofers.com/locations/${city}/${service}`
-  const metaDescription = metaDescriptionFor(service, cityTitle)
+  const metaDescription = city === 'cape-coral' && service === 'roof-repair'
+    ? `Cape Coral roof repair for leaks, slipped tiles and wind damage. Request a free roof survey or call ${PHONE_DISPLAY} for 24/7 emergency repairs.`
+    : metaDescriptionFor(service, cityTitle)
   const ogTitle = `${serviceTitle} in ${cityTitle}, FL | Target Roofing`
 
   return {
@@ -601,7 +623,7 @@ export default async function LocationPage({ params }: PageProps) {
                 href="#free-survey"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 border border-white/25 text-white text-base font-bold uppercase tracking-wider rounded hover:bg-white/20 transition-colors font-[family-name:var(--font-display)]"
               >
-                Get a Free Survey
+                {city === 'cape-coral' && isRepair ? 'Free Repair Survey' : 'Get a Free Survey'}
                 <ArrowRight className="h-5 w-5" />
               </a>
             </div>
