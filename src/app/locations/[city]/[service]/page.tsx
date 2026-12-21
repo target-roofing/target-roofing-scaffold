@@ -305,6 +305,15 @@ function getLocalizedContent(city: CitySlug, service: ServiceSlug) {
   const cityContent = CITY_CONTENT[city]
 
   const capeRepair = city === 'cape-coral' && service === 'roof-repair'
+  const faqs = getServiceFaqs(service, cityName, county, regulations)
+  if (capeRepair) {
+    // City of Cape Coral, Roofing Various – Residential, January 2026, p. 2
+    // https://www.capecoral.gov/Documents/Document%20Hub/Permit%20Document%20Center/Guidelines/Roofing/REROOF%20GUIDELINES%20RESIDENTIAL.pdf
+    faqs.unshift({
+      q: 'What inspections does Cape Coral list for a home roof repair?',
+      a: 'Cape Coral’s residential roofing guide lists a Roof Final inspection for surface-only repairs. If the work goes below the surface, the city lists the same inspections as for a full re-roof. That does not mean you need a new roof. Ask whether your estimate includes underlayment or decking work and confirm the inspection schedule with the city.',
+    })
+  }
   const copy = getServiceCopy(service, cityName, county, regulations, cityContent.repairDetail)
 
   return {
@@ -320,13 +329,13 @@ function getLocalizedContent(city: CitySlug, service: ServiceSlug) {
     highlights: capeRepair
       ? [
           'Wind can lift shingles or shift tiles without leaving an obvious opening.',
-          'Water can travel along the roof deck before it reaches your ceiling.',
+          'On Cape Coral roofs exposed to salt spray, fasteners and flashing can corrode.',
           'On flat roofs, a leak near a drain can start at a membrane seam farther away.',
         ]
       : cityContent.highlights,
     county,
     regulations,
-    faqs: getServiceFaqs(service, cityName, county, regulations),
+    faqs,
   }
 }
 
