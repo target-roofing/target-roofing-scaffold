@@ -31,6 +31,8 @@ function harness({ env = {}, saveError = null, missingRow = false, mailSent = tr
   const notify = load('src/lib/notify.ts', { 'server-only': {}, nodemailer: {} })
   const staff = load('src/lib/intake-staff.ts', { 'server-only': {} })
   const mocks = {
+    'next/server': { after() { throw Error('Unexpected external delivery') } },
+    '@/lib/repair-ads': load('src/lib/repair-ads.ts', { 'server-only': {} }),
     '@/lib/supabase': { supabase: { from(table) {
       return {
         insert(record) {
@@ -216,4 +218,45 @@ test('missing credentials, rejected sends, and timeouts return an explicit notif
   const timeout = smtpHarness(() => new Promise(() => {}), { timeoutNow: true })
   assert.equal((await timeout.notify.sendNotification(notice)).sent, false)
   assert.deepEqual(timeout.cleared, [1])
+})
+
+const repairAd = {
+  utm_source: 'chatgpt', utm_medium: 'cpc', utm_campaign: 'swfl_commercial_repair',
+  utm_content: 'creative_2', utm_term: 'commercial', campaign_id: 'campaign_7', ad_group_id: 'group_1',
+  oai_click_id: 'sample_click_reference',
+}
+
+test('saved repair identifies the channel without exposing the raw click ID in email or storage', async () => {
+  const h = harness()
+  const result = await h.actions.submitContactLead({ ...contact, repairType: 'commercial', repairAd, attribution: 'source=chatgpt | content=creative_2' })
+  assert.equal(result.success, true)
+  assert.deepEqual(h.order, ['save', 'notify'])
+  assert.match(h.inserts[0].record.message, /Reported channel: ChatGPT Ads \| commercial repair/)
+  assert.ok(!JSON.stringify([h.messages, h.inserts]).includes(repairAd.oai_click_id))
+})
+
+test('production-only paid handoff uses the browser event ID and separates ad and CRM data', async () => {
+  const sent = []
+  const env = { VERCEL_ENV: 'preview', OPENAI_ADS_CONVERSION_KEY: 'mock', PROLINE_CHATGPT_WEB_LEADS_URL: 'https://example.invalid/test' }
+  const m = load('src/lib/repair-ads.ts', { 'server-only': {} }, {
+    process: { env }, AbortSignal,
+    fetch: async (url, options) => { sent.push([url, JSON.parse(options.body)]); return { ok: true } },
+  })
+  assert.equal(m.repairSource('commercial', { ...repairAd, utm_medium: 'organic' }), undefined)
+  const tags = m.repairSource('commercial', repairAd)
+  await m.reportRepair('one', tags, contact)
+  assert.equal(sent.length, 0)
+  env.VERCEL_ENV = 'production'
+  await m.reportRepair('one', { ...tags, oppref: undefined }, contact)
+  assert.equal(sent.length, 0)
+  await m.reportRepair('one', tags, contact)
+  assert.equal(sent.length, 2)
+  const event = sent[0][1].events[0]
+  assert.equal(event.id, 'tr-lead-one')
+  assert.equal(event.type, 'lead_created')
+  assert.equal(event.oppref, repairAd.oai_click_id)
+  for (const key of ['email','phone','firstName','streetAddress','message']) assert.ok(!JSON.stringify(event).includes(contact[key]))
+  assert.equal(sent[1][1].phone, contact.phone)
+  assert.equal(sent[1][1].utm_content, 'creative_2')
+  assert.ok(!JSON.stringify(sent[1]).includes(event.oppref))
 })

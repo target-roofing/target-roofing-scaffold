@@ -1,6 +1,9 @@
 'use server'
 
 import { supabase } from '@/lib/supabase'
+import { after } from 'next/server'
+import { repairSource, reportRepair } from '@/lib/repair-ads'
+import type { Attribution } from '@/lib/tracking'
 import { setAdminSession, clearAdminSession, requireAdmin } from '@/lib/ops/session'
 import { sendNotification, recipientList, type NotifyField } from '@/lib/notify'
 
@@ -159,7 +162,9 @@ export async function submitContactLead(formData: {
   zip: string
   service: string
   message: string
-  /** Ad attribution (UTMs + OpenAI click id), captured client-side. Stored with the lead. */
+  repairType?: 'residential' | 'commercial'
+  repairAd?: Attribution | null
+  /** Human-readable campaign labels, without the raw click reference. */
   attribution?: string
   /** Which form sent it: decides who gets the notification. Defaults to an estimate form. */
   source?: 'contact-page' | 'estimate'
@@ -214,7 +219,15 @@ export async function submitContactLead(formData: {
 
   const source = formData.service === 'free-estimate' ? 'estimate' : formData.source || 'estimate'
   const formName = source === 'contact-page' ? 'Contact Us' : 'Free Estimate'
-  return await saveLead('contact', { ...formData, source, email: formData.email.trim(), message: `${message}\n\nWebsite form: ${formName}` })
+  const { repairType, repairAd, ...fields } = formData
+  const ad = repairSource(repairType, repairAd)
+  const channel = ad ? '\nReported channel: ChatGPT Ads | ' + ad.placement + ' repair' : ''
+  const result = await saveLead('contact', { ...fields, source, email: formData.email.trim(), message: `${message}${channel}\n\nWebsite form: ${formName}` })
+  const leadId = result.leadId
+  if (result.success && leadId && ad && ad.oppref && (process.env.OPENAI_ADS_CONVERSION_KEY || process.env.PROLINE_CHATGPT_WEB_LEADS_URL)) {
+    after(() => reportRepair(leadId, ad, fields))
+  }
+  return result
 }
 
 export async function submitSoftwashLead(formData: {
