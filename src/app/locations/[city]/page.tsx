@@ -10,15 +10,14 @@ import {
   ChevronRight,
   MapPin,
   ShieldCheck,
-  Clock,
-  Star,
-  Award,
   FileCheck,
 } from 'lucide-react'
+import { caseStudies, projectPath } from '@/data/project-studies'
 import LocalRoofPlanning from '@/components/LocalRoofPlanning'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import InlineLeadForm from '@/components/InlineLeadForm'
-import RoofSchematic from '@/components/RoofSchematic'
+import Image from 'next/image'
+import styles from './survey.module.css'
 import { CITIES, CITY_MAP, SERVICES, SERVICE_MAP, isCity, type CitySlug, type ServiceSlug } from '@/lib/locations'
 import { googleReviews } from '@/lib/google-reviews'
 
@@ -28,7 +27,6 @@ const PHONE_DISPLAY = '239-332-5707'
 const PHONE_HREF = 'tel:+12393325707'
 const BASE_URL = 'https://targetroofers.com'
 
-/** roof-repair leads (foot-in-the-door); replacement and commercial follow. */
 const SERVICE_ICON: Record<ServiceSlug, typeof Wrench> = {
   'roof-repair': Wrench,
   'roof-replacement': RotateCcw,
@@ -36,12 +34,9 @@ const SERVICE_ICON: Record<ServiceSlug, typeof Wrench> = {
 }
 
 const SERVICE_BLURB: Record<ServiceSlug, string> = {
-  'roof-repair':
-    'Leaks, wind-lifted shingles, and storm damage fixed fast — with a same-day inspection report. This is where most of our relationships start.',
-  'roof-replacement':
-    'When repairs no longer pencil out, a fully permitted, wind-rated re-roof built with top-tier materials and our own crews.',
-  'commercial-roofing':
-    'Flat and low-slope systems, preventative maintenance plans, and rapid-response repairs for businesses, HOAs, and property managers.',
+  'roof-repair': 'We trace leaks and check the flashing and layers beneath damaged tiles.',
+  'roof-replacement': 'Leaks in several areas? Compare repair costs with a full reroof.',
+  'commercial-roofing': 'Plan roof access, repairs and replacement by building.',
 }
 
 /** Short, locally-grounded "why this city" copy. Repair-first framing. */
@@ -81,19 +76,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!isCity(city)) return {}
 
   const { name } = CITY_MAP[city]
-  const repairSnippet = city === 'fort-myers' ? {
-    title: 'Fort Myers Roof Repair & Leak Detection',
-    description: `We find the source of roof leaks and repair storm damage and loose shingles in Fort Myers, FL. Call ${PHONE_DISPLAY} for 24/7 emergency service.`,
+  const areaSnippet = city === 'fort-myers' ? {
+    title: 'Fort Myers Roofing Contractor for Homes & Businesses',
+    description: `Compare roof repair, replacement and commercial roofing for homes, businesses and HOAs in Fort Myers, FL. Call ${PHONE_DISPLAY} for 24/7 emergency service.`,
   } : undefined
 
   return {
     // Template in layout appends " | Target Roofing"
-    title: repairSnippet?.title ?? `Roofing in ${name}, FL`,
-    description: repairSnippet?.description ?? `Roof repair, storm damage & replacement in ${name}, FL. Licensed, insured, 24/7 emergency dispatch. Call Target Roofing: ${PHONE_DISPLAY}.`,
+    title: areaSnippet?.title ?? `Roofing in ${name}, FL`,
+    description: areaSnippet?.description ?? `Roof repair, storm damage & replacement in ${name}, FL. Licensed, insured, 24/7 emergency dispatch. Call Target Roofing: ${PHONE_DISPLAY}.`,
     alternates: { canonical: `/locations/${city}` },
     openGraph: {
-      title: repairSnippet ? `${repairSnippet.title} | Target Roofing` : `Roofing in ${name}, FL | Target Roofing`,
-      description: repairSnippet?.description ?? `Fast roof repair, 24/7 storm response, and full re-roofs in ${name}, FL. FL License #CCC1334168. Call ${PHONE_DISPLAY}.`,
+      title: areaSnippet ? `${areaSnippet.title} | Target Roofing` : `Roofing in ${name}, FL | Target Roofing`,
+      description: areaSnippet?.description ?? `Fast roof repair, 24/7 storm response, and full re-roofs in ${name}, FL. FL License #CCC1334168. Call ${PHONE_DISPLAY}.`,
       url: `${BASE_URL}/locations/${city}`,
       images: [
         {
@@ -113,6 +108,7 @@ export default async function CityHubPage({ params }: PageProps) {
 
   const cityData = CITY_MAP[city]
   const cityName = cityData.name
+  const example = caseStudies.find(project => project.city === city)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -161,230 +157,153 @@ export default async function CityHubPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Hero */}
-      <section className="relative bg-[var(--black)] text-white overflow-hidden noise-overlay py-16 md:py-24">
-        <RoofSchematic className="text-white/[0.04] z-0" />
-        <div className="absolute inset-0 opacity-[0.04]">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] border-r-2 border-white/20 transform rotate-12 translate-x-1/2 -translate-y-1/4" />
-          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] border-l-2 border-white/20 transform -rotate-12 -translate-x-1/2 translate-y-1/4" />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-black text-white">
+        <Image
+          src="/images/crew/crew-roof-inspection-hires.png"
+          alt=""
+          fill
+          sizes="100vw"
+          priority
+          className="object-cover object-center opacity-50"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/20" />
+        <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-12 lg:px-8">
           <Breadcrumbs
             items={[{ name: 'Locations', href: '/locations' }, { name: cityName }]}
-            className="mb-8 [&_*]:text-white/50 [&_a:hover]:text-[var(--red)] [&_[aria-current]]:text-white"
+            className="mb-4 [&_*]:text-white/85 [&_[aria-current]]:text-white"
           />
+          <h1 className="text-3xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+            Roofing in <span className="block sm:inline">{cityName}{city !== 'southwest-florida' && ', FL'}</span>
+          </h1>
+          <p className="mt-3 max-w-xl text-base sm:text-lg">
+            We repair and replace roofs for homeowners, businesses and condo associations in {cityData.county}.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a href={PHONE_HREF} className="flex w-full items-center justify-center gap-2 rounded bg-[var(--red)] px-4 py-3 font-bold hover:bg-[var(--red-dark)] sm:w-auto">
+              <Phone size={18} aria-hidden /> {PHONE_DISPLAY} · 24/7 leak help
+            </a>
+            <a href="#request" className="flex w-full items-center justify-center gap-2 rounded border border-white px-5 py-3 font-bold hover:bg-white hover:text-black sm:w-auto">
+              Free roof survey <ArrowRight size={18} aria-hidden />
+            </a>
+          </div>
+        </div>
+      </section>
 
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="h-px w-12 bg-[var(--red)]" />
-              <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--red)] font-[family-name:var(--font-display)]">
-                {cityData.county}
-              </span>
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 font-[family-name:var(--font-display)] uppercase">
-              Roofing in <br />
-              <span className="text-[var(--red)]">{cityName}, FL</span>
-            </h1>
-
-            <p className="text-lg md:text-xl text-[var(--gray-300)] leading-relaxed max-w-2xl">
-              A leak doesn&apos;t wait for business hours — and neither do we. Target Roofing leads
-              with fast, honest <strong className="text-white">roof repair</strong> in {cityName},
-              backed by 24/7 emergency storm response and the option to re-roof only when it truly
-              makes sense.
-            </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <a
-                href={PHONE_HREF}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[var(--red)] text-white text-sm font-bold uppercase tracking-wider rounded hover:bg-[var(--red-dark)] transition-colors shadow-lg font-[family-name:var(--font-display)]"
-              >
-                <Phone className="h-4 w-4" />
-                Call {PHONE_DISPLAY}
-              </a>
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-10 lg:px-8">
+        <h2 className="mb-4 text-2xl font-bold sm:text-3xl">Choose a service</h2>
+        <div className="grid gap-3 md:grid-cols-3">
+          {SERVICES.map((service) => {
+            const Icon = SERVICE_ICON[service]
+            return (
               <Link
-                href={`/locations/${city}/roof-repair`}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/25 text-white text-sm font-bold uppercase tracking-wider rounded hover:border-[var(--red)] hover:text-[var(--red)] transition-colors font-[family-name:var(--font-display)]"
+                key={service}
+                href={`/locations/${city}/${service}`}
+                className="flex gap-3 rounded-lg border border-[var(--gray-200)] bg-white p-4 hover:border-[var(--red)] focus-visible:outline-[var(--red)] lg:p-6"
               >
-                {cityName} Roof Repair
-                <ArrowRight className="h-4 w-4" />
+                <Icon className="mt-1 shrink-0 text-[var(--red)]" size={22} aria-hidden />
+                <div className="grow">
+                  <h3 className="flex items-center justify-between gap-2 text-lg font-bold">
+                    {service === 'commercial-roofing' ? 'Commercial & HOA roofing' : SERVICE_MAP[service].title}
+                    <ArrowRight className="shrink-0 text-[var(--red)]" size={18} aria-hidden />
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--gray-700)] sm:text-base">
+                    {SERVICE_BLURB[service]}
+                  </p>
+                </div>
               </Link>
-            </div>
+            )
+          })}
+        </div>
+        {city === 'cape-coral' && (
+          <p className="mt-5 max-w-4xl border-l-4 border-[var(--red)] pl-4 text-[var(--gray-700)]">
+            Our local roofing work includes Cape Coral Fire Station 7 and Hooters Cape Coral.
+            <Link href="/our-projects" className="flex min-h-11 w-fit items-center font-semibold underline underline-offset-4">
+              Explore our roofing projects
+            </Link>
+          </p>
+        )}
+        {example && (
+          <p className="mt-5 max-w-4xl border-l-4 border-[var(--red)] pl-4 text-[var(--gray-700)]">
+            {example.summary}{' '}
+            <Link href={projectPath(example)} className="flex min-h-11 w-fit items-center font-semibold underline underline-offset-4">
+              See the work at {example.name}
+            </Link>
+          </p>
+        )}
+      </section>
+
+      <section className="bg-[var(--gray-50)] py-6 md:py-10">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
+          <div id="request" tabIndex={-1} className={styles.survey}>
+            <InlineLeadForm
+              formId={`lead-${city}`}
+              headingLevel={2}
+              title={`Free roof survey in ${cityName}`}
+              subtitle="Unsure which service to choose? Select Roof Inspection."
+              buttonText="Request my survey"
+              darkTheme
+            />
           </div>
-        </div>
-      </section>
-
-      <LocalRoofPlanning city={city as CitySlug} />
-
-      {/* 24/7 emergency strip */}
-      <section className="bg-[var(--red)] text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-center gap-x-4 gap-y-1 text-center">
-          <span className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider font-[family-name:var(--font-display)]">
-            <Clock className="h-4 w-4" />
-            Storm damage in {cityName}?
-          </span>
-          <span className="text-sm text-white/90">
-            We dispatch 24/7 —{' '}
-            <a href={PHONE_HREF} className="font-bold underline underline-offset-2 hover:text-white">
-              call {PHONE_DISPLAY}
-            </a>{' '}
-            for emergency roof repair.
-          </span>
-        </div>
-      </section>
-
-      {/* Local detail + service cards */}
-      <section className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
-            {/* Left: why + local facts */}
-            <div className="lg:col-span-5 space-y-8">
-              <div>
-                <div className="inline-flex items-center gap-2 mb-4 px-3 py-1.5 bg-[var(--red)]/10 rounded">
-                  <MapPin className="h-4 w-4 text-[var(--red)]" />
-                  <span className="text-xs font-semibold text-[var(--red)] uppercase tracking-wider font-[family-name:var(--font-display)]">
-                    Local to {cityName}
-                  </span>
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-[var(--black)] leading-tight uppercase font-[family-name:var(--font-display)] mb-4">
-                  Why {cityName} Roofs Need a Local Crew
-                </h2>
-                <div className="red-accent-left">
-                  <p
-                    className="text-[var(--gray-700)] leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: WHY_CITY[city] }}
-                  />
-                </div>
+          <div className="space-y-6">
+            <div>
+              <div className="inline-flex items-center gap-2 mb-4 px-3 py-1.5 bg-[var(--red)]/10 rounded">
+                <MapPin className="h-4 w-4 text-[var(--red)]" />
+                <span className="text-xs font-semibold text-[var(--red)] uppercase tracking-wider font-[family-name:var(--font-display)]">
+                  Local to {cityName}
+                </span>
               </div>
-
-              <div className="space-y-3">
-                <div className="flex items-start gap-3 p-4 bg-[var(--gray-50)] border border-[var(--gray-200)] rounded-lg">
-                  <MapPin className="h-5 w-5 text-[var(--red)] flex-shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-bold text-sm text-[var(--black)] font-[family-name:var(--font-display)] uppercase">
-                      Coverage
-                    </h3>
-                    <p className="text-sm text-[var(--gray-600)] mt-0.5">
-                      {cityData.county} — ZIP codes {cityData.zipRange}.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 p-4 bg-[var(--gray-50)] border border-[var(--gray-200)] rounded-lg">
-                  <FileCheck className="h-5 w-5 text-[var(--red)] flex-shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-bold text-sm text-[var(--black)] font-[family-name:var(--font-display)] uppercase">
-                      Built to Code
-                    </h3>
-                    <p className="text-sm text-[var(--gray-600)] mt-0.5">
-                      Every job meets {cityData.reg}.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 p-4 bg-[var(--gray-50)] border border-[var(--gray-200)] rounded-lg">
-                  <ShieldCheck className="h-5 w-5 text-[var(--red)] flex-shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-bold text-sm text-[var(--black)] font-[family-name:var(--font-display)] uppercase">
-                      Licensed &amp; Trusted
-                    </h3>
-                    <p className="text-sm text-[var(--gray-600)] mt-0.5">
-                      FL License #CCC1334168. GAF Master Elite — the top 2% of U.S. roofers. Rated{' '}
-                      {googleReviews.rating} on Google across {googleReviews.count} reviews.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right: service cards */}
-            <div className="lg:col-span-7">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--black)] uppercase font-[family-name:var(--font-display)] mb-2">
-                Roofing Services in {cityName}
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--black)] leading-tight uppercase font-[family-name:var(--font-display)] mb-4">
+                Why {cityName} Roofs Need a Local Crew
               </h2>
-              <p className="text-[var(--gray-500)] mb-6">
-                Start with a repair. Scale up only if you need to.
-              </p>
-
-              <div className="space-y-4">
-                {SERVICES.map((service) => {
-                  const Icon = SERVICE_ICON[service]
-                  const primary = service === 'roof-repair'
-                  return (
-                    <Link
-                      key={service}
-                      href={`/locations/${city}/${service}`}
-                      className={`group block rounded-lg border p-6 transition-all hover:shadow-lg ${
-                        primary
-                          ? 'border-[var(--red)] bg-[var(--red)]/[0.04] shadow-sm'
-                          : 'border-[var(--gray-200)] bg-white hover:border-[var(--red)]'
-                      }`}
-                    >
-                      <div className="flex items-start gap-4">
-                        <div
-                          className={`flex-shrink-0 h-12 w-12 rounded-lg flex items-center justify-center ${
-                            primary ? 'bg-[var(--red)] text-white' : 'bg-[var(--gray-100)] text-[var(--red)]'
-                          }`}
-                        >
-                          <Icon className="h-6 w-6" />
-                        </div>
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="text-lg font-bold text-[var(--black)] font-[family-name:var(--font-display)] uppercase tracking-wide group-hover:text-[var(--red)] transition-colors">
-                              {SERVICE_MAP[service].title}
-                            </h3>
-                            {primary && (
-                              <span className="text-[9px] font-bold uppercase tracking-wider text-white bg-[var(--red)] px-2 py-0.5 rounded-full">
-                                Most requested
-                              </span>
-                            )}
-                          </div>
-                          <p className="mt-1.5 text-sm text-[var(--gray-600)] leading-relaxed">
-                            {SERVICE_BLURB[service]}
-                          </p>
-                          <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--red)] font-[family-name:var(--font-display)]">
-                            {SERVICE_MAP[service].title} in {cityName}
-                            <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-                          </span>
-                        </div>
-                      </div>
-                    </Link>
-                  )
-                })}
+              <div className="red-accent-left">
+                <p
+                  className="text-[var(--gray-700)] leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: WHY_CITY[city] }}
+                />
               </div>
+            </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg bg-[var(--gray-50)] border border-[var(--gray-200)] p-5">
-                {[
-                  { icon: Star, label: `${googleReviews.rating} Google rating / ${googleReviews.count} reviews` },
-                  { icon: Award, label: 'GAF Master Elite' },
-                  { icon: Clock, label: '24/7 dispatch' },
-                ].map((item) => {
-                  const I = item.icon
-                  return (
-                    <span key={item.label} className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--gray-700)]">
-                      <I className="h-4 w-4 text-[var(--red)]" />
-                      {item.label}
-                    </span>
-                  )
-                })}
+            <div className="space-y-3">
+              <div className="flex items-start gap-3 p-4 bg-[var(--gray-50)] border border-[var(--gray-200)] rounded-lg">
+                <MapPin className="h-5 w-5 text-[var(--red)] flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-bold text-sm text-[var(--black)] font-[family-name:var(--font-display)] uppercase">
+                    Coverage
+                  </h3>
+                  <p className="text-sm text-[var(--gray-600)] mt-0.5">
+                    {cityData.county} — ZIP codes {cityData.zipRange}.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-4 bg-[var(--gray-50)] border border-[var(--gray-200)] rounded-lg">
+                <FileCheck className="h-5 w-5 text-[var(--red)] flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-bold text-sm text-[var(--black)] font-[family-name:var(--font-display)] uppercase">
+                    Built to Code
+                  </h3>
+                  <p className="text-sm text-[var(--gray-600)] mt-0.5">
+                    Every job meets {cityData.reg}.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-4 bg-[var(--gray-50)] border border-[var(--gray-200)] rounded-lg">
+                <ShieldCheck className="h-5 w-5 text-[var(--red)] flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-bold text-sm text-[var(--black)] font-[family-name:var(--font-display)] uppercase">
+                    Licensed &amp; Trusted
+                  </h3>
+                  <p className="text-sm text-[var(--gray-600)] mt-0.5">
+                    FL License #CCC1334168. GAF Master Elite — the top 2% of U.S. roofers. Rated{' '}
+                    {googleReviews.rating} on Google across {googleReviews.count} reviews.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Lead form */}
-      <section className="bg-[var(--red)] text-white noise-overlay py-16 md:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <InlineLeadForm
-            defaultService="repairs"
-            title={`Request a Roof Repair in ${cityName}`}
-            subtitle={`Tell us what's going on with your roof. A Target Roofing technician in a red polo will inspect your ${cityName} property and send a same-day report with clear next steps — repair first, always.`}
-            buttonText="Request My Estimate"
-            darkTheme={true}
-            formId={`lead-${city}`}
-          />
-        </div>
-      </section>
+      <LocalRoofPlanning city={city} />
 
       {/* Pillar + region links */}
       <section className="bg-white py-12 border-t border-[var(--gray-200)]">
@@ -396,14 +315,14 @@ export default async function CityHubPage({ params }: PageProps) {
             <div className="flex flex-wrap gap-3 justify-center">
               <Link
                 href="/roofing-services/roof-repair"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--black)] text-white text-sm font-bold uppercase tracking-wider rounded hover:bg-[var(--gray-800)] transition-colors font-[family-name:var(--font-display)]"
+                className="inline-flex min-h-11 items-center gap-2 px-6 py-3 bg-[var(--black)] text-white text-sm font-bold uppercase tracking-wider rounded hover:bg-[var(--gray-800)] transition-colors font-[family-name:var(--font-display)]"
               >
                 Roof Repair Guide
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/locations"
-                className="inline-flex items-center gap-2 px-6 py-3 border border-[var(--gray-300)] text-[var(--gray-700)] text-sm font-bold uppercase tracking-wider rounded hover:border-[var(--red)] hover:text-[var(--red)] transition-colors font-[family-name:var(--font-display)]"
+                className="inline-flex min-h-11 items-center gap-2 px-6 py-3 border border-[var(--gray-300)] text-[var(--gray-700)] text-sm font-bold uppercase tracking-wider rounded hover:border-[var(--red)] hover:text-[var(--red)] transition-colors font-[family-name:var(--font-display)]"
               >
                 All Service Areas
                 <ChevronRight className="h-4 w-4" />
