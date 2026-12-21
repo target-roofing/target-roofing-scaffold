@@ -185,9 +185,11 @@ interface ServiceCopy {
 function getServiceCopy(service: ServiceSlug, cityName: string, county: string, reg: string, repairDetail: string): ServiceCopy {
   if (service === 'roof-repair') {
     return {
-      heroLead: `Fast, professional roof repair in ${cityName}, FL — leak tracing, storm-damage response, and 24/7 emergency dispatch.`,
+      heroLead: cityName === CITY_MAP['fort-myers'].name
+        ? 'We trace leaks and repair storm damage in Fort Myers and North Fort Myers. Call 24/7 for an active leak or request a free repair survey.'
+        : `Fast, professional roof repair in ${cityName}, FL — leak tracing, storm-damage response, and 24/7 emergency dispatch.`,
       h2: `Roof Leak & Storm Damage Repair in ${cityName}`,
-      body: `${repairDetail} We do not caulk over a problem and hope it holds. Our repair crews find the true source of the leak, stop the water, and protect the decking and structure underneath so a small fix does not become a full re-roof. For active leaks we run 24/7 emergency dispatch with same-week service across most of ${county}, and every repair meets or exceeds ${reg} for wind resistance.`,
+      body: cityName === CITY_MAP['fort-myers'].name ? repairDetail : `${repairDetail} We do not caulk over a problem and hope it holds. Our repair crews find the true source of the leak, stop the water, and protect the decking and structure underneath so a small fix does not become a full re-roof. For active leaks we run 24/7 emergency dispatch with same-week service across most of ${county}, and every repair meets or exceeds ${reg} for wind resistance.`,
     }
   }
   if (service === 'roof-replacement') {
@@ -304,17 +306,13 @@ function getLocalizedContent(city: CitySlug, service: ServiceSlug) {
   const regulations = cityData.reg
   const cityContent = CITY_CONTENT[city]
 
-  const isFortMyersRepair = city === 'fort-myers' && service === 'roof-repair'
   const copy = getServiceCopy(service, cityName, county, regulations, cityContent.repairDetail)
 
   return {
     heading: `${serviceTitle} in ${cityName}, FL`,
-    isFortMyersRepair,
-    heroLead: isFortMyersRepair
-      ? 'We trace roof leaks and repair storm damage on homes and businesses in Fort Myers and North Fort Myers. Call 24/7 for an active leak.'
-      : copy.heroLead,
+    heroLead: copy.heroLead,
     h2: copy.h2,
-    description: isFortMyersRepair ? cityContent.repairDetail : copy.body,
+    description: copy.body,
     cityDescription: cityContent.description,
     highlights: cityContent.highlights,
     county,
@@ -476,7 +474,7 @@ export default async function LocationPage({ params }: PageProps) {
   }
 
   const isRepair = service === 'roof-repair'
-  const { isFortMyersRepair } = content
+  const isFortMyersRepair = isRepair && city === 'fort-myers'
 
   // Sibling services within the SAME city (repair <-> replacement <-> commercial).
   const siblingServices = SERVICES.filter((s) => s !== service)
@@ -608,7 +606,7 @@ export default async function LocationPage({ params }: PageProps) {
                 href="#free-survey"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 border border-white/25 text-white text-base font-bold uppercase tracking-wider rounded hover:bg-white/20 transition-colors font-[family-name:var(--font-display)]"
               >
-                {isFortMyersRepair ? 'Request a roof repair' : 'Get a Free Survey'}
+                Get a Free Survey
                 <ArrowRight className="h-5 w-5" />
               </a>
             </div>

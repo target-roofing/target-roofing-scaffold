@@ -370,9 +370,9 @@ function ServicesSection() {
             </div>
             <div className="flex gap-2.5 overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap sm:overflow-visible scrollbar-hide">
               {[
-                { name: 'Fort Myers', slug: 'fort-myers' },
+                { name: 'Fort Myers roof repair', slug: 'fort-myers' },
                 { name: 'Naples', slug: 'naples' },
-                { name: 'Cape Coral', slug: 'cape-coral' },
+                { name: 'Cape Coral roof repair', slug: 'cape-coral' },
                 { name: 'Sarasota', slug: 'sarasota' },
                 { name: 'Bonita Springs', slug: 'bonita-springs' },
                 { name: 'Punta Gorda', slug: 'punta-gorda' },
