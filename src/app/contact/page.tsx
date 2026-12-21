@@ -472,7 +472,7 @@ export default function ContactPage() {
                       North Fort Myers, Florida 33917
                     </p>
                     <a
-                      href="https://www.google.com/maps/dir/?api=1&destination=7011+Nalle+Grade+Rd+North+Fort+Myers+FL+33917"
+                      href="https://www.google.com/maps/dir/?api=1&destination=7011+Nalle+Grade+Rd+North+Fort+Myers+FL+33917&destination_place_id=ChIJUUWocOZB24gRhAS1p1IgI9o"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-2 inline-flex items-center text-xs font-bold uppercase tracking-wider text-[var(--red)] hover:text-[var(--red-dark)] transition-colors min-h-[44px] px-2 py-1"
@@ -582,7 +582,7 @@ export default function ContactPage() {
       <section className="w-full">
         <iframe
           title="Target Roofing Headquarters Location"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3571.4!2d-81.8723!3d26.6406!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDM4JzI2LjIiTiA4McKwNTInMjAuMyJX!5e0!3m2!1sen!2sus!4v1"
+          src="https://www.google.com/maps?q=Target+Roofing,+7011+Nalle+Grade+Rd,+North+Fort+Myers,+FL+33917&output=embed"
           width="100%"
           height="400"
           style={{ border: 0 }}
