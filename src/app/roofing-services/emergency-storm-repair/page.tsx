@@ -24,9 +24,9 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import { CITIES, CITY_MAP } from '@/lib/locations'
 
 export const metadata: Metadata = {
-  title: 'Emergency Storm & Hurricane Repair',
+  title: 'Emergency Roof Repair & Storm Damage in SW Florida',
   description:
-    'When storms hit Southwest Florida, Target Roofing responds with 24/7 emergency tarping, leak mitigation, and permanent storm damage repair. Insurance claim assistance and adjuster coordination included.',
+    'Active commercial roof leak in Fort Myers or Cape Coral? Call 239-332-5707 for emergency roof repair, temporary tarping and storm damage assessment.',
   keywords: [
     'emergency roof repair',
     'hurricane roof damage',
@@ -200,13 +200,13 @@ export default function EmergencyStormRepairPage() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 md:py-32">
           <div className="max-w-3xl">
             <p className="text-[var(--red)] font-semibold uppercase tracking-widest text-sm mb-4 font-[family-name:var(--font-display)]">
-              Emergency Storm Services
+              Storm &amp; Hurricane Damage
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-[family-name:var(--font-display)] leading-tight uppercase">
-              Emergency Storm &amp; Hurricane Repair
+              Emergency Roof Repair and Active Leaks
             </h1>
             <p className="text-lg md:text-xl text-[var(--gray-300)] leading-relaxed mb-8 max-w-2xl">
-              When storms hit Southwest Florida, Target Roofing responds with 24/7 emergency tarping, leak mitigation, and permanent storm damage repair. We work directly with your insurance adjuster to streamline the claims process.
+              Commercial roof leaking in Fort Myers or Cape Coral? Call dispatch now. Tell us the address, where you see water, when the leak started and who can provide access.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a
@@ -214,7 +214,7 @@ export default function EmergencyStormRepairPage() {
                 className="inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-brand-gradient hover-bg-brand-gradient text-white font-bold uppercase tracking-wide rounded transition-colors shadow-lg text-sm"
               >
                 <Phone className="h-5 w-5 animate-bounce" />
-                Call Emergency Line
+                Call 239-332-5707
               </a>
               <a
                 href="#lead-form"
