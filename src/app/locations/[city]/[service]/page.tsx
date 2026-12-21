@@ -81,7 +81,7 @@ const CITY_CONTENT: Record<CitySlug, CityContent> = {
       'Historic downtown district with preservation needs',
     ],
     repairDetail:
-      'Fort Myers took a direct hit from Hurricane Ian in 2022, and we have been repairing its aftermath ever since. The most common calls we get here are wind-lifted shingles in San Carlos Park, cracked barrel tile along McGregor Boulevard, failed pipe-boot and valley flashing, and ponding water on the flat commercial roofs of the downtown River District. Our technicians trace each leak to its true source across ZIP codes 33901 to 33966 before a single repair begins.',
+      'On a tile roof, a cracked tile may be only part of the problem. We check the underlayment and flashing along valleys and walls. On shingle and metal roofs, we look for loose edges and gaps around vents. For a flat commercial roof, we check seams, drains and the flashing around rooftop equipment. Ask which areas need repair and what the estimate covers.',
   },
   'cape-coral': {
     description:
@@ -304,13 +304,17 @@ function getLocalizedContent(city: CitySlug, service: ServiceSlug) {
   const regulations = cityData.reg
   const cityContent = CITY_CONTENT[city]
 
+  const isFortMyersRepair = city === 'fort-myers' && service === 'roof-repair'
   const copy = getServiceCopy(service, cityName, county, regulations, cityContent.repairDetail)
 
   return {
     heading: `${serviceTitle} in ${cityName}, FL`,
-    heroLead: copy.heroLead,
+    isFortMyersRepair,
+    heroLead: isFortMyersRepair
+      ? 'We trace roof leaks and repair storm damage on homes and businesses in Fort Myers and North Fort Myers. Call 24/7 for an active leak.'
+      : copy.heroLead,
     h2: copy.h2,
-    description: copy.body,
+    description: isFortMyersRepair ? cityContent.repairDetail : copy.body,
     cityDescription: cityContent.description,
     highlights: cityContent.highlights,
     county,
@@ -472,6 +476,7 @@ export default async function LocationPage({ params }: PageProps) {
   }
 
   const isRepair = service === 'roof-repair'
+  const { isFortMyersRepair } = content
 
   // Sibling services within the SAME city (repair <-> replacement <-> commercial).
   const siblingServices = SERVICES.filter((s) => s !== service)
@@ -578,11 +583,13 @@ export default async function LocationPage({ params }: PageProps) {
               {content.heroLead}
             </p>
 
-            <p className="text-base md:text-lg text-[var(--gray-300)] leading-relaxed max-w-2xl">
-              {content.cityDescription}
-            </p>
+            {!isFortMyersRepair && (
+              <p className="text-base md:text-lg text-[var(--gray-300)] leading-relaxed max-w-2xl">
+                {content.cityDescription}
+              </p>
+            )}
 
-            {isRepair && (
+            {isRepair && !isFortMyersRepair && (
               <p className="mt-6 text-lg font-bold text-white bg-[var(--red)]/90 inline-block px-4 py-2 rounded">
                 Roof leaking? Call {PHONE_DISPLAY} — 24/7 emergency repair in {cityData.name}.
               </p>
@@ -601,13 +608,27 @@ export default async function LocationPage({ params }: PageProps) {
                 href="#free-survey"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 border border-white/25 text-white text-base font-bold uppercase tracking-wider rounded hover:bg-white/20 transition-colors font-[family-name:var(--font-display)]"
               >
-                Get a Free Survey
+                {isFortMyersRepair ? 'Request a roof repair' : 'Get a Free Survey'}
                 <ArrowRight className="h-5 w-5" />
               </a>
             </div>
           </div>
         </div>
       </section>
+
+      {isFortMyersRepair && (
+        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <h2 className="mb-4 text-2xl font-bold uppercase font-[family-name:var(--font-display)]">
+            Roof repair in North Fort Myers
+          </h2>
+          <p className="max-w-3xl leading-relaxed text-[var(--gray-700)]">
+            Our <Link href="/contact" className="font-bold underline underline-offset-4">North Fort Myers headquarters</Link> is
+            at 7011 Nalle Grade Rd, North Fort Myers, FL 33917. Use the same repair line for properties on either side of
+            the Caloosahatchee. Give us the street address and tell us if water is still coming in.
+            For a recurring leak, describe when it last happened and what was repaired before.
+          </p>
+        </section>
+      )}
 
       <LocalRoofPlanning city={citySlug} service={serviceSlug} />
 
@@ -639,6 +660,7 @@ export default async function LocationPage({ params }: PageProps) {
                   <p className="text-sm text-[var(--gray-600)]">
                     Serving {cityData.county} including ZIP codes: <br />
                     <span className="font-semibold">{cityData.zipRange}</span>.
+                    {isFortMyersRepair && ' We also serve North Fort Myers, including 33917.'}
                   </p>
                 </div>
                 <div className="p-5 bg-[var(--gray-50)] border border-[var(--gray-200)] rounded-lg">
@@ -710,7 +732,9 @@ export default async function LocationPage({ params }: PageProps) {
                   : `Talk to a ${cityData.name} roofing expert today.`}
               </h2>
               <p className="mt-2 text-white/90 max-w-xl">
-                {isRepair
+                {isFortMyersRepair
+                  ? 'Tell us where water is entering and whether it is affecting an occupied room or business.'
+                  : isRepair
                   ? `Same-week dispatch for active leaks and storm damage across ${cityData.county}. No subcontractors, no runaround.`
                   : `Free surveys, honest recommendations, and hurricane-rated work across ${cityData.county}.`}
               </p>
@@ -1036,7 +1060,9 @@ export default async function LocationPage({ params }: PageProps) {
           <InlineLeadForm
             defaultService={serviceData.defaultService}
             title={`Get a Free ${serviceData.title} Survey`}
-            subtitle={`Fill out the form below to schedule a detailed roof survey for your property in ${cityData.name}, FL. Our technicians in red Target Roofing polos will inspect your roof and provide a comprehensive report. Prefer to talk? Call ${PHONE_DISPLAY}.`}
+            subtitle={isFortMyersRepair
+              ? 'Tell us the property address, roof type if known and where you see water or damage. For a business, include the suite and roof access contact.'
+              : `Fill out the form below to schedule a detailed roof survey for your property in ${cityData.name}, FL. Our technicians in red Target Roofing polos will inspect your roof and provide a comprehensive report. Prefer to talk? Call ${PHONE_DISPLAY}.`}
             buttonText={`Submit Estimate Request`}
             darkTheme={true}
           />
