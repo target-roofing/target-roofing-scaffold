@@ -62,7 +62,7 @@ const LEGACY_PAGE_REDIRECTS: Record<string, string> = {
   '/target-news/gaf-triple-excellence-award': '/target-news/gaf-honors-target-roofing-with-triple-excellence-award',
   '/about-us': '/about',
   '/brand-guide': '/about',
-  '/commercial-roofing-repairs-from-sarasota-to-marco-island': '/roofing-services/roof-repair',
+  '/commercial-roofing-repairs-from-sarasota-to-marco-island': '/roofing-services/commercial-roof-repair',
   '/commercial-roofing-experts-southwest-florida': '/locations/southwest-florida/commercial-roofing',
   '/commercial-roofing-southwest-florida': '/locations/southwest-florida/commercial-roofing',
   '/the-best-commercial-roofing-in-marco-island': '/locations/naples/commercial-roofing',
