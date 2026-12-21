@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Image from 'next/image'
 import { Send, CheckCircle, Phone } from 'lucide-react'
 import { submitContactLead } from '@/app/actions'
@@ -47,6 +47,17 @@ export default function InlineLeadForm({
   const [notificationFailed, setNotificationFailed] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const formRef = useRef<HTMLFormElement>(null)
+  const confirmation = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!commercial || loading || (!error && !success)) return
+    const target = success ? confirmation.current :
+      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]') ??
+      formRef.current?.querySelector<HTMLElement>('[role="alert"]')
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView({ block: 'center', behavior: 'instant' })
+  }, [commercial, loading, error, success])
+
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) {
@@ -67,7 +78,6 @@ export default function InlineLeadForm({
     e.preventDefault()
     if (pending.current) return
     pending.current = true
-    const element = e.currentTarget
     setLoading(true)
     setError(null)
     setErrors({})
@@ -102,11 +112,6 @@ export default function InlineLeadForm({
           message: '',
         })
       } else {
-        if (commercial) requestAnimationFrame(() => {
-          const target = element.querySelector<HTMLElement>('[aria-invalid="true"]') ?? element.querySelector<HTMLElement>('[role="alert"]')
-          target?.scrollIntoView({ block: 'center' })
-          element.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus({ preventScroll: true })
-        })
         setErrors(res.errors || {})
         setError(res.error || 'Please correct the highlighted fields.')
       }
@@ -158,6 +163,8 @@ export default function InlineLeadForm({
   if (success) {
     return (
       <div
+        ref={confirmation}
+        tabIndex={-1}
         role="status"
         aria-live="polite"
         className={`rounded-lg p-8 text-center border-t-4 border-[var(--red)] ${bgClass}`}
@@ -203,9 +210,9 @@ export default function InlineLeadForm({
         )}
       </div>
 
-      <form onSubmit={handleSubmit} className="relative z-10 space-y-4" noValidate>
+      <form ref={formRef} onSubmit={handleSubmit} className="relative z-10 space-y-4" noValidate>
         {error && (
-          <div role="alert" className="p-3.5 bg-red-50 border-l-4 border-red-500 rounded text-red-700 text-xs font-semibold">
+          <div tabIndex={-1} role="alert" className="p-3.5 bg-red-50 border-l-4 border-red-500 rounded text-red-700 text-xs font-semibold">
             {error}
           </div>
         )}
