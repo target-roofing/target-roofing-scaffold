@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useImperativeHandle, type Ref, useRef, useState, type FormEvent } from 'react'
 import Image from 'next/image'
 import { Send, CheckCircle, Phone } from 'lucide-react'
 import { submitContactLead } from '@/app/actions'
@@ -14,6 +14,7 @@ interface InlineLeadFormProps {
   darkTheme?: boolean
   formId?: string
   headingLevel?: 2 | 3
+  suggestMessageRef?: Ref<(message: string) => void>
   repairType?: 'commercial' | 'residential'
 }
 
@@ -26,6 +27,7 @@ export default function InlineLeadForm({
   formId = 'lead',
   headingLevel = 3,
   repairType,
+  suggestMessageRef,
 }: InlineLeadFormProps) {
   const commercial = repairType === 'commercial'
   const pending = useRef(false)
@@ -57,6 +59,15 @@ export default function InlineLeadForm({
     target?.focus({ preventScroll: true })
     target?.scrollIntoView({ block: 'center', behavior: 'instant' })
   }, [commercial, loading, error, success])
+
+  // A repair option may replace an earlier suggestion, never a visitor’s own text.
+  const lastSuggestion = useRef('')
+  useImperativeHandle(suggestMessageRef, () => (message: string) => {
+    if (form.message.trim() && form.message !== lastSuggestion.current) return
+    lastSuggestion.current = message
+    setForm(prev => ({ ...prev, message }))
+    setErrors(prev => ({ ...prev, message: '' }))
+  }, [form.message])
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
