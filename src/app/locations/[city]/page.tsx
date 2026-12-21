@@ -81,15 +81,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!isCity(city)) return {}
 
   const { name } = CITY_MAP[city]
+  const repairSnippet = city === 'fort-myers' ? {
+    title: 'Fort Myers Roof Repair & Leak Detection',
+    description: `We find the source of roof leaks and repair storm damage and loose shingles in Fort Myers, FL. Call ${PHONE_DISPLAY} for 24/7 emergency service.`,
+  } : undefined
 
   return {
     // Template in layout appends " | Target Roofing"
-    title: `Roofing in ${name}, FL`,
-    description: `Roof repair, storm damage & replacement in ${name}, FL. Licensed, insured, 24/7 emergency dispatch. Call Target Roofing: ${PHONE_DISPLAY}.`,
+    title: repairSnippet?.title ?? `Roofing in ${name}, FL`,
+    description: repairSnippet?.description ?? `Roof repair, storm damage & replacement in ${name}, FL. Licensed, insured, 24/7 emergency dispatch. Call Target Roofing: ${PHONE_DISPLAY}.`,
     alternates: { canonical: `/locations/${city}` },
     openGraph: {
-      title: `Roofing in ${name}, FL | Target Roofing`,
-      description: `Fast roof repair, 24/7 storm response, and full re-roofs in ${name}, FL. FL License #CCC1334168. Call ${PHONE_DISPLAY}.`,
+      title: repairSnippet ? `${repairSnippet.title} | Target Roofing` : `Roofing in ${name}, FL | Target Roofing`,
+      description: repairSnippet?.description ?? `Fast roof repair, 24/7 storm response, and full re-roofs in ${name}, FL. FL License #CCC1334168. Call ${PHONE_DISPLAY}.`,
       url: `${BASE_URL}/locations/${city}`,
       images: [
         {
