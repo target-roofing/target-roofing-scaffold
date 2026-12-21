@@ -6,149 +6,84 @@ import { ArrowRight, ArrowUpRight, Phone, Play } from 'lucide-react'
 import InlineLeadForm from '@/components/InlineLeadForm'
 import { causes, materials } from './guides'
 
-type VideoApi = {
-  Player: new (
-    element: HTMLIFrameElement,
-    options: {
-      events: {
-        onReady: (event: { target: { getPlayerState: () => number } }) => void
-        onError: () => void
-        onAutoplayBlocked: () => void
-        onStateChange: (event: { data: number }) => void
-      }
-    },
-  ) => { destroy: () => void; getPlayerState: () => number }
-}
-
-let api: Promise<VideoApi> | undefined
-
-function loadVideoApi() {
-  const host = window as Window & { YT?: VideoApi; onYouTubeIframeAPIReady?: () => void }
-  if (host.YT?.Player) return Promise.resolve(host.YT)
-  if (!api)
-    api = new Promise<VideoApi>((resolve, reject) => {
-      const previous = host.onYouTubeIframeAPIReady
-      host.onYouTubeIframeAPIReady = () => {
-        if (host.YT) resolve(host.YT)
-        previous?.()
-      }
-      const script = document.createElement('script')
-      script.src = 'https://www.youtube.com/iframe_api'
-      script.onerror = reject
-      document.head.appendChild(script)
-    })
-  return api
-}
-
 function Film({
   id,
   video,
   title,
   active,
+  selectFilm,
   start = 0,
 }: {
   id: string
   video: string
   title: string
   active: string
+  selectFilm: (id: string) => void
   start?: number
 }) {
-  const frame = useRef<HTMLIFrameElement>(null)
-  const [failed, setFailed] = useState('')
-  const [ready, setReady] = useState(false)
   const poster =
     video === 'Ywio4IhCQPI'
       ? 'maxres3'
       : ['PcOjfh7VgKY', 'LVp8_u9TXA8', 'YAzIqPfd2I4'].includes(video)
         ? 'hqdefault'
         : 'maxresdefault'
-  const playing = id === active && failed !== video
-  useEffect(() => {
-    const element = frame.current
-    if (!element || !playing) return
-    let player: InstanceType<VideoApi['Player']> | undefined
-    let cancelled = false
-    function fallback() {
-      if (!cancelled) setFailed(video)
-    }
-    // Autoplay can begin before the API attaches its event listeners.
-    const timeout = window.setTimeout(() => {
-      if (player && player.getPlayerState() >= 0) reveal()
-      else fallback()
-    }, 8500)
-    function reveal() {
-      clearTimeout(timeout)
-      if (!cancelled) setReady(true)
-    }
-    loadVideoApi()
-      .then((yt) => {
-        if (cancelled) return
-        player = new yt.Player(element, {
-          events: {
-            onReady: ({ target }) => {
-              if (target.getPlayerState() === 1) reveal()
-            },
-            onError: fallback,
-            onAutoplayBlocked: reveal,
-            onStateChange: ({ data }) => {
-              if (data === 1 || data === 2 || data === 5) reveal()
-            },
-          },
-        })
-      })
-      .catch(fallback)
-    return () => {
-      cancelled = true
-      clearTimeout(timeout)
-      if (!element.isConnected) player?.destroy()
-    }
-  }, [playing, video])
   return (
     <figure className="movie" id={id}>
-      {playing && (
+      {active === id ? (
         <iframe
           key={video}
-          ref={frame}
           title={title + ' | Target Roofing'}
-          src={`https://www.youtube.com/embed/${video}?enablejsapi=1&playsinline=1&mute=1&cc_load_policy=1&rel=0&autoplay=1&start=${start}&loop=1&playlist=${video}`}
+          src={`https://www.youtube.com/embed/${video}?playsinline=1&mute=1&cc_load_policy=1&rel=0&autoplay=1&start=${start}&loop=1&playlist=${video}`}
           referrerPolicy="strict-origin-when-cross-origin"
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
-          onError={() => setFailed(video)}
         />
-      )}
-      {(!playing || !ready) && (
-        <a
-          href={`https://www.youtube.com/watch?v=${video}&t=${start}s`}
-          target="_blank"
-          rel="noopener"
-          aria-label={`Watch ${title} on YouTube`}
+      ) : (
+        <button
+          type="button"
+          onClick={() => selectFilm(id)}
+          aria-label={`Play ${title}`}
           style={{ backgroundImage: `url(https://img.youtube.com/vi/${video}/${poster}.jpg)` }}
         >
           <Play fill="currentColor" />
-          {failed === video && <span>Watch on YouTube ↗</span>}
-        </a>
+        </button>
       )}
     </figure>
   )
 }
 
-function showFilm(id: string) {
-  requestAnimationFrame(() => {
-    const film = document.getElementById(id)
-    if (!film) return
-    const rect = film.getBoundingClientRect()
-    if (rect.top < 140 || rect.bottom > window.innerHeight - 76) film.scrollIntoView({ block: 'center' })
-  })
+function playerViewport(dock: boolean) {
+  const top = document.querySelector('header')?.getBoundingClientRect().bottom ?? 120
+  const bottom = innerHeight - (dock ? (document.getElementById('dock')?.offsetHeight ?? 70) : 0)
+  return { top, bottom }
+}
+
+function inView(rect: DOMRect, top: number, bottom: number) {
+  return Math.min(bottom, rect.bottom) - Math.max(top, rect.top) > rect.height / 2
 }
 
 export default function RepairExperience({ children }: { children: ReactNode }) {
   const suggest = useRef<((message: string) => void) | null>(null)
   const [cause, setCause] = useState(causes[0])
   const [material, setMaterial] = useState(materials[0])
-  const [active, setActive] = useState('primary')
+  const [active, setActive] = useState('')
   const [dock, setDock] = useState(false)
   const root = useRef<HTMLDivElement>(null)
+  const selected = useRef('')
+
+  function selectFilm(id: string) {
+    const film = document.getElementById(id)
+    if (!film) return
+    const rect = film.getBoundingClientRect()
+    const { top, bottom } = playerViewport(dock)
+    if (inView(rect, top, bottom)) {
+      selected.current = id
+      setActive(id)
+    }
+    if (rect.top < top || rect.bottom > bottom) {
+      window.scrollBy({ top: (rect.top + rect.bottom - top - bottom) / 2 })
+    }
+  }
 
   useEffect(() => {
     const container = root.current!
@@ -161,7 +96,8 @@ export default function RepairExperience({ children }: { children: ReactNode }) 
       }
     }
     openCommercial()
-    // Mount only the closest visible player so another video never plays offscreen.
+    // Each figure stays mounted across selections. Only the iframe changes.
+    // YouTube permits a single automatic player with more than half in view.
     let frame = 0
     function update() {
       frame = 0
@@ -169,23 +105,24 @@ export default function RepairExperience({ children }: { children: ReactNode }) 
         request.getBoundingClientRect().bottom < 120 &&
         contact.getBoundingClientRect().top > innerHeight - 110
       setDock(showDock)
-      const bottom = innerHeight - (showDock ? 70 : 0)
+      const { top, bottom } = playerViewport(showDock)
       let closest = ''
       let distance = Infinity
       if (!document.hidden)
         for (const film of films) {
           const rect = film.getBoundingClientRect()
-          const visible = Math.min(bottom, rect.bottom) - Math.max(120, rect.top)
-          const delta = Math.abs(rect.top + rect.bottom - bottom - 120)
-          if (
-            (visible >= Math.min(bottom - 120, rect.height) * 0.45 ||
-              (scrollY < 5 && film.id === 'primary' && visible > 80)) &&
-            delta < distance
-          ) {
+          if (!inView(rect, top, bottom)) continue
+          const delta = Math.abs(rect.top + rect.bottom - bottom - top)
+          if (film.id === selected.current) {
+            closest = film.id
+            break
+          }
+          if (delta < distance) {
             closest = film.id
             distance = delta
           }
         }
+      if (closest !== selected.current) selected.current = ''
       setActive(closest)
     }
     function schedule() {
@@ -222,6 +159,7 @@ export default function RepairExperience({ children }: { children: ReactNode }) 
               video="Ywio4IhCQPI"
               title="What happens during a roof repair visit"
               active={active}
+              selectFilm={selectFilm}
               start={9}
             />
             <div className="buttons">
@@ -281,7 +219,13 @@ export default function RepairExperience({ children }: { children: ReactNode }) 
             </a>
           </div>
           <div className="pricingVideo">
-            <Film id="estimate" video="i3MtmrGrJVw" title="Estimate vs. time and materials" active={active} />
+            <Film
+              id="estimate"
+              video="i3MtmrGrJVw"
+              title="Estimate vs. time and materials"
+              active={active}
+              selectFilm={selectFilm}
+            />
             <p className="caption">
               Target Roofing explains fixed estimates and billing for time and materials.
             </p>
@@ -305,7 +249,7 @@ export default function RepairExperience({ children }: { children: ReactNode }) 
               aria-pressed={cause === item}
               onClick={() => {
                 setCause(item)
-                showFilm('sitework')
+                selectFilm('sitework')
               }}
             >
               <span>{item.title}</span>
@@ -317,7 +261,7 @@ export default function RepairExperience({ children }: { children: ReactNode }) 
             {cause.cta} <ArrowRight />
           </a>
         </div>
-        <Film key={cause.video} id="sitework" video={cause.video} title={cause.title} active={active} />
+        <Film id="sitework" video={cause.video} title={cause.title} active={active} selectFilm={selectFilm} />
       </section>
       <section id="repairs">
         <div className="wrap split">
@@ -337,7 +281,7 @@ export default function RepairExperience({ children }: { children: ReactNode }) 
                     aria-pressed={material === item}
                     onClick={() => {
                       setMaterial(item)
-                      showFilm('material')
+                      selectFilm('material')
                     }}
                   >
                     {item.title}
@@ -350,11 +294,11 @@ export default function RepairExperience({ children }: { children: ReactNode }) 
           </div>
           <div className="guidefilm">
             <Film
-              key={material.video}
               id="material"
               video={material.video}
               title={material.title}
               active={active}
+              selectFilm={selectFilm}
             />
             <div id="notes" aria-live="polite">
               <div>
