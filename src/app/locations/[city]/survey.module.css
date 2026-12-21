@@ -1,0 +1,58 @@
+.survey {
+  min-width: 0;
+  scroll-margin-top: 136px;
+}
+
+/* Keep the full shared form, with room for the longest service label. */
+.survey form > div:has(select) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.survey form > div:has(select) > div {
+  grid-column: auto;
+}
+.survey select {
+  padding-right: 2rem;
+}
+@media (max-width: 639px) {
+  .survey > div {
+    padding: 1rem;
+  }
+  .survey form > div {
+    margin-bottom: .75rem;
+    gap: .75rem;
+  }
+  .survey form > div:has(input[name='firstName']) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .survey input,
+  .survey select {
+    min-width: 0;
+    padding-left: .625rem;
+    font-size: 1rem;
+  }
+}
+
+.survey > div {
+  background-color: #151515;
+}
+
+.survey label span[class*="normal-case"] {
+  color: #ddd;
+}
+
+/* As on the repair page, keep the floating chat clear of active fields. */
+@media (max-width: 1150px) {
+  body:has(.survey:focus-within) button[aria-label="Chat with Target Roofing"] {
+    visibility: hidden;
+    transition: none;
+  }
+}
+
+.survey a[href^="tel:"] {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
