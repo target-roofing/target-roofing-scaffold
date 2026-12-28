@@ -148,47 +148,141 @@ function TrustSignalsSection() {
 /* ------------------------------------------------------------------ */
 /*  1. HERO                                                            */
 /* ------------------------------------------------------------------ */
+const homepageVideoId = 'yz5H6FkrWhs'
+
+type BackgroundPlayer = { destroy: () => void }
+type YouTubeApi = {
+  Player: new (element: HTMLElement, options: {
+    videoId: string
+    playerVars: Record<string, string | number>
+    events: {
+      onReady: (event: { target: { getIframe: () => HTMLIFrameElement; mute: () => void } }) => void
+      onStateChange: (event: { data: number }) => void
+    }
+  }) => BackgroundPlayer
+  PlayerState: { PLAYING: number }
+}
+
+let youtubeApi: Promise<YouTubeApi> | undefined
+
+function loadYouTubeApi() {
+  if (youtubeApi) return youtubeApi
+
+  const host = window as Window & { YT?: YouTubeApi; onYouTubeIframeAPIReady?: () => void }
+  youtubeApi = new Promise<YouTubeApi>((resolve, reject) => {
+    if (host.YT?.Player) {
+      resolve(host.YT)
+      return
+    }
+
+    host.onYouTubeIframeAPIReady = () => {
+      if (host.YT) resolve(host.YT)
+    }
+    const script = document.createElement('script')
+    script.src = 'https://www.youtube.com/iframe_api'
+    script.async = true
+    script.onerror = () => {
+      script.remove()
+      youtubeApi = undefined
+      reject(new Error('YouTube player API could not load'))
+    }
+    document.head.append(script)
+  })
+  return youtubeApi
+}
+
+function HeroBackgroundVideo() {
+  const container = useRef<HTMLDivElement>(null)
+  const [showVideo, setShowVideo] = useState(false)
+
+  useEffect(() => {
+    const host = container.current
+    if (!host) return
+
+    let active = true
+    let player: BackgroundPlayer | undefined
+    let reveal: ReturnType<typeof setTimeout> | undefined
+    void loadYouTubeApi().then((api) => {
+      if (!active) return
+      const mount = document.createElement('div')
+      host.append(mount)
+      player = new api.Player(mount, {
+        videoId: homepageVideoId,
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          loop: 1,
+          mute: 1,
+          origin: window.location.origin,
+          playlist: homepageVideoId,
+          playsinline: 1,
+          rel: 0,
+          start: 3,
+        },
+        events: {
+          onReady: ({ target }) => {
+            if (!active) return
+            const iframe = target.getIframe()
+            iframe.title = 'Target Roofing Background Video'
+            iframe.tabIndex = -1
+            target.mute()
+          },
+          onStateChange: ({ data }) => {
+            if (!active) return
+            clearTimeout(reveal)
+            if (data !== api.PlayerState.PLAYING) {
+              setShowVideo(false)
+              return
+            }
+            // Wait for YouTube's transient playback controls to fade before revealing the video.
+            reveal = setTimeout(() => setShowVideo(true), 4500)
+          },
+        },
+      })
+    }).catch(() => {
+      // The preloaded project photo stays visible if the player is unavailable.
+    })
+
+    return () => {
+      active = false
+      clearTimeout(reveal)
+      player?.destroy()
+    }
+  }, [])
+
+  return (
+    <div
+      ref={container}
+      className={`pointer-events-none absolute left-1/2 top-1/2 h-[max(100cqh,56.25cqw)] w-[max(100cqw,177.78cqh)] -translate-x-1/2 -translate-y-1/2 [&>iframe]:block [&>iframe]:h-full [&>iframe]:w-full ${showVideo ? 'visible' : 'invisible'}`}
+    />
+  )
+}
+
 function HeroSection() {
   const [showBackgroundVideo, setShowBackgroundVideo] = useState(false)
   useEffect(() => {
-    // CSS hiding alone still lets the mobile browser load YouTube scripts.
-    const desktop = window.matchMedia('(min-width: 768px)')
-    const update = () => setShowBackgroundVideo(desktop.matches)
+    const desktopMotion = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)')
+    const update = () => setShowBackgroundVideo(desktopMotion.matches)
     update()
-    desktop.addEventListener('change', update)
-    return () => desktop.removeEventListener('change', update)
+    desktopMotion.addEventListener('change', update)
+    return () => desktopMotion.removeEventListener('change', update)
   }, [])
   const audiences = ['Homeowners', 'Property Managers', 'Property Owners', 'Condos/HOAs', 'Contractors']
 
   return (
-    <section className="relative -mt-[7.5rem] min-h-screen lg:h-screen overflow-hidden flex items-center pt-36 pb-12 lg:pt-[7.5rem] lg:pb-0 bg-[var(--black)]">
-      {/* YouTube video background
-          - bg-black prevents flash of white while iframe loads
-          - YouTube params handle autoplay, muted, loop, playsInline
-          - preload="metadata" not applicable to iframes
-          - TODO: Add a WebP poster image for the video container to improve
-            perceived load time (show static frame while YouTube iframe loads) */}
-      <div className="absolute inset-0 z-0 bg-black">
-        {showBackgroundVideo && <iframe
-          className="hidden md:block absolute top-1/2 left-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-          style={{ minWidth: '100vw', minHeight: '100vh' }}
-          src="https://www.youtube.com/embed/yz5H6FkrWhs?autoplay=1&mute=1&loop=1&playlist=yz5H6FkrWhs&controls=0&showinfo=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&start=3&origin=https://targetroofers.com"
-          title="Target Roofing Background Video"
-          allow="autoplay; encrypted-media"
-          allowFullScreen
-          loading="lazy"
-        />}
-        {/* Mobile fallback: no iframe/video load on small screens for performance */}
-        <div className="md:hidden absolute inset-0 bg-gradient-to-b from-black via-gray-900 to-black">
-          <Image
-            src="/images/backgrounds/hero-fallback.jpg"
-            alt="Target Roofing Background Fallback"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-50"
-          />
-        </div>
+    <section className="relative -mt-[7.5rem] overflow-hidden bg-[var(--black)] pb-8 pt-40">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 [container-type:size]">
+        <Image
+          src="/images/portfolio/regatta.jpg"
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover"
+        />
+        {showBackgroundVideo && <HeroBackgroundVideo />}
       </div>
 
       {/* Dark overlay */}
@@ -196,7 +290,7 @@ function HeroSection() {
 
       {/* Content */}
       <div className="relative z-[2] mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Text Column */}
           <div className="col-span-1 lg:col-span-7 text-left text-white flex flex-col justify-center">
             <h1 className="animate-fade-in-up mb-4 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl font-[family-name:var(--font-display)] uppercase leading-[0.82]">
@@ -267,13 +361,6 @@ function HeroSection() {
               headingLevel={2}
             />
           </div>
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 z-[2] -translate-x-1/2 animate-bounce hidden lg:block">
-        <div className="h-10 w-6 rounded-full border-2 border-white/40 flex items-start justify-center pt-2">
-          <div className="h-2 w-1 bg-white/70 rounded-full" />
         </div>
       </div>
     </section>
