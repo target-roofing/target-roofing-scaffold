@@ -4,6 +4,7 @@ type Project = {
   slug: string; name: string; city: CitySlug; metric: string; system: string
   summary: string; record: string; question: string; guidance: string
   details: [string, string][]; article: string
+  photo?: { src: string; alt: string; width: number; height: number }
 }
 
 export const caseStudies: Project[] = [
@@ -16,6 +17,13 @@ export const caseStudies: Project[] = [
     question: 'How much of the deck needs replacing?',
     guidance: 'Ask the contractor to mark the affected areas on a plan and separate deck work from membrane work in the estimate. The area of steel replaced is not necessarily the total roof area. Agree on how additional concealed damage will be documented and approved.',
     article: 'salvation-army-fort-myers-roof-deck-replacement',
+    // Target Roofing's January 2019 project announcement published this photo.
+    photo: {
+      src: '/images/portfolio/salvation-army-fowler-street.jpg',
+      alt: 'Aerial view of the white TPO roof on the Salvation Army building on Fowler Street',
+      width: 855,
+      height: 632,
+    },
   },
   {
     slug: 'willow-glen-port-charlotte', name: 'Willow Glen', city: 'port-charlotte',
@@ -26,6 +34,12 @@ export const caseStudies: Project[] = [
     question: 'How can a board keep track of 33 roofs?',
     guidance: 'Use the same building numbers on the roof plan, proposal, resident notices and completion photos. Ask for a separate sign-off for each building so that an open item on one roof does not get lost in the community total.',
     article: 'willow-glen-port-charlotte-tile-reroof',
+    photo: {
+      src: '/images/portfolio/willow-glen.jpg',
+      alt: 'Aerial view of tile roofing work on Willow Glen condominium buildings',
+      width: 460,
+      height: 295,
+    },
   },
   {
     slug: 'saint-ann-jubilee-center-naples', name: 'Saint Ann Jubilee Center', city: 'naples',

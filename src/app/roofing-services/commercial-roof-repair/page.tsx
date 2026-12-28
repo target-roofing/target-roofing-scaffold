@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import InlineLeadForm from '@/components/InlineLeadForm'
+import VideoCard from '@/components/VideoCard'
 
 export const metadata: Metadata = {
   title: 'Commercial Roof Repair in Southwest Florida',
@@ -42,8 +43,8 @@ export default function CommercialRoofRepairPage() {
     <div className="bg-[var(--gray-50)] border-b border-[var(--gray-200)]"><div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
       <Breadcrumbs items={[{ name: 'Roofing Services', href: '/roofing-services' }, { name: 'Commercial Roof Repair' }]} />
     </div></div>
-    <section className="bg-[var(--black)] text-white py-8 md:py-20">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+    <section className="bg-[var(--black)] text-white py-5 lg:py-10">
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-14 lg:px-8">
         <div>
           <p className="text-[var(--red-light)] font-bold uppercase tracking-widest mb-4">Businesses · Property Managers · Condominiums &amp; HOAs</p>
           <h1 className="text-4xl md:text-5xl font-bold uppercase font-[family-name:var(--font-display)] leading-tight mb-6">Commercial Roof Repair in Southwest Florida</h1>
@@ -51,9 +52,24 @@ export default function CommercialRoofRepairPage() {
           <a href="#lead-form" className="inline-flex min-h-11 px-7 py-4 bg-[var(--red)] font-bold uppercase rounded hover:bg-[var(--red-dark)]">Request Roof Repair</a>
           <a href="tel:+12393325707" className="block mt-5 text-white underline underline-offset-4">Call 239-332-5707 for an active leak</a>
           <p className="text-sm text-[var(--gray-400)] mt-3">Confirm current availability and the next step with the team.</p>
+          <div className="mt-6 max-w-lg">
+            <VideoCard video={{
+              url: 'https://www.youtube.com/embed/Ywio4IhCQPI',
+              title: 'How Target Roofing traces a leak',
+              description: 'See how an interior check and a controlled water test help pinpoint the source.',
+            }} />
+          </div>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden border-l-4 border-[var(--red)]">
-          <Image src="/images/crew/crew-roof-inspection-hires.png" alt="Roof inspection image from Target Roofing's service gallery" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+        <div id="lead-form" tabIndex={-1} className="min-w-0 scroll-mt-36 [&>div]:p-4 [&_form]:space-y-3 [&_form_.grid]:gap-2">
+          <InlineLeadForm
+            defaultService="repairs"
+            repairType="commercial"
+            title="Request Commercial Roof Repair"
+            subtitle="Tell us what’s happening at your building. We’ll follow up about an evaluation and written repair scope."
+            buttonText="Send Repair Request"
+            formId="commercial-repair"
+            darkTheme
+          />
         </div>
       </div>
     </section>
@@ -65,6 +81,9 @@ export default function CommercialRoofRepairPage() {
       </div>
       <div className="bg-[var(--gray-50)] border-t-4 border-[var(--red)] p-8"><h3 className="text-2xl font-bold uppercase mb-4 font-[family-name:var(--font-display)]">Make the repair scope clear</h3>
         <ul className="list-disc pl-5 space-y-3 text-[var(--gray-600)]"><li>Areas evaluated and the condition supporting the recommendation.</li><li>Repair locations, materials and compatibility with the existing roof.</li><li>Temporary measures versus permanent work, including any follow-up needed.</li><li>Access, occupant protection, scheduling and written coverage terms.</li><li>How hidden damage, additional work and approval changes will be handled.</li></ul>
+        <div className="relative mt-6 aspect-[4/3] overflow-hidden">
+          <Image src="/images/crew/crew-roof-inspection-hires.png" alt="Roof inspection image from Target Roofing's service gallery" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+        </div>
       </div>
     </div></section>
     <section className="bg-[var(--gray-50)] py-16 md:py-24"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -91,16 +110,6 @@ export default function CommercialRoofRepairPage() {
     <section className="bg-[var(--gray-50)] py-16"><div className="mx-auto max-w-4xl px-4 sm:px-6">
       <h2 className="text-3xl font-bold uppercase mb-8 font-[family-name:var(--font-display)]">Commercial roof repair questions</h2>
       <div className="divide-y divide-[var(--gray-200)]">{questions.map(item => <div key={item.q} className="py-6"><h3 className="text-xl font-bold mb-3">{item.q}</h3><p className="text-[var(--gray-600)] leading-relaxed">{item.a}</p></div>)}</div>
-    </div></section>
-    <section id="lead-form" tabIndex={-1} className="bg-[var(--red)] py-6 md:py-16 scroll-mt-32"><div className="mx-auto max-w-3xl px-4 sm:px-6">
-      <InlineLeadForm
-        defaultService="repairs"
-        repairType="commercial"
-        title="Request Commercial Roof Repair"
-        subtitle="Tell us what’s happening at your building. We’ll follow up about an evaluation and written repair scope."
-        buttonText="Send Repair Request"
-        formId="commercial-repair"
-      />
     </div></section>
   </>
 }
