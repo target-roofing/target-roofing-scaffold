@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { CITIES, SERVICES } from '@/lib/locations'
 import { NEWS_PAGE_COUNT, newsPageHref } from '@/lib/news'
+import { fortMyersOffice } from '@/lib/fort-myers-office'
 import blogsData from '@/data/blogs.json'
 
 import { caseStudies, projectPath } from '@/data/project-studies'
@@ -45,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/mobile-privacy-policy',
     '/commercial-hoa-roof-maintenance',
     '/locations',
+    fortMyersOffice.path,
   ]
 
   const cityHubPages = CITIES.map((city) => `/locations/${city}`)
