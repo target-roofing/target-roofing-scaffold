@@ -1,28 +1,49 @@
 import Image from 'next/image'
 import styles from './project-photo-board.module.css'
 
-const photoRows = [
-  ['willow-glen.jpg', 'regatta.jpg', 'market-place-commons.jpg', 'barron-collier-high-school.jpg'],
-  ['riverside-club.jpg', 'rt-moore-warehouse.jpg', 'st-ann-s-elementary.jpg', 'big-arts-performing-arts-theater.jpg'],
+const photoPairs = [
+  {
+    initial: 'riverside-club.jpg',
+    alternate: 'regatta.jpg',
+    sizes: '(min-width: 768px) 60vw, 100vw',
+    className: styles.lead,
+  },
+  {
+    initial: 'willow-glen.jpg',
+    alternate: 'rt-moore-warehouse.jpg',
+    sizes: '(min-width: 768px) 40vw, 50vw',
+    className: '',
+  },
+  {
+    initial: 'market-place-commons.jpg',
+    alternate: 'barron-collier-high-school.jpg',
+    sizes: '(min-width: 768px) 40vw, 50vw',
+    className: '',
+  },
 ]
 
 export default function ProjectPhotoBoard() {
   return (
     <div aria-hidden="true" className={styles.board}>
-      {photoRows.map(row => (
-        <div className={styles.track} key={row[0]}>
-          {[...row, ...row.slice(0, 3)].map((file, index) => (
-            <div className={styles.tile} key={file + index}>
-              <Image
-                src={'/images/portfolio/' + file}
-                alt=""
-                fill
-                loading="eager"
-                sizes="(max-width: 639px) 50vw, 33vw"
-                className={styles.photo}
-              />
-            </div>
-          ))}
+      {photoPairs.map(({ initial, alternate, sizes, className }) => (
+        <div className={`${styles.tile} ${className}`} key={initial}>
+          <Image
+            src={`/images/portfolio/${initial}`}
+            alt=""
+            fill
+            sizes={sizes}
+            preload={className === styles.lead}
+            className={styles.photo}
+          />
+          <Image
+            src={`/images/portfolio/${alternate}`}
+            alt=""
+            fill
+            sizes={sizes}
+            loading="eager"
+            fetchPriority="low"
+            className={`${styles.photo} ${styles.alternate}`}
+          />
         </div>
       ))}
     </div>
