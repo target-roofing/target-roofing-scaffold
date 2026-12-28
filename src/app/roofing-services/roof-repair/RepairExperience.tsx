@@ -224,13 +224,13 @@ export default function RepairExperience({
       <section id="price">
         <div className="wrap split">
           <div className="cost">
-            <h2>{newRoofSurvey ? 'Planning a commercial roof project' : commercial ? 'What goes into a commercial repair estimate?' : 'How much will my roof repair cost?'}</h2>
+            <h2>{newRoofSurvey ? 'Planning a commercial roof project' : 'Time and materials vs. a repair estimate'}</h2>
             <p>
               {newRoofSurvey
                 ? 'Start with how the building is used, what equipment sits on the roof and how the crew can access it. Bring any plans or roof records you have to the survey.'
                 : commercial
-                  ? 'The survey is free. Repair pricing depends on the roof system, the extent of any wet materials and how crews can reach the work area while the building stays in use.'
-                  : 'The survey is free. The repair price depends on access, materials and how far water has spread. Resetting one loose tile takes less work than lifting a whole section to replace wet wood underneath.'}
+                  ? 'For a leak at your business, condo or managed property, you can start with a free survey or ask us to schedule a repair crew.'
+                  : 'For a leak at home, you can start with a free survey or ask us to schedule a repair crew.'}
             </p>
             <div className="pricingDetails">
               {newRoofSurvey ? (
@@ -240,33 +240,28 @@ export default function RepairExperience({
                   <h3>Coordinate work at the property</h3>
                   <p>Confirm staging areas, tenant notices and hours when deliveries or work would disrupt operations.</p>
                 </>
-              ) : commercial ? (
-                <>
-                  <h3>What should the written scope include?</h3>
-                  <p>Look for the source of the leak, photos, the areas being repaired and compatible materials. Ask which measures are temporary and who approves extra work if the crew finds wet insulation.</p>
-                  <h3>How will the building stay accessible?</h3>
-                  <p>Identify who can give the crew roof access and approve work. Flag operating hours, tenant notices, parking and loading zones before scheduling.</p>
-                </>
               ) : (
                 <>
-                  <h3>When is a repair enough?</h3>
+                  <h3>Written repair estimate</h3>
                   <p>
-                    If the leak is isolated and the surrounding roof is sound, we can quote just that area. If
-                    several areas keep leaking or the underlayment is failing across the roof, ask for a{' '}
-                    <Link href="/roofing-services/roof-replacement">roof replacement</Link> price alongside the
-                    repair estimate.
+                    A surveyor looks at the roof first. You get a written scope and price for that work
+                    to review before you approve the repair.
                   </p>
-                  <h3>What will I pay for?</h3>
+                  <h3>Time and materials</h3>
                   <p>
-                    You’ll see photos and an itemized estimate before you approve work. Ask which items have a
-                    fixed price, which are billed by the hour plus materials, and how you’ll approve additional
-                    work if we uncover damage.
+                    You approve the agreement first, then we schedule two technicians. We can usually
+                    get a crew out sooner this way. Your invoice is based on the hours each technician
+                    works and the materials used. A minimum service charge applies, and we send
+                    photos of the work with your invoice.
                   </p>
+                  {commercial && (
+                    <p>When you call, tell us who can arrange roof access and flag any tenant or operating-hour restrictions.</p>
+                  )}
                 </>
               )}
             </div>
             <a href="#request" className="btn">
-              {commercial && !newRoofSurvey ? 'Request a repair survey' : 'Request a free survey'} <ArrowRight />
+              {newRoofSurvey ? 'Request a free survey' : 'Discuss your repair options'} <ArrowRight />
             </a>
           </div>
           <div className="pricingVideo">
@@ -277,11 +272,9 @@ export default function RepairExperience({
               active={active}
               selectFilm={selectFilm}
             />
-            <p className="caption">
-              {commercial
-                ? 'See how fixed estimates and time-and-materials billing work before approving a scope.'
-                : 'Target Roofing explains fixed estimates and billing for time and materials.'}
-            </p>
+            {newRoofSurvey && (
+              <p className="caption">See how fixed estimates and time-and-materials billing work before approving a scope.</p>
+            )}
           </div>
         </div>
       </section>
