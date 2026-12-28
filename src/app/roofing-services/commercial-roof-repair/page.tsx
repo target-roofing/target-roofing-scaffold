@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { Phone } from 'lucide-react'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import InlineLeadForm from '@/components/InlineLeadForm'
 import VideoCard from '@/components/VideoCard'
@@ -45,20 +46,21 @@ export default function CommercialRoofRepairPage() {
     </div></div>
     <section className="bg-[var(--black)] text-white py-5 lg:py-10">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-14 lg:px-8">
-        <div>
+        <div className="min-w-0">
           <p className="text-[var(--red-light)] font-bold uppercase tracking-widest mb-4">Businesses · Property Managers · Condominiums &amp; HOAs</p>
           <h1 className="text-4xl md:text-5xl font-bold uppercase font-[family-name:var(--font-display)] leading-tight mb-6">Commercial Roof Repair in Southwest Florida</h1>
           <p className="text-lg text-[var(--gray-300)] mb-5">Get a clear scope for your building&apos;s roof problem. Target Roofing serves Lee, Collier, Charlotte and Sarasota counties with roof repair services for operating businesses and managed properties.</p>
-          <a href="#lead-form" className="inline-flex min-h-11 px-7 py-4 bg-[var(--red)] font-bold uppercase rounded hover:bg-[var(--red-dark)]">Request Roof Repair</a>
-          <a href="tel:+12393325707" className="block mt-5 text-white underline underline-offset-4">Call 239-332-5707 for an active leak</a>
-          <p className="text-sm text-[var(--gray-400)] mt-3">Confirm current availability and the next step with the team.</p>
-          <div className="mt-6 max-w-lg">
-            <VideoCard video={{
+          <div className="max-w-lg">
+            <VideoCard autoplayWhenVisible video={{
               url: 'https://www.youtube.com/embed/Ywio4IhCQPI',
               title: 'How Target Roofing traces a leak',
               description: 'See how an interior check and a controlled water test help pinpoint the source.',
             }} />
           </div>
+          <a href="tel:+12393325707" className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded bg-[var(--red)] px-4 py-3 text-sm font-bold uppercase hover:bg-[var(--red-dark)] sm:w-auto">
+            <Phone aria-hidden="true" className="size-4" /> Call 239-332-5707 for an active leak
+          </a>
+          <p className="text-sm text-[var(--gray-400)] mt-3">Confirm current availability and the next step with the team.</p>
         </div>
         <div id="lead-form" tabIndex={-1} className="min-w-0 scroll-mt-36 [&>div]:p-4 [&_form]:space-y-3 [&_form_.grid]:gap-2">
           <InlineLeadForm
