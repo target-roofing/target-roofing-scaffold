@@ -223,8 +223,8 @@ function HeroSection() {
           alt="Target Roofing"
           width={1055}
           height={237}
-          sizes="(max-width: 639px) 74vw, 520px"
-          className="h-auto w-[min(74vw,520px)] opacity-45"
+          sizes="(max-width: 714px) 84vw, 600px"
+          className="h-auto w-[min(84vw,600px)] opacity-80"
         />
         <h1 className="font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight drop-shadow-md sm:text-5xl">
           Projects
@@ -368,7 +368,7 @@ function ProjectGrid({
         )}
 
         {/* Grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, i) => (
             <ProjectCard
               key={project.name}
@@ -441,7 +441,7 @@ function ProjectCard({
 
   const content = (
       <div
-        className={`relative aspect-[4/3] bg-gradient-to-br ${colors.gradient} flex flex-col justify-end p-6 overflow-hidden`}
+        className={`relative aspect-[5/4] sm:aspect-[16/10] md:aspect-[4/3] bg-gradient-to-br ${colors.gradient} flex flex-col justify-end p-5 sm:p-6 overflow-hidden`}
       >
         {/* Project Image */}
         {imageSrc && !imageError && (
@@ -450,7 +450,7 @@ function ProjectCard({
               src={imageSrc}
               alt={cover?.alt ?? ''}
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+              sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 767px) calc(100vw - 48px), (max-width: 1279px) calc(50vw - 44px), 390px"
               className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
               onError={() => setImageError(true)}
             />
@@ -490,20 +490,15 @@ function ProjectCard({
         </div>
 
         {/* Project name */}
-        <h3 className="relative z-10 text-xl font-bold uppercase text-white font-[family-name:var(--font-display)] leading-tight drop-shadow-lg">
+        <h3 className="relative z-10 text-2xl font-bold uppercase text-white font-[family-name:var(--font-display)] leading-tight drop-shadow-lg">
           {project.name}
         </h3>
 
-        {project.address && <p className="relative z-10 mt-1 text-sm text-white">{project.address}</p>}
+        {project.address && <p className="relative z-10 mt-1 text-base leading-snug text-white">{project.address}</p>}
 
-        {/* Hover overlay */}
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-[var(--red)]/0 transition-all duration-300 group-hover:bg-[var(--red)]/85">
-          <div className="flex items-center gap-2 text-white opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-            <Eye className="h-5 w-5" />
-            <span className="text-base font-bold uppercase tracking-wider font-[family-name:var(--font-display)]">
-              View Project
-            </span>
-          </div>
+        <div className="pointer-events-none absolute top-4 right-4 z-20 flex items-center gap-2 rounded-full bg-black/80 px-3 py-1.5 text-sm font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+          <Eye className="h-4 w-4" />
+          View Project
         </div>
       </div>
   )
