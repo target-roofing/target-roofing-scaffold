@@ -14,7 +14,6 @@ import {
   X,
 } from 'lucide-react'
 import AnimateIn from '@/components/AnimateIn'
-import RoofSchematic from '@/components/RoofSchematic'
 import ProjectPhotoBoard from './ProjectPhotoBoard'
 
 /* ------------------------------------------------------------------ */
@@ -207,6 +206,7 @@ export default function OurProjectsPage() {
         />
       )}
 
+      <ProjectWriteUps />
       <StatsBar />
       <CTASection />
     </>
@@ -243,46 +243,44 @@ function ProjectStories({ title, projects }: { title: string; projects: typeof c
 /* ------------------------------------------------------------------ */
 function HeroSection() {
   return (
-    <section className="relative -mt-[7.5rem] overflow-hidden bg-[var(--black)]">
-      {/* Roof schematic background */}
-      <RoofSchematic className="text-white/[0.04] z-0" />
-
-      {/* Diagonal red accent stripe */}
-      <div
-        className="absolute inset-0 z-0 opacity-[0.07]"
-        style={{
-          backgroundImage: `repeating-linear-gradient(
-            -45deg,
-            transparent,
-            transparent 80px,
-            var(--red) 80px,
-            var(--red) 82px
-          )`,
-        }}
-      />
-
-      {/* Noise overlay */}
-      <div className="absolute inset-0 z-[1] noise-overlay" />
-
-      <div className="relative z-[2] mx-auto grid max-w-7xl items-center gap-7 px-4 pt-40 pb-8 text-white sm:px-6 sm:pt-48 sm:pb-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 lg:px-8">
-        <div>
-          <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl xl:text-6xl font-[family-name:var(--font-display)] uppercase">
-            Projects by<br />
-            <span className="text-[#f04444]">Target Roofing</span>
-          </h1>
-          <p className="max-w-xl text-base leading-relaxed text-white/80">
-            You&apos;ll see our handiwork, including roofing for new construction,
-            full roof replacement projects, and repairs and maintenance.
-            {' '}Read historical project details for{' '}
-            <Link href="/target-news/salvation-army-fort-myers-roof-deck-replacement" className="text-white underline underline-offset-4">Salvation Army in Fort Myers</Link>,{' '}
-            <Link href="/target-news/saint-ann-jubilee-center-naples-tpo-reroof" className="text-white underline underline-offset-4">Saint Ann Jubilee Center in Naples</Link>,{' '}
-            <Link href="/target-news/willow-glen-port-charlotte-tile-reroof" className="text-white underline underline-offset-4">Willow Glen in Port Charlotte</Link> and{' '}
-            <Link href="/target-news/southern-spring-stamping-venice-coating-reroof" className="text-white underline underline-offset-4">Southern Spring &amp; Stamping in Venice</Link>.
-          </p>
-        </div>
-        <ProjectPhotoBoard />
+    <section className="relative isolate -mt-[7.5rem] grid min-h-svh place-items-center overflow-hidden bg-[var(--black)] px-4 pt-[7.5rem]">
+      <ProjectPhotoBoard />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.67),rgba(0,0,0,0.18)_74%)]" />
+      <div className="relative grid w-full justify-items-center text-center text-white">
+        <Image
+          src="/images/logos/target-roofing-logo-2x.png"
+          alt=""
+          width={1055}
+          height={237}
+          sizes="(max-width: 639px) 70vw, 380px"
+          className="mb-5 h-auto w-[min(70vw,380px)] opacity-30 brightness-0 invert sm:mb-7"
+        />
+        <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,8vw,6rem)] font-extrabold leading-[0.98] tracking-[-0.035em] uppercase [text-shadow:0_3px_24px_rgba(0,0,0,0.5)]">
+          Projects by<br />
+          Target Roofing
+        </h1>
       </div>
     </section>
+  )
+}
+
+function ProjectWriteUps() {
+  const stories = [
+    ['Salvation Army in Fort Myers', '/target-news/salvation-army-fort-myers-roof-deck-replacement'],
+    ['Saint Ann Jubilee Center in Naples', '/target-news/saint-ann-jubilee-center-naples-tpo-reroof'],
+    ['Willow Glen in Port Charlotte', '/target-news/willow-glen-port-charlotte-tile-reroof'],
+    ['Southern Spring & Stamping in Venice', '/target-news/southern-spring-stamping-venice-coating-reroof'],
+  ]
+
+  return (
+    <nav aria-label="Project write-ups" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <h2 className="mb-3 text-lg font-bold">Project write-ups</h2>
+      <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        {stories.map(([title, href]) => (
+          <li key={href}><Link href={href} className="underline underline-offset-4">{title}</Link></li>
+        ))}
+      </ul>
+    </nav>
   )
 }
 
