@@ -251,9 +251,8 @@ export default function RepairExperience({
                   <p>
                     You approve the agreement first, then we schedule two technicians. We can usually
                     get a crew out sooner this way. Labor is billed for the hours each technician works.
-                    We bill materials at our cost plus a 30% markup. If materials cost us $100, the
-                    materials charge on your invoice is $130. A minimum service charge applies, and
-                    we send photos of the work with your invoice.
+                    Materials are billed at cost plus 30%. A minimum service charge applies, and we
+                    send photos of the work with your invoice.
                   </p>
                   {commercial && (
                     <p>When you call, tell us who can arrange roof access and flag any tenant or operating-hour restrictions.</p>
