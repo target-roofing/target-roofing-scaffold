@@ -246,20 +246,15 @@ function HeroSection() {
     <section className="relative isolate -mt-[7.5rem] grid min-h-svh place-items-center overflow-hidden bg-[var(--black)] px-4 pt-[7.5rem]">
       <ProjectPhotoBoard />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.67),rgba(0,0,0,0.18)_74%)]" />
-      <div className="relative grid w-full justify-items-center text-center text-white">
-        <Image
-          src="/images/logos/target-roofing-logo-2x.png"
-          alt=""
-          width={1055}
-          height={237}
-          sizes="(max-width: 639px) 70vw, 380px"
-          className="mb-5 h-auto w-[min(70vw,380px)] opacity-30 brightness-0 invert sm:mb-7"
-        />
-        <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,8vw,6rem)] font-extrabold leading-[0.98] tracking-[-0.035em] uppercase [text-shadow:0_3px_24px_rgba(0,0,0,0.5)]">
-          Projects by<br />
-          Target Roofing
-        </h1>
-      </div>
+      <h1 className="sr-only">Projects by Target Roofing</h1>
+      <Image
+        src="/images/logos/target-roofing-logo-2x.png"
+        alt=""
+        width={1055}
+        height={237}
+        sizes="(max-width: 639px) 74vw, 520px"
+        className="relative h-auto w-[min(74vw,520px)] opacity-45"
+      />
     </section>
   )
 }
