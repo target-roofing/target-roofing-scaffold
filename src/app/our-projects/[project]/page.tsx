@@ -63,10 +63,11 @@ export default async function ProjectPage(props: Props) {
     </header>
     {(p.beforeAfter || p.photo || p.additionalPhotos?.length) && <section aria-labelledby="project-photos" className="mx-auto max-w-6xl px-5 pt-10">
       <h2 id="project-photos" className="mb-4 text-3xl font-bold font-[family-name:var(--font-display)]">Project photos</h2>
-      {p.beforeAfter ? <div className="grid items-start gap-5 sm:grid-cols-2">
+      {p.photo && <div className="mb-5 max-w-2xl"><Photo photo={p.photo} /></div>}
+      {p.beforeAfter && <div className="grid items-start gap-5 sm:grid-cols-2">
         <Photo photo={p.beforeAfter.before} label="Before" />
         <Photo photo={p.beforeAfter.after} label="After" />
-      </div> : p.photo && <div className="max-w-2xl"><Photo photo={p.photo} /></div>}
+      </div>}
       {!!p.additionalPhotos?.length && <div className="mt-5 grid items-start gap-5 sm:grid-cols-2">
         {p.additionalPhotos.map(photo => <Photo key={photo.src} photo={photo} />)}
       </div>}

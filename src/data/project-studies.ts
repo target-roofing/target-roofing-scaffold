@@ -77,13 +77,11 @@ export const caseStudies: Project[] = [
     record: 'The before photo shows the existing roof surface near the rooftop equipment and raised wall. The after photos show the new white roof surface around the equipment and along the roof edges.',
     details: [['Property', 'Condominium'], ['Scope', 'Flat roof replacement']],
     // ProLine 1277; CompanyCam 113159752.
+    photo: { src: '/images/portfolio/bermuda-club-b-cover.jpg', alt: 'Exterior of Bermuda Club Building B in Fort Myers', width: 300, height: 225, caption: 'Project overview' },
     beforeAfter: {
       before: { src: '/images/portfolio/bermuda-club-b-before.jpg', alt: 'Original flat roof at Bermuda Club Building B beside a raised wall and rooftop equipment', width: 750, height: 1000 },
       after: { src: '/images/portfolio/bermuda-club-b-after.jpg', alt: 'New white roof at Bermuda Club Building B surrounding the rooftop equipment', width: 750, height: 1000 },
     },
-    additionalPhotos: [
-      { src: '/images/portfolio/bermuda-club-b-detail.jpg', alt: 'Another view of the completed white roof and raised walls at Bermuda Club Building B', width: 750, height: 1000, caption: 'Completed roof from the opposite side' },
-    ],
   },
   {
     slug: 'parcel-c-naples', name: 'Parcel C', city: 'naples',
@@ -95,13 +93,11 @@ export const caseStudies: Project[] = [
     details: [['Scope', 'New flat roof'], ['Property', 'New construction']],
     service: { href: '/roofing-services#new-roofs', label: 'New construction roofing' },
     // ProLine 2758 (completion stage); CompanyCam 102692096.
+    photo: { src: '/images/portfolio/naples-parcel-c-cover.jpg', alt: 'Front entrance and canopy at Parcel C in Naples', width: 300, height: 225, caption: 'Project overview' },
     beforeAfter: {
       before: { src: '/images/portfolio/naples-parcel-c-before.jpg', alt: 'Exposed metal roof deck before roofing installation at Parcel C in Naples', width: 1000, height: 750 },
       after: { src: '/images/portfolio/naples-parcel-c-after.jpg', alt: 'Finished white roof surface against a parapet and drainage opening at Parcel C', width: 750, height: 1000 },
     },
-    additionalPhotos: [
-      { src: '/images/portfolio/naples-parcel-c-detail.jpg', alt: 'Finished roofing detail around a rooftop penetration at Parcel C', width: 750, height: 1000, caption: 'Roof detail at a rooftop penetration' },
-    ],
   },
   {
     slug: 'lake-kennedy-recreation-center-cape-coral', name: 'Lake Kennedy Recreation Center', city: 'cape-coral',
@@ -112,13 +108,11 @@ export const caseStudies: Project[] = [
     record: 'The project covered roof replacement and carport repairs. The photos document the recreation center’s covered entrance before and after the work.',
     details: [['Property', 'City recreation center'], ['Scope', 'Roof replacement and carport repairs']],
     // ProLine 2302; CompanyCam 98271270.
+    photo: { src: '/images/portfolio/lake-kennedy-cover.jpg', alt: 'Front of Lake Kennedy Recreation Center in Cape Coral', width: 400, height: 185, caption: 'Project overview' },
     beforeAfter: {
       before: { src: '/images/portfolio/lake-kennedy-before.jpg', alt: 'Covered entrance to Lake Kennedy Recreation Center before roof and carport work', width: 750, height: 1000 },
       after: { src: '/images/portfolio/lake-kennedy-after.jpg', alt: 'Repaired covered entrance above the main doors at Lake Kennedy Recreation Center', width: 1000, height: 750 },
     },
-    additionalPhotos: [
-      { src: '/images/portfolio/lake-kennedy-detail.jpg', alt: 'Side view of the completed covered entrance and trim at Lake Kennedy Recreation Center', width: 1000, height: 750, caption: 'Side view of the repaired entrance' },
-    ],
   },
   {
     slug: 'davis-village-naples', name: 'Davis Village', city: 'naples',
@@ -129,13 +123,11 @@ export const caseStudies: Project[] = [
     record: 'The photos show the old flat roof as materials arrived and the new white roof surface beside the green metal roof.',
     details: [['Property', 'Retail plaza'], ['Scope shown', 'Flat roof replacement at 2800 Davis Boulevard']],
     // ProLine 1946; CompanyCam 110612558 for the 2800 building.
+    photo: { src: '/images/portfolio/davis-village-cover.jpg', alt: 'Storefronts below the green roof at 2800 Davis Boulevard in Naples', width: 300, height: 225, caption: 'Project overview' },
     beforeAfter: {
       before: { src: '/images/portfolio/davis-village-before.jpg', alt: 'Existing dark flat roof at Davis Village as the crew lifts materials onto the building', width: 750, height: 1000 },
       after: { src: '/images/portfolio/davis-village-after.jpg', alt: 'White replacement roof surface beside the green metal roof at Davis Village', width: 563, height: 1000 },
     },
-    additionalPhotos: [
-      { src: '/images/portfolio/davis-village-detail.jpg', alt: 'Finished white roof and flashing at a support below the green metal roof', width: 750, height: 1000, caption: 'Roofing detail at a metal roof support' },
-    ],
   },
   {
     slug: 'fifth-avenue-south-naples', name: '531 Fifth Avenue South', city: 'naples',
@@ -146,15 +138,13 @@ export const caseStudies: Project[] = [
     record: 'The crew documented the original dark roof before installing the replacement covering. The finished photos show the new white roof surface and its edge at the service lane.',
     details: [['Property', 'Downtown commercial building'], ['Scope', 'Flat roof replacement']],
     // ProLine 2830 (paid and closed); CompanyCam 109390055 documents finished roof on October 22.
+    photo: { src: '/images/portfolio/fifth-avenue-south-cover.jpg', alt: 'Wide view of the finished flat roof at 531 Fifth Avenue South', width: 400, height: 300, caption: 'Project overview' },
     beforeAfter: {
       before: { src: '/images/portfolio/fifth-avenue-south-before.jpg', alt: 'Original dark flat roof and rooftop equipment at 531 Fifth Avenue South before replacement', width: 750, height: 1000 },
       after: { src: '/images/portfolio/fifth-avenue-south-after.jpg', alt: 'Completed white flat roof at 531 Fifth Avenue South in Naples', width: 1000, height: 750 },
     },
-    additionalPhotos: [
-      { src: '/images/portfolio/fifth-avenue-south-detail.jpg', alt: 'Roof edge and a small penetration on the replacement roof at 531 Fifth Avenue South', width: 750, height: 1000, caption: 'Finished roof edge along the service lane' },
-    ],
   },
 ]
 export const projectPath = (project: Project) => '/our-projects/' + project.slug
 
-export const projectCover = (project: Project) => project.beforeAfter?.after ?? project.photo
+export const projectCover = (project: Project) => project.photo ?? project.beforeAfter?.after
