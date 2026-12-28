@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { caseStudies, projectPath } from '@/data/project-studies'
-import { CITY_MAP } from '@/lib/locations'
+import { caseStudies, projectCover, projectPath } from '@/data/project-studies'
 import Image from 'next/image'
 import {
   ArrowRight,
@@ -16,6 +15,7 @@ import {
 } from 'lucide-react'
 import AnimateIn from '@/components/AnimateIn'
 import RoofSchematic from '@/components/RoofSchematic'
+import ProjectPhotoBoard from './ProjectPhotoBoard'
 
 /* ------------------------------------------------------------------ */
 /*  Metadata (exported from a separate layout or handled via generateMetadata) */
@@ -95,6 +95,8 @@ type Category =
 interface Project {
   name: string
   categories: Category[]
+  address?: string
+  study?: (typeof caseStudies)[number]
 }
 
 const CATEGORIES: Category[] = [
@@ -114,7 +116,14 @@ const CATEGORIES: Category[] = [
 ]
 
 import PROJECTS_DATA from '@/data/projects.json'
-const PROJECTS: Project[] = PROJECTS_DATA as Project[]
+const recentProjects = caseStudies
+  .filter(project => project.completedOn)
+  .sort((a, b) => (b.completedOn ?? '').localeCompare(a.completedOn ?? ''))
+const projectsByName = new Map(caseStudies.map(project => [project.name, project]))
+const PROJECTS: Project[] = (PROJECTS_DATA as Project[]).map(project => {
+  const study = projectsByName.get(project.name)
+  return { ...project, study, address: study?.address ?? project.address }
+})
 
 /* Category color mapping for card accents & gradients */
 const CATEGORY_COLORS: Record<Category, { gradient: string; accent: string; bg: string }> = {
@@ -134,7 +143,7 @@ const CATEGORY_COLORS: Record<Category, { gradient: string; accent: string; bg: 
 }
 
 /* Geometric pattern SVGs per category type */
-function getPatternStyle(category: Category, index: number): React.CSSProperties {
+function getPatternStyle(category: Category): React.CSSProperties {
   const patterns: Record<string, string> = {
     Churches: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5v20M20 15h20M30 25v30M15 40h30' stroke='%23ffffff' stroke-width='1.5' fill='none' opacity='0.08'/%3E%3C/svg%3E")`,
     'Condos/HOA': `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='5' y='5' width='12' height='12' stroke='%23ffffff' stroke-width='1' fill='none' opacity='0.08'/%3E%3Crect x='23' y='23' width='12' height='12' stroke='%23ffffff' stroke-width='1' fill='none' opacity='0.08'/%3E%3C/svg%3E")`,
@@ -164,29 +173,18 @@ export default function OurProjectsPage() {
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
+  const query = searchQuery.trim().toLowerCase()
   const filteredProjects = PROJECTS.filter((p) => {
     const matchesCategory =
       activeFilter === 'All' || p.categories.includes(activeFilter as Category)
-    const matchesSearch =
-      searchQuery.trim() === '' ||
-      p.name.toLowerCase().includes(searchQuery.toLowerCase())
+    const matchesSearch = [p.name, p.address].some(value => value?.toLowerCase().includes(query))
     return matchesCategory && matchesSearch
   })
 
   return (
     <>
       <HeroSection />
-      <section aria-label="Project details" className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold uppercase mb-4">Inside three Florida reroofs</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {caseStudies.map(p => <Link key={p.slug} href={projectPath(p)}
-            className="block border-l-4 border-[var(--red)] bg-[var(--gray-50)] px-5 py-4 hover:bg-[var(--gray-100)]">
-            <span className="block font-bold text-lg">{p.name} · {CITY_MAP[p.city].name}</span>
-            <span className="block my-1">{p.system} · {p.metric}</span>
-            <span className="font-bold text-[var(--red)] underline underline-offset-4">View project details</span>
-          </Link>)}
-        </div>
-      </section>
+      {recentProjects.length > 0 && <ProjectStories title="Recently completed projects" projects={recentProjects} />}
       <FilterBar
         activeFilter={activeFilter}
         onFilterChange={setActiveFilter}
@@ -211,6 +209,31 @@ export default function OurProjectsPage() {
       <StatsBar />
       <CTASection />
     </>
+  )
+}
+
+function ProjectStories({ title, projects }: { title: string; projects: typeof caseStudies }) {
+  return (
+    <section aria-label={title} className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
+      <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold uppercase mb-4">{title}</h2>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map(project => {
+          const cover = projectCover(project)
+          return <Link key={project.slug} href={projectPath(project)}
+            className="overflow-hidden rounded-lg border border-[var(--gray-200)] bg-[var(--gray-50)] hover:bg-[var(--gray-100)]">
+            {cover && <Image src={cover.src} alt={cover.alt} width={cover.width} height={cover.height}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              className="aspect-video w-full object-cover" />}
+            <div className="p-5">
+              <span className="block text-lg font-bold">{project.name}</span>
+              <span className="block text-sm text-[var(--gray-700)]">{project.address}</span>
+              <span className="my-2 block">{project.system} · {project.metric}</span>
+              <span className="font-bold text-[var(--red)] underline underline-offset-4">View project details</span>
+            </div>
+          </Link>
+        })}
+      </div>
+    </section>
   )
 }
 
@@ -240,28 +263,13 @@ function HeroSection() {
       {/* Noise overlay */}
       <div className="absolute inset-0 z-[1] noise-overlay" />
 
-      {/* Content */}
-      <div className="relative z-[2] flex flex-col items-center justify-center px-4 pt-52 pb-32 text-center text-white sm:pt-56 sm:pb-36">
-        {/* Overline */}
-        <AnimateIn animation="fade-up">
-          <div className="mb-6 flex items-center gap-3">
-            <div className="h-px w-10 bg-[var(--red)]" />
-            <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--red)] font-[family-name:var(--font-display)]">
-              Our Portfolio
-            </span>
-            <div className="h-px w-10 bg-[var(--red)]" />
-          </div>
-        </AnimateIn>
-
-        <AnimateIn animation="fade-up" delay={100}>
-          <h1 className="mb-6 max-w-5xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl font-[family-name:var(--font-display)] uppercase">
+      <div className="relative z-[2] mx-auto grid max-w-7xl items-center gap-7 px-4 pt-40 pb-8 text-white sm:px-6 sm:pt-48 sm:pb-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 lg:px-8">
+        <div>
+          <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl xl:text-6xl font-[family-name:var(--font-display)] uppercase">
             Projects by<br />
-            <span className="text-[var(--red)]">Target Roofing</span>
+            <span className="text-[#f04444]">Target Roofing</span>
           </h1>
-        </AnimateIn>
-
-        <AnimateIn animation="fade-up" delay={250}>
-          <p className="max-w-2xl text-lg leading-relaxed text-white/70 sm:text-xl">
+          <p className="max-w-xl text-base leading-relaxed text-white/80">
             You&apos;ll see our handiwork, including roofing for new construction,
             full roof replacement projects, and repairs and maintenance.
             {' '}Read historical project details for{' '}
@@ -270,7 +278,8 @@ function HeroSection() {
             <Link href="/target-news/willow-glen-port-charlotte-tile-reroof" className="text-white underline underline-offset-4">Willow Glen in Port Charlotte</Link> and{' '}
             <Link href="/target-news/southern-spring-stamping-venice-coating-reroof" className="text-white underline underline-offset-4">Southern Spring &amp; Stamping in Venice</Link>.
           </p>
-        </AnimateIn>
+        </div>
+        <ProjectPhotoBoard />
       </div>
     </section>
   )
@@ -345,7 +354,8 @@ function FilterBar({
           <div className="relative w-full md:w-64 shrink-0">
             <input
               type="text"
-              placeholder="Search projects..."
+              aria-label="Search projects by name or address"
+              placeholder="Search by project or address"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               className="w-full rounded-full border border-[var(--gray-300)] px-4 py-2.5 text-base text-[var(--black)] placeholder-[var(--gray-400)] focus:border-[var(--red)] focus:ring-1 focus:ring-[var(--red)] focus:outline-none transition-colors"
@@ -450,39 +460,26 @@ function ProjectCard({
 }) {
   const primaryCategory = project.categories[0]
   const colors = CATEGORY_COLORS[primaryCategory]
-  const patternStyle = getPatternStyle(primaryCategory, index)
+  const patternStyle = getPatternStyle(primaryCategory)
   const [imageError, setImageError] = useState(false)
 
   const imgSlug = project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-  const imageSrc = `/images/portfolio/${imgSlug}.jpg`
+  const study = project.study
+  const cover = study && projectCover(study)
+  const imageSrc = cover?.src ?? (study ? undefined : `/images/portfolio/${imgSlug}.jpg`)
+  const cardClass = `group relative block overflow-hidden rounded-lg shadow-md transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 cursor-pointer ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`
+  const cardStyle = { transitionDelay: `${Math.min(index * 60, 600)}ms` }
 
-  return (
-    <article
-      role="button"
-      tabIndex={0}
-      aria-label={`View ${project.name} project`}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault()
-          onClick()
-        }
-      }}
-      onClick={onClick}
-      className={`group relative overflow-hidden rounded-lg shadow-md transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 cursor-pointer ${
-        inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-      }`}
-      style={{ transitionDelay: `${Math.min(index * 60, 600)}ms` }}
-    >
-      {/* Card body with gradient bg */}
+  const content = (
       <div
         className={`relative aspect-[4/3] bg-gradient-to-br ${colors.gradient} flex flex-col justify-end p-6 overflow-hidden`}
       >
         {/* Project Image */}
-        {!imageError && (
+        {imageSrc && !imageError && (
           <>
             <Image
               src={imageSrc}
-              alt={project.name}
+              alt={cover?.alt ?? ''}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
               className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -494,7 +491,7 @@ function ProjectCard({
         )}
 
         {/* Geometric pattern overlay (fallback) */}
-        {imageError && (
+        {(!imageSrc || imageError) && (
           <div
             className="absolute inset-0 z-0"
             style={patternStyle}
@@ -528,6 +525,8 @@ function ProjectCard({
           {project.name}
         </h3>
 
+        {project.address && <p className="relative z-10 mt-1 text-sm text-white">{project.address}</p>}
+
         {/* Hover overlay */}
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-[var(--red)]/0 transition-all duration-300 group-hover:bg-[var(--red)]/85">
           <div className="flex items-center gap-2 text-white opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
@@ -538,8 +537,15 @@ function ProjectCard({
           </div>
         </div>
       </div>
-    </article>
   )
+
+  if (study) {
+    return <Link href={projectPath(study)} className={cardClass} style={cardStyle}
+      aria-label={`View ${project.name} project`}>{content}</Link>
+  }
+
+  return <button type="button" onClick={onClick} className={`${cardClass} text-left`} style={cardStyle}
+    aria-label={`View ${project.name} project`}>{content}</button>
 }
 
 /* ------------------------------------------------------------------ */
@@ -650,6 +656,7 @@ function ProjectLightbox({
           <h2 className="text-2xl sm:text-3xl font-bold uppercase text-white font-[family-name:var(--font-display)] mb-4">
             {project.name}
           </h2>
+          {project.address && <p className="text-white/80">{project.address}</p>}
 
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-6 pt-6 border-t border-white/5">
             <p className="text-white/60 text-sm max-w-md">
@@ -675,7 +682,7 @@ function ProjectLightbox({
 /* ------------------------------------------------------------------ */
 function StatsBar() {
   const { ref, inView } = useInView(0.3)
-  const totalProjects = useCountUp(98, 2000, inView)
+  const totalProjects = useCountUp(PROJECTS.length, 2000, inView)
   const categories = useCountUp(14, 1600, inView)
 
   const stats = [

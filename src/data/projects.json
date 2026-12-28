@@ -1,100 +1,711 @@
 [
-  { "name": "Willow Glen", "categories": ["Condos/HOA"] },
-  { "name": "Hotel Indigo", "categories": ["Hospitality", "Retail"] },
-  { "name": "Regatta", "categories": ["High Rises"] },
-  { "name": "Boca Grande Health Clinic", "categories": ["Healthcare"] },
-  { "name": "Riverside Club", "categories": ["High Rises"] },
-  { "name": "The Club at Sterling Oaks", "categories": ["Country Clubs"] },
-  { "name": "RT Moore Warehouse", "categories": ["Warehouses"] },
-  { "name": "Beach Road Plaza", "categories": ["Healthcare", "Retail"] },
-  { "name": "Cypress Lake United Methodist Church", "categories": ["Churches"] },
-  { "name": "Shady Acres RV Park", "categories": ["RV Parks"] },
-  { "name": "Big Arts Performing Arts Theater", "categories": ["Theaters"] },
-  { "name": "Legends Golf & Country Club", "categories": ["Country Clubs"] },
-  { "name": "Barron Collier High School", "categories": ["Schools"] },
-  { "name": "St. Elizabeth Seton School", "categories": ["Schools"] },
-  { "name": "St. Ann's Elementary", "categories": ["Schools"] },
-  { "name": "Corporate", "categories": ["Retail"] },
-  { "name": "Peace River Baptist Church", "categories": ["Churches"] },
-  { "name": "Shadow Wood Country Club", "categories": ["Country Clubs"] },
-  { "name": "Bonita Springs Recreation Center", "categories": ["Government"] },
-  { "name": "Vault Structures", "categories": ["Office"] },
-  { "name": "Winged Foot Title", "categories": ["Office"] },
-  { "name": "Johnson Engineering", "categories": ["Office"] },
-  { "name": "CrossFit Fort Myers", "categories": ["Office"] },
-  { "name": "Broadhurst Loop", "categories": ["Condos/HOA"] },
-  { "name": "Market Place Commons", "categories": ["Retail"] },
-  { "name": "Trailwinds Greenbriar Condos", "categories": ["Condos/HOA"] },
-  { "name": "Pueblo Bonito", "categories": ["Condos/HOA"] },
-  { "name": "The Fountains", "categories": ["Condos/HOA"] },
-  { "name": "Echelon on Palm", "categories": ["High Rises"] },
-  { "name": "Aqua II at Pelican Isle", "categories": ["High Rises"] },
-  { "name": "Seaglass at Bonita Bay", "categories": ["High Rises"] },
-  { "name": "Collier County Museum", "categories": ["Government"] },
-  { "name": "Plymouth Plaza", "categories": ["Retail"] },
-  { "name": "Fish Tale Sales Center", "categories": ["Retail"] },
-  { "name": "Mirror Lakes Elementary", "categories": ["Schools"] },
-  { "name": "Estero High School", "categories": ["Schools"] },
-  { "name": "Bay Colony Golf Club House", "categories": ["Country Clubs"] },
-  { "name": "St. John XXIII Catholic Church", "categories": ["Churches"] },
-  { "name": "Estero United Methodist Church", "categories": ["Churches"] },
-  { "name": "The Design Center", "categories": ["Office"] },
-  { "name": "Physicians Primary Care", "categories": ["Healthcare"] },
-  { "name": "Waste Water Treatment Plant", "categories": ["Government"] },
-  { "name": "The Club at Mediterra Sports Club", "categories": ["Country Clubs"] },
-  { "name": "Indian Creek Golf Villas", "categories": ["Condos/HOA"] },
-  { "name": "Bay Colony Beach Club", "categories": ["Country Clubs"] },
-  { "name": "Ft. Myers Beach Town Hall", "categories": ["Government"] },
-  { "name": "Marco Island Plaza", "categories": ["Retail"] },
-  { "name": "Del Prado Plaza", "categories": ["Retail"] },
-  { "name": "560 9th Street", "categories": ["Office"] },
-  { "name": "Dunkin Donuts", "categories": ["Retail"] },
-  { "name": "Fort Myers Social Security Office", "categories": ["Government"] },
-  { "name": "Hooters Cape Coral", "categories": ["Retail"] },
-  { "name": "Hooters Fort Myers", "categories": ["Retail"] },
-  { "name": "Mariner Pointe", "categories": ["Condos/HOA"] },
-  { "name": "Cypress Lake Manor", "categories": ["Condos/HOA"] },
-  { "name": "Naples Square III", "categories": ["Condos/HOA"] },
-  { "name": "Cape Cabaret", "categories": ["Theaters"] },
-  { "name": "Harris Dermatology", "categories": ["Healthcare"] },
-  { "name": "Island Park Woods", "categories": ["Condos/HOA"] },
-  { "name": "Duffy's Sports Bar", "categories": ["Retail"] },
-  { "name": "Baypointe Yacht and Racquet Club Condos", "categories": ["Condos/HOA"] },
-  { "name": "Collier County Building G", "categories": ["Government"] },
-  { "name": "Victoria Manor Condominium", "categories": ["Condos/HOA"] },
-  { "name": "5552 Tice Street", "categories": ["Warehouses"] },
-  { "name": "Riviera Golf Estates", "categories": ["Condos/HOA"] },
-  { "name": "The Club at Mediterra 2", "categories": ["Country Clubs"] },
-  { "name": "Remington at Bay Colony", "categories": ["High Rises"] },
-  { "name": "Mirage on the Gulf", "categories": ["High Rises"] },
-  { "name": "Presidential Court", "categories": ["Office"] },
-  { "name": "Royal Woods", "categories": ["Condos/HOA"] },
-  { "name": "Admiralty House", "categories": ["High Rises"] },
-  { "name": "Gulf Harbor Clubhouse", "categories": ["Country Clubs"] },
-  { "name": "Heritage Cove", "categories": ["Condos/HOA"] },
-  { "name": "Salvation Army", "categories": ["Government"] },
-  { "name": "Fleamasters", "categories": ["Retail"] },
-  { "name": "Lee Health Cardiology", "categories": ["Healthcare"] },
-  { "name": "Metropolis Medical", "categories": ["Healthcare"] },
-  { "name": "The Dunes Amenity Center", "categories": ["Condos/HOA"] },
-  { "name": "The Commodore", "categories": ["Condos/HOA"] },
-  { "name": "Holy Nativity Episcopal School", "categories": ["Schools"] },
-  { "name": "Martin Theater", "categories": ["Theaters"] },
-  { "name": "Mariner East", "categories": ["Condos/HOA"] },
-  { "name": "Wolf and Pravato", "categories": ["Office"] },
-  { "name": "Saint Ann Jubilee Center", "categories": ["Churches"] },
-  { "name": "Eastpointe Professional Center", "categories": ["Office"] },
-  { "name": "Rod Gun Club", "categories": ["Country Clubs"] },
-  { "name": "Palm Villas", "categories": ["Condos/HOA"] },
-  { "name": "Around the Clock Fitness Fort Myers FL", "categories": ["Retail"] },
-  { "name": "Williams Academy Black History Museum", "categories": ["Government"] },
-  { "name": "1403 Cape Coral Pkwy E", "categories": ["Office"] },
-  { "name": "Triana Terrace", "categories": ["Condos/HOA"] },
-  { "name": "Fort Myers Fire Station", "categories": ["Government"] },
-  { "name": "Northside Plaza", "categories": ["Retail"] },
-  { "name": "Il Cielo Restaurant Sanibel FL", "categories": ["Retail"] },
-  { "name": "Cape Coral Fire Station 7", "categories": ["Government"] },
-  { "name": "Salvation Army 2", "categories": ["Government"] },
-  { "name": "Dwyer", "categories": ["Office"] },
-  { "name": "Harborside Terrace", "categories": ["Condos/HOA"] }
+  {
+    "name": "Davis Village",
+    "categories": [
+      "Retail"
+    ]
+  },
+  {
+    "name": "531 Fifth Avenue South",
+    "categories": [
+      "Retail"
+    ]
+  },
+  {
+    "name": "Bermuda Club Building B",
+    "categories": [
+      "Condos/HOA"
+    ]
+  },
+  {
+    "name": "Parcel C",
+    "categories": [
+      "Retail"
+    ]
+  },
+  {
+    "name": "Lake Kennedy Recreation Center",
+    "categories": [
+      "Government"
+    ]
+  },
+  {
+    "name": "Willow Glen",
+    "categories": [
+      "Condos/HOA"
+    ]
+  },
+  {
+    "name": "Hotel Indigo",
+    "categories": [
+      "Hospitality",
+      "Retail"
+    ],
+    "address": "1520 Broadway, Fort Myers, FL 33901"
+  },
+  {
+    "name": "Regatta",
+    "categories": [
+      "High Rises"
+    ],
+    "address": "Flagship Drive, Naples, FL 34108"
+  },
+  {
+    "name": "Boca Grande Health Clinic",
+    "categories": [
+      "Healthcare"
+    ],
+    "address": "320 Park Avenue, Boca Grande, FL"
+  },
+  {
+    "name": "Riverside Club",
+    "categories": [
+      "High Rises"
+    ],
+    "address": "1085 Bald Eagle Drive, Marco Island, FL 34145"
+  },
+  {
+    "name": "The Club at Sterling Oaks",
+    "categories": [
+      "Country Clubs"
+    ],
+    "address": "822 Sterling Oaks Boulevard, Naples, FL 34110"
+  },
+  {
+    "name": "RT Moore Warehouse",
+    "categories": [
+      "Warehouses"
+    ],
+    "address": "14650 Jetport Loop, Fort Myers, FL 33913"
+  },
+  {
+    "name": "Beach Road Plaza",
+    "categories": [
+      "Healthcare",
+      "Retail"
+    ],
+    "address": "3421 Bonita Beach Road SW, Bonita Springs, FL"
+  },
+  {
+    "name": "Cypress Lake United Methodist Church",
+    "categories": [
+      "Churches"
+    ],
+    "address": "8570 Cypress Lake Drive, Fort Myers, FL"
+  },
+  {
+    "name": "Shady Acres RV Park",
+    "categories": [
+      "RV Parks"
+    ],
+    "address": "19370 South Tamiami Trail, Fort Myers, FL"
+  },
+  {
+    "name": "Big Arts Performing Arts Theater",
+    "categories": [
+      "Theaters"
+    ],
+    "address": "900 Dunlop Road, Sanibel, FL 33957"
+  },
+  {
+    "name": "Legends Golf & Country Club",
+    "categories": [
+      "Country Clubs"
+    ],
+    "address": "8600 Legends Boulevard, Fort Myers, FL"
+  },
+  {
+    "name": "Barron Collier High School",
+    "categories": [
+      "Schools"
+    ],
+    "address": "5600 Cougar Drive, Naples, FL"
+  },
+  {
+    "name": "St. Elizabeth Seton School",
+    "categories": [
+      "Schools"
+    ],
+    "address": "2730 53rd Terrace SW, Naples, FL"
+  },
+  {
+    "name": "St. Ann's Elementary",
+    "categories": [
+      "Schools"
+    ],
+    "address": "542 8th Avenue South, Naples, FL 34102"
+  },
+  {
+    "name": "Corporate",
+    "categories": [
+      "Retail"
+    ]
+  },
+  {
+    "name": "Peace River Baptist Church",
+    "categories": [
+      "Churches"
+    ],
+    "address": "478 Berry Street, Punta Gorda, FL 33950"
+  },
+  {
+    "name": "Shadow Wood Country Club",
+    "categories": [
+      "Country Clubs"
+    ],
+    "address": "22801 Oakwilde Boulevard, Estero, FL 34135"
+  },
+  {
+    "name": "Bonita Springs Recreation Center",
+    "categories": [
+      "Government"
+    ],
+    "address": "26740 Pine Avenue, Bonita Springs, FL 34135"
+  },
+  {
+    "name": "Vault Structures",
+    "categories": [
+      "Office"
+    ],
+    "address": "3640 Work Drive, Fort Myers, FL 33916"
+  },
+  {
+    "name": "Winged Foot Title",
+    "categories": [
+      "Office"
+    ],
+    "address": "2306 Dr. Martin Luther King Jr. Boulevard, Fort Myers, FL 33901"
+  },
+  {
+    "name": "Johnson Engineering",
+    "categories": [
+      "Office"
+    ],
+    "address": "2146 and 2158 Johnson Street, Fort Myers, FL 33901"
+  },
+  {
+    "name": "CrossFit Fort Myers",
+    "categories": [
+      "Office"
+    ],
+    "address": "12451 Metro Parkway, Suite 108, Fort Myers, FL 33966"
+  },
+  {
+    "name": "Broadhurst Loop",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "13371 Broadhurst Loop, Fort Myers, FL"
+  },
+  {
+    "name": "Market Place Commons",
+    "categories": [
+      "Retail"
+    ],
+    "address": "Tamiami Trail North near Old US 41, Naples, FL"
+  },
+  {
+    "name": "Trailwinds Greenbriar Condos",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "5860 Trailwinds Drive, Fort Myers, FL 33907 (community address)"
+  },
+  {
+    "name": "Pueblo Bonito",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "26120 Pueblo Bonito Boulevard, Bonita Springs, FL 34135 (community address)"
+  },
+  {
+    "name": "The Fountains",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "Charlemagne Boulevard and Chantelle Drive, Naples, FL"
+  },
+  {
+    "name": "Echelon on Palm",
+    "categories": [
+      "High Rises"
+    ],
+    "address": "624 South Palm Avenue, Sarasota, FL 34236"
+  },
+  {
+    "name": "Aqua II at Pelican Isle",
+    "categories": [
+      "High Rises"
+    ],
+    "address": "13665 Vanderbilt Drive, Naples, FL 34110"
+  },
+  {
+    "name": "Seaglass at Bonita Bay",
+    "categories": [
+      "High Rises"
+    ],
+    "address": "4971 Bonita Bay Boulevard, Bonita Springs, FL 34134"
+  },
+  {
+    "name": "Collier County Museum",
+    "categories": [
+      "Government"
+    ],
+    "address": "3331 Tamiami Trail East, Naples, FL 34112"
+  },
+  {
+    "name": "Plymouth Plaza",
+    "categories": [
+      "Retail"
+    ],
+    "address": "15200 South Tamiami Trail, Fort Myers, FL 33908"
+  },
+  {
+    "name": "Fish Tale Sales Center",
+    "categories": [
+      "Retail"
+    ],
+    "address": "15581 South Tamiami Trail, Fort Myers, FL 33908"
+  },
+  {
+    "name": "Mirror Lakes Elementary",
+    "categories": [
+      "Schools"
+    ],
+    "address": "525 Charwood Avenue South, Lehigh Acres, FL"
+  },
+  {
+    "name": "Estero High School",
+    "categories": [
+      "Schools"
+    ],
+    "address": "21900 River Ranch Road, Estero, FL"
+  },
+  {
+    "name": "Bay Colony Golf Club House",
+    "categories": [
+      "Country Clubs"
+    ],
+    "address": "9740 Bent Grass Bend, Naples, FL 34108"
+  },
+  {
+    "name": "St. John XXIII Catholic Church",
+    "categories": [
+      "Churches"
+    ],
+    "address": "13060 Palomino Lane, Fort Myers, FL 33912"
+  },
+  {
+    "name": "Estero United Methodist Church",
+    "categories": [
+      "Churches"
+    ],
+    "address": "8088 Lord’s Way, Estero, FL 33928"
+  },
+  {
+    "name": "The Design Center",
+    "categories": [
+      "Office"
+    ],
+    "address": "13251 McGregor Boulevard, Fort Myers, FL"
+  },
+  {
+    "name": "Physicians Primary Care",
+    "categories": [
+      "Healthcare"
+    ],
+    "address": "Lee County, FL"
+  },
+  {
+    "name": "Waste Water Treatment Plant",
+    "categories": [
+      "Government"
+    ]
+  },
+  {
+    "name": "The Club at Mediterra Sports Club",
+    "categories": [
+      "Country Clubs"
+    ],
+    "address": "15735 Corso Mediterra Circle, Naples, FL 34110"
+  },
+  {
+    "name": "Indian Creek Golf Villas",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "15110 Riverbend Boulevard, North Fort Myers, FL 33917 (community address)"
+  },
+  {
+    "name": "Bay Colony Beach Club",
+    "categories": [
+      "Country Clubs"
+    ],
+    "address": "8553 Bay Colony Drive, Naples, FL 34108"
+  },
+  {
+    "name": "Ft. Myers Beach Town Hall",
+    "categories": [
+      "Government"
+    ],
+    "address": "2525 Estero Boulevard, Fort Myers Beach, FL"
+  },
+  {
+    "name": "Marco Island Plaza",
+    "categories": [
+      "Retail"
+    ],
+    "address": "Bald Eagle Drive and Collier Boulevard, Marco Island, FL"
+  },
+  {
+    "name": "Del Prado Plaza",
+    "categories": [
+      "Retail"
+    ],
+    "address": "Del Prado Boulevard South, Cape Coral, FL"
+  },
+  {
+    "name": "560 9th Street",
+    "categories": [
+      "Office"
+    ],
+    "address": "560 9th Street South, Naples, FL 34102"
+  },
+  {
+    "name": "Dunkin Donuts",
+    "categories": [
+      "Retail"
+    ]
+  },
+  {
+    "name": "Fort Myers Social Security Office",
+    "categories": [
+      "Government"
+    ],
+    "address": "4220 Executive Circle, Fort Myers, FL 33966"
+  },
+  {
+    "name": "Hooters Cape Coral",
+    "categories": [
+      "Retail"
+    ],
+    "address": "3120 Del Prado Boulevard South, Cape Coral, FL 33904"
+  },
+  {
+    "name": "Hooters Fort Myers",
+    "categories": [
+      "Retail"
+    ],
+    "address": "4411 Cleveland Avenue, Fort Myers, FL 33901"
+  },
+  {
+    "name": "Mariner Pointe",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "760 Sextant Drive, Sanibel, FL 33957"
+  },
+  {
+    "name": "Cypress Lake Manor",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "8750 Lueck Lane, Fort Myers, FL 33919 (community address)"
+  },
+  {
+    "name": "Naples Square III",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "1135 3rd Avenue South, Naples, FL 34102"
+  },
+  {
+    "name": "Cape Cabaret",
+    "categories": [
+      "Theaters"
+    ],
+    "address": "4725 Vincennes Boulevard SE, Cape Coral, FL 33904"
+  },
+  {
+    "name": "Harris Dermatology",
+    "categories": [
+      "Healthcare"
+    ],
+    "address": "9090 Park Royal Drive, Fort Myers, FL"
+  },
+  {
+    "name": "Island Park Woods",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "6121 Lake Front Drive, Fort Myers, FL 33908 (community address)"
+  },
+  {
+    "name": "Duffy's Sports Bar",
+    "categories": [
+      "Retail"
+    ]
+  },
+  {
+    "name": "Baypointe Yacht and Racquet Club Condos",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "16120 Baypointe Boulevard, North Fort Myers, FL 33917"
+  },
+  {
+    "name": "Collier County Building G",
+    "categories": [
+      "Government"
+    ],
+    "address": "3317 Tamiami Trail East, Naples, FL 34112"
+  },
+  {
+    "name": "Victoria Manor Condominium",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "708 Victoria Drive, Cape Coral, FL 33904"
+  },
+  {
+    "name": "5552 Tice Street",
+    "categories": [
+      "Warehouses"
+    ],
+    "address": "5552 Tice Street, Fort Myers, FL 33905"
+  },
+  {
+    "name": "Riviera Golf Estates",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "425 Charlemagne Boulevard, Naples, FL 34112 (community address)"
+  },
+  {
+    "name": "The Club at Mediterra 2",
+    "categories": [
+      "Country Clubs"
+    ],
+    "address": "15755 Corso Mediterra Circle, Naples, FL 34110 (club address)"
+  },
+  {
+    "name": "Remington at Bay Colony",
+    "categories": [
+      "High Rises"
+    ],
+    "address": "8665 Bay Colony Drive, Naples, FL 34108"
+  },
+  {
+    "name": "Mirage on the Gulf",
+    "categories": [
+      "High Rises"
+    ],
+    "address": "1070 South Collier Boulevard, Marco Island, FL 34145"
+  },
+  {
+    "name": "Presidential Court",
+    "categories": [
+      "Office"
+    ],
+    "address": "6213 Presidential Court, Fort Myers, FL 33919"
+  },
+  {
+    "name": "Royal Woods",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "Royal Woods Drive, Fort Myers, FL 33908"
+  },
+  {
+    "name": "Admiralty House",
+    "categories": [
+      "High Rises"
+    ],
+    "address": "140 Seaview Court, Marco Island, FL"
+  },
+  {
+    "name": "Gulf Harbor Clubhouse",
+    "categories": [
+      "Country Clubs"
+    ],
+    "address": "14500 Vista River Drive, Fort Myers, FL 33908"
+  },
+  {
+    "name": "Heritage Cove",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "14041 Brant Point Circle, Fort Myers, FL 33919 (community address)"
+  },
+  {
+    "name": "Salvation Army",
+    "categories": [
+      "Government"
+    ]
+  },
+  {
+    "name": "Fleamasters",
+    "categories": [
+      "Retail"
+    ],
+    "address": "4135 Dr. Martin Luther King Jr. Boulevard, Fort Myers, FL 33916"
+  },
+  {
+    "name": "Lee Health Cardiology",
+    "categories": [
+      "Healthcare"
+    ],
+    "address": "14051 Metropolis Avenue, Fort Myers, FL 33912"
+  },
+  {
+    "name": "Metropolis Medical",
+    "categories": [
+      "Healthcare"
+    ]
+  },
+  {
+    "name": "The Dunes Amenity Center",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "310 Dunes Boulevard, Naples, FL 34110"
+  },
+  {
+    "name": "The Commodore",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "4715 Thomas Drive, Panama City, FL"
+  },
+  {
+    "name": "Holy Nativity Episcopal School",
+    "categories": [
+      "Schools"
+    ],
+    "address": "205 Hamilton Avenue, Panama City, FL"
+  },
+  {
+    "name": "Martin Theater",
+    "categories": [
+      "Theaters"
+    ],
+    "address": "409 Harrison Avenue, Panama City, FL 32401"
+  },
+  {
+    "name": "Mariner East",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "6211 Thomas Drive, Panama City Beach, FL 32408"
+  },
+  {
+    "name": "Wolf and Pravato",
+    "categories": [
+      "Office"
+    ],
+    "address": "1825 Colonial Boulevard, Fort Myers, FL 33907"
+  },
+  {
+    "name": "Saint Ann Jubilee Center",
+    "categories": [
+      "Churches"
+    ]
+  },
+  {
+    "name": "Eastpointe Professional Center",
+    "categories": [
+      "Office"
+    ],
+    "address": "4048 Evans Avenue, Fort Myers, FL"
+  },
+  {
+    "name": "Rod Gun Club",
+    "categories": [
+      "Country Clubs"
+    ],
+    "address": "200 West Broadway, Everglades City, FL 34139"
+  },
+  {
+    "name": "Palm Villas",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "8372 Beacon Boulevard, Fort Myers, FL 33907"
+  },
+  {
+    "name": "Around the Clock Fitness Fort Myers FL",
+    "categories": [
+      "Retail"
+    ],
+    "address": "Fort Myers, FL"
+  },
+  {
+    "name": "Williams Academy Black History Museum",
+    "categories": [
+      "Government"
+    ],
+    "address": "1936 Henderson Avenue, Fort Myers, FL 33916"
+  },
+  {
+    "name": "1403 Cape Coral Pkwy E",
+    "categories": [
+      "Office"
+    ],
+    "address": "1403 Cape Coral Parkway East, Cape Coral, FL 33904"
+  },
+  {
+    "name": "Triana Terrace",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "Triana Terrace, Fort Myers, FL 33912 (community location)"
+  },
+  {
+    "name": "Fort Myers Fire Station",
+    "categories": [
+      "Government"
+    ],
+    "address": "1915 Jefferson Avenue, Fort Myers, FL 33901"
+  },
+  {
+    "name": "Northside Plaza",
+    "categories": [
+      "Retail"
+    ],
+    "address": "710 Pondella Road, North Fort Myers, FL"
+  },
+  {
+    "name": "Il Cielo Restaurant Sanibel FL",
+    "categories": [
+      "Retail"
+    ],
+    "address": "1244 Periwinkle Way, Sanibel, FL 33957"
+  },
+  {
+    "name": "Cape Coral Fire Station 7",
+    "categories": [
+      "Government"
+    ],
+    "address": "3942 Burnt Store Road North, Cape Coral, FL 33993"
+  },
+  {
+    "name": "Salvation Army 2",
+    "categories": [
+      "Government"
+    ],
+    "address": "4506 Del Prado Boulevard South, Cape Coral, FL 33904"
+  },
+  {
+    "name": "Dwyer",
+    "categories": [
+      "Office"
+    ]
+  },
+  {
+    "name": "Harborside Terrace",
+    "categories": [
+      "Condos/HOA"
+    ],
+    "address": "4200 Belair Lane, Naples, FL"
+  }
 ]
