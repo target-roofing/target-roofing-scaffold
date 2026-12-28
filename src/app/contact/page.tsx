@@ -10,6 +10,16 @@ import { fortMyersOffice } from '@/lib/fort-myers-office'
 import AnimateIn from '@/components/AnimateIn'
 import RoofSchematic from '@/components/RoofSchematic'
 
+const headquarters = {
+  name: 'Headquarters',
+  streetAddress: '7011 Nalle Grade Rd',
+  cityLine: 'North Fort Myers, Florida 33917',
+}
+
+const headquartersMapQuery = encodeURIComponent(`${headquarters.streetAddress}, ${headquarters.cityLine}`)
+const headquartersDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${headquartersMapQuery}`
+const headquartersMapEmbedUrl = `https://www.google.com/maps?q=${headquartersMapQuery}&z=16&output=embed`
+
 export default function ContactPage() {
   const [form, setForm] = useState({
     firstName: '',
@@ -457,12 +467,7 @@ export default function ContactPage() {
             {/* ── Right: Contact Info Cards ── */}
             <div className="lg:col-span-2 space-y-5">
               {[
-                {
-                  name: 'Headquarters',
-                  streetAddress: '7011 Nalle Grade Rd',
-                  cityLine: 'North Fort Myers, Florida 33917',
-                  directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=7011+Nalle+Grade+Rd+North+Fort+Myers+FL+33917',
-                },
+                { ...headquarters, directionsUrl: headquartersDirectionsUrl },
                 fortMyersOffice,
               ].map((office) => (
                 <AnimateIn key={office.name} animation="fade-up" delay={100}>
@@ -592,8 +597,8 @@ export default function ContactPage() {
       {/* ─── GOOGLE MAPS ─── */}
       <section className="w-full">
         <iframe
-          title="Target Roofing Headquarters Location"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3571.4!2d-81.8723!3d26.6406!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDM4JzI2LjIiTiA4McKwNTInMjAuMyJX!5e0!3m2!1sen!2sus!4v1"
+          title="Map of Target Roofing headquarters in North Fort Myers"
+          src={headquartersMapEmbedUrl}
           width="100%"
           height="400"
           style={{ border: 0 }}
