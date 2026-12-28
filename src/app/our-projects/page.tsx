@@ -116,9 +116,6 @@ const CATEGORIES: Category[] = [
 ]
 
 import PROJECTS_DATA from '@/data/projects.json'
-const recentProjects = caseStudies
-  .filter(project => project.completedOn)
-  .sort((a, b) => (b.completedOn ?? '').localeCompare(a.completedOn ?? ''))
 const projectsByName = new Map(caseStudies.map(project => [project.name, project]))
 const PROJECTS: Project[] = (PROJECTS_DATA as Project[]).map(project => {
   const study = projectsByName.get(project.name)
@@ -184,7 +181,6 @@ export default function OurProjectsPage() {
   return (
     <>
       <HeroSection />
-      {recentProjects.length > 0 && <ProjectStories title="Recently completed projects" projects={recentProjects} />}
       <FilterBar
         activeFilter={activeFilter}
         onFilterChange={setActiveFilter}
@@ -213,48 +209,27 @@ export default function OurProjectsPage() {
   )
 }
 
-function ProjectStories({ title, projects }: { title: string; projects: typeof caseStudies }) {
-  return (
-    <section aria-label={title} className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
-      <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold uppercase mb-4">{title}</h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map(project => {
-          const cover = projectCover(project)
-          return <Link key={project.slug} href={projectPath(project)}
-            className="overflow-hidden rounded-lg border border-[var(--gray-200)] bg-[var(--gray-50)] hover:bg-[var(--gray-100)]">
-            {cover && <Image src={cover.src} alt={cover.alt} width={cover.width} height={cover.height}
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="aspect-video w-full object-cover" />}
-            <div className="p-5">
-              <span className="block text-lg font-bold">{project.name}</span>
-              <span className="block text-sm text-[var(--gray-700)]">{project.address}</span>
-              <span className="my-2 block">{project.system} · {project.metric}</span>
-              <span className="font-bold text-[var(--red)] underline underline-offset-4">View project details</span>
-            </div>
-          </Link>
-        })}
-      </div>
-    </section>
-  )
-}
-
 /* ------------------------------------------------------------------ */
 /*  1. HERO                                                            */
 /* ------------------------------------------------------------------ */
 function HeroSection() {
   return (
-    <section className="relative isolate -mt-[7.5rem] grid min-h-svh place-items-center overflow-hidden bg-[var(--black)] px-4 pt-[7.5rem]">
+    <section className="relative isolate -mt-[7.5rem] grid h-[43rem] place-items-center sm:h-[44rem] md:h-[43.625rem] lg:h-[45.25rem] overflow-hidden bg-[var(--black)] px-4 pt-[7.5rem]">
       <ProjectPhotoBoard />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.67),rgba(0,0,0,0.18)_74%)]" />
-      <h1 className="sr-only">Projects by Target Roofing</h1>
-      <Image
-        src="/images/logos/target-roofing-logo-2x.png"
-        alt=""
-        width={1055}
-        height={237}
-        sizes="(max-width: 639px) 74vw, 520px"
-        className="relative h-auto w-[min(74vw,520px)] opacity-45"
-      />
+      <div className="relative flex flex-col items-center gap-3 text-center text-white sm:gap-4">
+        <Image
+          src="/images/logos/target-roofing-logo-2x.png"
+          alt="Target Roofing"
+          width={1055}
+          height={237}
+          sizes="(max-width: 639px) 74vw, 520px"
+          className="h-auto w-[min(74vw,520px)] opacity-45"
+        />
+        <h1 className="font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight drop-shadow-md sm:text-5xl">
+          Projects
+        </h1>
+      </div>
     </section>
   )
 }
