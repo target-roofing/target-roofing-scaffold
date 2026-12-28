@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { caseStudies, projectPath } from '@/data/project-studies'
-import { CITY_MAP } from '@/lib/locations'
+import { caseStudies, projectCover, projectPath } from '@/data/project-studies'
 import Image from 'next/image'
 import {
   ArrowRight,
@@ -15,7 +14,7 @@ import {
   X,
 } from 'lucide-react'
 import AnimateIn from '@/components/AnimateIn'
-import RoofSchematic from '@/components/RoofSchematic'
+import ProjectPhotoBoard from './ProjectPhotoBoard'
 
 /* ------------------------------------------------------------------ */
 /*  Metadata (exported from a separate layout or handled via generateMetadata) */
@@ -95,6 +94,9 @@ type Category =
 interface Project {
   name: string
   categories: Category[]
+  address?: string
+  description?: string
+  study?: (typeof caseStudies)[number]
 }
 
 const CATEGORIES: Category[] = [
@@ -114,7 +116,14 @@ const CATEGORIES: Category[] = [
 ]
 
 import PROJECTS_DATA from '@/data/projects.json'
-const PROJECTS: Project[] = PROJECTS_DATA as Project[]
+const recentProjects = caseStudies
+  .filter(project => project.completedOn)
+  .sort((a, b) => (b.completedOn ?? '').localeCompare(a.completedOn ?? ''))
+const projectsByName = new Map(caseStudies.map(project => [project.name, project]))
+const PROJECTS: Project[] = (PROJECTS_DATA as Project[]).map(project => {
+  const study = projectsByName.get(project.name)
+  return { ...project, study, address: study?.address ?? project.address }
+})
 
 /* Category color mapping for card accents & gradients */
 const CATEGORY_COLORS: Record<Category, { gradient: string; accent: string; bg: string }> = {
@@ -134,7 +143,7 @@ const CATEGORY_COLORS: Record<Category, { gradient: string; accent: string; bg: 
 }
 
 /* Geometric pattern SVGs per category type */
-function getPatternStyle(category: Category, index: number): React.CSSProperties {
+function getPatternStyle(category: Category): React.CSSProperties {
   const patterns: Record<string, string> = {
     Churches: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5v20M20 15h20M30 25v30M15 40h30' stroke='%23ffffff' stroke-width='1.5' fill='none' opacity='0.08'/%3E%3C/svg%3E")`,
     'Condos/HOA': `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='5' y='5' width='12' height='12' stroke='%23ffffff' stroke-width='1' fill='none' opacity='0.08'/%3E%3Crect x='23' y='23' width='12' height='12' stroke='%23ffffff' stroke-width='1' fill='none' opacity='0.08'/%3E%3C/svg%3E")`,
@@ -164,29 +173,18 @@ export default function OurProjectsPage() {
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
+  const query = searchQuery.trim().toLowerCase()
   const filteredProjects = PROJECTS.filter((p) => {
     const matchesCategory =
       activeFilter === 'All' || p.categories.includes(activeFilter as Category)
-    const matchesSearch =
-      searchQuery.trim() === '' ||
-      p.name.toLowerCase().includes(searchQuery.toLowerCase())
+    const matchesSearch = [p.name, p.address].some(value => value?.toLowerCase().includes(query))
     return matchesCategory && matchesSearch
   })
 
   return (
     <>
       <HeroSection />
-      <section aria-label="Project details" className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold uppercase mb-4">Inside three Florida reroofs</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {caseStudies.map(p => <Link key={p.slug} href={projectPath(p)}
-            className="block border-l-4 border-[var(--red)] bg-[var(--gray-50)] px-5 py-4 hover:bg-[var(--gray-100)]">
-            <span className="block font-bold text-lg">{p.name} · {CITY_MAP[p.city].name}</span>
-            <span className="block my-1">{p.system} · {p.metric}</span>
-            <span className="font-bold text-[var(--red)] underline underline-offset-4">View project details</span>
-          </Link>)}
-        </div>
-      </section>
+      {recentProjects.length > 0 && <ProjectStories title="Recently completed projects" projects={recentProjects} />}
       <FilterBar
         activeFilter={activeFilter}
         onFilterChange={setActiveFilter}
@@ -208,9 +206,35 @@ export default function OurProjectsPage() {
         />
       )}
 
+      <ProjectWriteUps />
       <StatsBar />
       <CTASection />
     </>
+  )
+}
+
+function ProjectStories({ title, projects }: { title: string; projects: typeof caseStudies }) {
+  return (
+    <section aria-label={title} className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
+      <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold uppercase mb-4">{title}</h2>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map(project => {
+          const cover = projectCover(project)
+          return <Link key={project.slug} href={projectPath(project)}
+            className="overflow-hidden rounded-lg border border-[var(--gray-200)] bg-[var(--gray-50)] hover:bg-[var(--gray-100)]">
+            {cover && <Image src={cover.src} alt={cover.alt} width={cover.width} height={cover.height}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              className="aspect-video w-full object-cover" />}
+            <div className="p-5">
+              <span className="block text-lg font-bold">{project.name}</span>
+              <span className="block text-sm text-[var(--gray-700)]">{project.address}</span>
+              <span className="my-2 block">{project.system} · {project.metric}</span>
+              <span className="font-bold text-[var(--red)] underline underline-offset-4">View project details</span>
+            </div>
+          </Link>
+        })}
+      </div>
+    </section>
   )
 }
 
@@ -219,60 +243,39 @@ export default function OurProjectsPage() {
 /* ------------------------------------------------------------------ */
 function HeroSection() {
   return (
-    <section className="relative -mt-[7.5rem] overflow-hidden bg-[var(--black)]">
-      {/* Roof schematic background */}
-      <RoofSchematic className="text-white/[0.04] z-0" />
-
-      {/* Diagonal red accent stripe */}
-      <div
-        className="absolute inset-0 z-0 opacity-[0.07]"
-        style={{
-          backgroundImage: `repeating-linear-gradient(
-            -45deg,
-            transparent,
-            transparent 80px,
-            var(--red) 80px,
-            var(--red) 82px
-          )`,
-        }}
+    <section className="relative isolate -mt-[7.5rem] grid min-h-svh place-items-center overflow-hidden bg-[var(--black)] px-4 pt-[7.5rem]">
+      <ProjectPhotoBoard />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.67),rgba(0,0,0,0.18)_74%)]" />
+      <h1 className="sr-only">Projects by Target Roofing</h1>
+      <Image
+        src="/images/logos/target-roofing-logo-2x.png"
+        alt=""
+        width={1055}
+        height={237}
+        sizes="(max-width: 639px) 74vw, 520px"
+        className="relative h-auto w-[min(74vw,520px)] opacity-45"
       />
-
-      {/* Noise overlay */}
-      <div className="absolute inset-0 z-[1] noise-overlay" />
-
-      {/* Content */}
-      <div className="relative z-[2] flex flex-col items-center justify-center px-4 pt-52 pb-32 text-center text-white sm:pt-56 sm:pb-36">
-        {/* Overline */}
-        <AnimateIn animation="fade-up">
-          <div className="mb-6 flex items-center gap-3">
-            <div className="h-px w-10 bg-[var(--red)]" />
-            <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--red)] font-[family-name:var(--font-display)]">
-              Our Portfolio
-            </span>
-            <div className="h-px w-10 bg-[var(--red)]" />
-          </div>
-        </AnimateIn>
-
-        <AnimateIn animation="fade-up" delay={100}>
-          <h1 className="mb-6 max-w-5xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl font-[family-name:var(--font-display)] uppercase">
-            Projects by<br />
-            <span className="text-[var(--red)]">Target Roofing</span>
-          </h1>
-        </AnimateIn>
-
-        <AnimateIn animation="fade-up" delay={250}>
-          <p className="max-w-2xl text-lg leading-relaxed text-white/70 sm:text-xl">
-            You&apos;ll see our handiwork, including roofing for new construction,
-            full roof replacement projects, and repairs and maintenance.
-            {' '}Read historical project details for{' '}
-            <Link href="/target-news/salvation-army-fort-myers-roof-deck-replacement" className="text-white underline underline-offset-4">Salvation Army in Fort Myers</Link>,{' '}
-            <Link href="/target-news/saint-ann-jubilee-center-naples-tpo-reroof" className="text-white underline underline-offset-4">Saint Ann Jubilee Center in Naples</Link>,{' '}
-            <Link href="/target-news/willow-glen-port-charlotte-tile-reroof" className="text-white underline underline-offset-4">Willow Glen in Port Charlotte</Link> and{' '}
-            <Link href="/target-news/southern-spring-stamping-venice-coating-reroof" className="text-white underline underline-offset-4">Southern Spring &amp; Stamping in Venice</Link>.
-          </p>
-        </AnimateIn>
-      </div>
     </section>
+  )
+}
+
+function ProjectWriteUps() {
+  const stories = [
+    ['Salvation Army in Fort Myers', '/target-news/salvation-army-fort-myers-roof-deck-replacement'],
+    ['Saint Ann Jubilee Center in Naples', '/target-news/saint-ann-jubilee-center-naples-tpo-reroof'],
+    ['Willow Glen in Port Charlotte', '/target-news/willow-glen-port-charlotte-tile-reroof'],
+    ['Southern Spring & Stamping in Venice', '/target-news/southern-spring-stamping-venice-coating-reroof'],
+  ]
+
+  return (
+    <nav aria-label="Project write-ups" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <h2 className="mb-3 text-lg font-bold">Project write-ups</h2>
+      <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        {stories.map(([title, href]) => (
+          <li key={href}><Link href={href} className="underline underline-offset-4">{title}</Link></li>
+        ))}
+      </ul>
+    </nav>
   )
 }
 
@@ -345,7 +348,8 @@ function FilterBar({
           <div className="relative w-full md:w-64 shrink-0">
             <input
               type="text"
-              placeholder="Search projects..."
+              aria-label="Search projects by name or address"
+              placeholder="Search by project or address"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               className="w-full rounded-full border border-[var(--gray-300)] px-4 py-2.5 text-base text-[var(--black)] placeholder-[var(--gray-400)] focus:border-[var(--red)] focus:ring-1 focus:ring-[var(--red)] focus:outline-none transition-colors"
@@ -450,39 +454,26 @@ function ProjectCard({
 }) {
   const primaryCategory = project.categories[0]
   const colors = CATEGORY_COLORS[primaryCategory]
-  const patternStyle = getPatternStyle(primaryCategory, index)
+  const patternStyle = getPatternStyle(primaryCategory)
   const [imageError, setImageError] = useState(false)
 
   const imgSlug = project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-  const imageSrc = `/images/portfolio/${imgSlug}.jpg`
+  const study = project.study
+  const cover = study && projectCover(study)
+  const imageSrc = cover?.src ?? (study ? undefined : `/images/portfolio/${imgSlug}.jpg`)
+  const cardClass = `group relative block overflow-hidden rounded-lg shadow-md transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 cursor-pointer ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`
+  const cardStyle = { transitionDelay: `${Math.min(index * 60, 600)}ms` }
 
-  return (
-    <article
-      role="button"
-      tabIndex={0}
-      aria-label={`View ${project.name} project`}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault()
-          onClick()
-        }
-      }}
-      onClick={onClick}
-      className={`group relative overflow-hidden rounded-lg shadow-md transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 cursor-pointer ${
-        inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-      }`}
-      style={{ transitionDelay: `${Math.min(index * 60, 600)}ms` }}
-    >
-      {/* Card body with gradient bg */}
+  const content = (
       <div
         className={`relative aspect-[4/3] bg-gradient-to-br ${colors.gradient} flex flex-col justify-end p-6 overflow-hidden`}
       >
         {/* Project Image */}
-        {!imageError && (
+        {imageSrc && !imageError && (
           <>
             <Image
               src={imageSrc}
-              alt={project.name}
+              alt={cover?.alt ?? ''}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
               className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -494,7 +485,7 @@ function ProjectCard({
         )}
 
         {/* Geometric pattern overlay (fallback) */}
-        {imageError && (
+        {(!imageSrc || imageError) && (
           <div
             className="absolute inset-0 z-0"
             style={patternStyle}
@@ -528,6 +519,8 @@ function ProjectCard({
           {project.name}
         </h3>
 
+        {project.address && <p className="relative z-10 mt-1 text-sm text-white">{project.address}</p>}
+
         {/* Hover overlay */}
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-[var(--red)]/0 transition-all duration-300 group-hover:bg-[var(--red)]/85">
           <div className="flex items-center gap-2 text-white opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
@@ -538,8 +531,15 @@ function ProjectCard({
           </div>
         </div>
       </div>
-    </article>
   )
+
+  if (study) {
+    return <Link href={projectPath(study)} className={cardClass} style={cardStyle}
+      aria-label={`View ${project.name} project`}>{content}</Link>
+  }
+
+  return <button type="button" onClick={onClick} className={`${cardClass} text-left`} style={cardStyle}
+    aria-label={`View ${project.name} project`}>{content}</button>
 }
 
 /* ------------------------------------------------------------------ */
@@ -555,9 +555,7 @@ function ProjectLightbox({
   const [imageError, setImageError] = useState(false)
   const imgSlug = project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
   const imageSrc = `/images/portfolio/${imgSlug}.jpg`
-
-  const primaryCategory = project.categories[0]
-  const colors = CATEGORY_COLORS[primaryCategory]
+  const description = project.description ?? `A roofing project from our ${project.categories[0]} portfolio.`
 
   const closeButton = useRef<HTMLButtonElement>(null)
   const dialog = useRef<HTMLDivElement>(null)
@@ -593,77 +591,57 @@ function ProjectLightbox({
   }, [onClose])
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-6 md:p-10 backdrop-blur-md transition-opacity duration-300"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-200/80 p-4 backdrop-blur-sm sm:p-6"
       onClick={onClose}
     >
-      <div 
+      <div
         ref={dialog}
         role="dialog"
         aria-modal="true"
-        aria-label={`${project.name} project`}
-        className="relative max-w-4xl w-full bg-black rounded-xl overflow-hidden border border-white/10 shadow-2xl flex flex-col"
+        aria-labelledby="project-viewer-title"
+        aria-describedby="project-viewer-description"
+        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
         <button
+          type="button"
           ref={closeButton}
           aria-label="Close project viewer"
           onClick={onClose}
-          className="absolute top-4 right-4 z-35 rounded-full bg-black/60 p-3 text-white/80 hover:text-white hover:bg-black/90 transition-colors"
+          className="absolute top-3 right-3 z-10 grid size-11 place-items-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-sm transition-colors hover:bg-slate-100 sm:top-4 sm:right-4"
         >
-          <X className="h-6 w-6" />
+          <X className="size-5" aria-hidden="true" />
         </button>
 
-        {/* Media Area */}
-        <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-neutral-900 flex items-center justify-center overflow-hidden">
-          {!imageError ? (
-            <Image 
-              src={imageSrc} 
+        {!imageError && (
+          <div className="relative aspect-[16/10] max-h-[48dvh] w-full border-b border-slate-200 bg-slate-50">
+            <Image
+              src={imageSrc}
               alt={project.name}
               fill
-              sizes="(max-width: 1024px) 100vw, 1024px"
-              className="max-h-full max-w-full object-contain"
+              sizes="(max-width: 800px) calc(100vw - 2rem), 768px"
+              className="object-contain"
               onError={() => setImageError(true)}
             />
-          ) : (
-            <div className={`w-full h-full bg-gradient-to-br ${colors.gradient} flex items-center justify-center p-8 relative`}>
-              <div className="absolute inset-0 opacity-[0.05] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]" />
-              <Building2 className="h-24 w-24 text-white/20" />
-            </div>
-          )}
-        </div>
-
-        {/* Content Area */}
-        <div className="p-6 sm:p-8 bg-black border-t border-white/5">
-          <div className="flex flex-wrap gap-2 mb-3">
-            {project.categories.map((cat) => (
-              <span 
-                key={cat} 
-                className="rounded-full bg-[var(--red)]/10 border border-[var(--red)]/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--red)]"
-              >
-                {cat}
-              </span>
-            ))}
           </div>
+        )}
 
-          <h2 className="text-2xl sm:text-3xl font-bold uppercase text-white font-[family-name:var(--font-display)] mb-4">
+        <div className="p-6 sm:px-9 sm:py-8">
+          <h2 id="project-viewer-title" className="pr-10 text-3xl leading-tight font-extrabold text-slate-950 font-[family-name:var(--font-display)] sm:text-5xl">
             {project.name}
           </h2>
-
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-6 pt-6 border-t border-white/5">
-            <p className="text-white/60 text-sm max-w-md">
-              Need roofing work on a similar property in Southwest Florida? We specialize in reroofing, new construction, repairs, and proactive maintenance.
-              <Link href="/roofing-services/roof-replacement" className="block mt-3 text-white underline underline-offset-4">Plan a roof replacement</Link>
-            </p>
-            <Link 
-              href={`/contact?service=free-estimate&project=${encodeURIComponent(project.name)}`}
-              className="inline-flex items-center justify-center gap-2 rounded bg-brand-gradient hover-bg-brand-gradient px-6 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:scale-[1.02] shrink-0"
-            >
-              Inquire about this project
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+          {project.address && <p className="mt-2 text-sm font-medium text-slate-600 sm:text-base">{project.address}</p>}
+          <p id="project-viewer-description" className="mt-3 max-w-xl leading-relaxed text-slate-700">
+            {description}
+          </p>
+          <Link
+            href={`/contact?service=free-estimate&project=${encodeURIComponent(project.name)}`}
+            className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded bg-[var(--red)] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[var(--red-dark)] sm:w-auto"
+          >
+            Get an estimate
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </div>
@@ -675,7 +653,7 @@ function ProjectLightbox({
 /* ------------------------------------------------------------------ */
 function StatsBar() {
   const { ref, inView } = useInView(0.3)
-  const totalProjects = useCountUp(98, 2000, inView)
+  const totalProjects = useCountUp(PROJECTS.length, 2000, inView)
   const categories = useCountUp(14, 1600, inView)
 
   const stats = [

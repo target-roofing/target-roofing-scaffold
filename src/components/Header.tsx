@@ -158,6 +158,11 @@ const locationCities = [
   { name: 'Southwest Florida', slug: 'southwest-florida' },
 ]
 
+const serviceCityNames = locationCities
+  .filter(city => city.slug !== 'southwest-florida')
+  .map(city => city.name)
+const serviceCityList = `${serviceCityNames.slice(0, -1).join(', ')} & ${serviceCityNames.at(-1)}`
+
 const navigation: NavItem[] = [
   { name: 'Home', href: '/' },
   {
@@ -449,26 +454,24 @@ export default function Header() {
       <header className="fixed top-0 left-0 right-0 z-50 max-w-full" ref={navRef}>
         {/* ── Top red bar ── */}
         <div className="bg-[var(--red)] text-white">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex min-w-0 items-center justify-between h-12 text-sm">
-              <div className="hidden items-center gap-6 sm:flex">
-                <span className="hidden sm:inline">License #CCC1334168</span>
-                <span className="hidden lg:inline">Serving Fort Myers, Cape Coral, Naples &amp; Sarasota</span>
-              </div>
-              <div className="flex w-full min-w-0 items-center justify-between gap-1 sm:w-auto sm:justify-end sm:gap-4">
+          <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+            <div className="flex h-12 items-center justify-between gap-2 text-sm lg:gap-6">
+              <span className="hidden shrink-0 sm:inline">License #CCC1334168</span>
+              <span className="text-[10px]/[11px] md:text-xs">Serving {serviceCityList}</span>
+              <div className="flex shrink-0 items-center gap-1 sm:gap-3">
                 <Link
                   href="/roofing-services/emergency-storm-repair"
-                  className="flex min-w-0 items-center gap-1.5 px-1 text-xs font-bold uppercase tracking-wide transition-colors hover:text-white/90 min-h-[48px] sm:px-2 sm:text-sm"
+                  className="flex min-h-12 min-w-8 items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wide transition-colors hover:text-white/90 sm:px-2 sm:text-sm"
                 >
                   <CloudLightning className="h-4 w-4 shrink-0" />
-                  <span className="whitespace-nowrap">24/7 Emergency</span>
+                  <span className="sr-only whitespace-nowrap md:not-sr-only">24/7 Emergency</span>
                 </Link>
                 <span className="hidden sm:inline h-4 w-px bg-white/30" aria-hidden="true" />
                 <a
                   href="tel:+12393325707"
-                  className="flex min-w-0 items-center justify-end gap-1.5 whitespace-nowrap px-1 text-xs font-semibold transition-colors hover:text-white/90 min-h-[48px] sm:gap-2 sm:px-2 sm:text-sm"
+                  className="flex min-h-12 items-center justify-end gap-2 whitespace-nowrap text-xs font-semibold transition-colors hover:text-white/90 sm:px-2 sm:text-sm"
                 >
-                  <Phone className="h-3.5 w-3.5 shrink-0" />
+                  <Phone className="hidden h-3.5 w-3.5 shrink-0 sm:block" />
                   239-332-5707
                 </a>
               </div>

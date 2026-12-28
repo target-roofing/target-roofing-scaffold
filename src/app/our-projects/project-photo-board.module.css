@@ -1,0 +1,66 @@
+.board {
+  --photo-travel: clamp(1.5rem, 7vw, 7rem);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 54fr 46fr;
+  gap: 0.25rem;
+  overflow: hidden;
+  background: #252525;
+}
+
+.track {
+  display: grid;
+  width: calc(100% + var(--photo-travel));
+  grid-template-columns: 1.2fr 0.9fr 1fr;
+  gap: inherit;
+  animation: settle-photos 4.8s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+}
+
+.track:nth-child(2) {
+  grid-template-columns: 0.9fr 1fr 1.2fr;
+  animation-direction: reverse;
+}
+
+.tile {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+@keyframes settle-photos {
+  from { transform: translateX(calc(-1 * var(--photo-travel))); }
+  to { transform: translateX(0); }
+}
+
+@media (max-width: 639px) {
+  .board {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+  }
+
+  .track {
+    display: contents;
+    animation: none;
+  }
+
+  .photo {
+    animation: settle-photo 4.8s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  }
+}
+
+@keyframes settle-photo {
+  from { transform: scale(1.15) translateX(-3%); }
+  to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .photo {
+    animation: none;
+  }
+}
