@@ -6,6 +6,7 @@ import { Phone, Mail, MapPin, Clock, Send } from 'lucide-react'
 import { submitContactLead } from '@/app/actions'
 import { trackLead, attributionSummary } from '@/lib/tracking'
 import { contactFormSource } from '@/lib/form-intent'
+import { fortMyersOffice } from '@/lib/fort-myers-office'
 import AnimateIn from '@/components/AnimateIn'
 import RoofSchematic from '@/components/RoofSchematic'
 
@@ -455,34 +456,44 @@ export default function ContactPage() {
 
             {/* ── Right: Contact Info Cards ── */}
             <div className="lg:col-span-2 space-y-5">
-              {/* Headquarters */}
-              <AnimateIn animation="fade-up" delay={100}>
-              <div className="group bg-white rounded-sm shadow-md p-4 sm:p-6 border-l-4 border-[var(--red)] hover:shadow-lg transition-shadow">
-                <div className="flex items-start gap-3 sm:gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-[var(--red)]/10 rounded-sm flex items-center justify-center group-hover:bg-[var(--red)] transition-colors">
-                    <MapPin className="w-6 h-6 text-[var(--red)] group-hover:text-white transition-colors" />
+              {[
+                {
+                  name: 'Headquarters',
+                  streetAddress: '7011 Nalle Grade Rd',
+                  cityLine: 'North Fort Myers, Florida 33917',
+                  directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=7011+Nalle+Grade+Rd+North+Fort+Myers+FL+33917',
+                },
+                fortMyersOffice,
+              ].map((office) => (
+                <AnimateIn key={office.name} animation="fade-up" delay={100}>
+                  <div className="group bg-white rounded-sm shadow-md p-4 sm:p-6 border-l-4 border-[var(--red)] hover:shadow-lg transition-shadow">
+                    <div className="flex items-start gap-3 sm:gap-4">
+                      <div className="flex-shrink-0 w-12 h-12 bg-[var(--red)]/10 rounded-sm flex items-center justify-center group-hover:bg-[var(--red)] transition-colors">
+                        <MapPin className="w-6 h-6 text-[var(--red)] group-hover:text-white transition-colors" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--gray-400)] mb-1 font-[family-name:var(--font-display)]">
+                          {office.name}
+                        </h3>
+                        <p className="text-[var(--black)] font-medium leading-relaxed text-sm sm:text-base">
+                          {office.streetAddress}
+                          <br />
+                          {office.cityLine}
+                        </p>
+                        <a
+                          href={office.directionsUrl}
+                          aria-label={`Get directions to Target Roofing’s ${office.name}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-flex items-center text-xs font-bold uppercase tracking-wider text-[var(--red)] hover:text-[var(--red-dark)] transition-colors min-h-[44px] px-2 py-1"
+                        >
+                          Get Directions &rarr;
+                        </a>
+                      </div>
+                    </div>
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--gray-400)] mb-1 font-[family-name:var(--font-display)]">
-                      Headquarters
-                    </h3>
-                    <p className="text-[var(--black)] font-medium leading-relaxed text-sm sm:text-base">
-                      7011 Nalle Grade Rd
-                      <br />
-                      North Fort Myers, Florida 33917
-                    </p>
-                    <a
-                      href="https://www.google.com/maps/dir/?api=1&destination=7011+Nalle+Grade+Rd+North+Fort+Myers+FL+33917"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center text-xs font-bold uppercase tracking-wider text-[var(--red)] hover:text-[var(--red-dark)] transition-colors min-h-[44px] px-2 py-1"
-                    >
-                      Get Directions &rarr;
-                    </a>
-                  </div>
-                </div>
-              </div>
-              </AnimateIn>
+                </AnimateIn>
+              ))}
 
               {/* Phone */}
               <AnimateIn animation="fade-up" delay={200}>
