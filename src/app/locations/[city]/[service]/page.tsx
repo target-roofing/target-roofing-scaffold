@@ -2,10 +2,9 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import {
   Quote,
-  CheckCircle,
   Wrench,
+  CheckCircle,
   RotateCcw,
-  Building2,
   ShieldCheck,
   Clock,
   HardHat,
@@ -21,6 +20,9 @@ import { googleReviews } from '@/lib/google-reviews'
 import projectsData from '@/data/projects.json'
 import RoofSchematic from '@/components/RoofSchematic'
 import VideoCard from '@/components/VideoCard'
+import RepairExperience from '@/app/roofing-services/roof-repair/RepairExperience'
+import RepairServiceDetails from '@/app/roofing-services/roof-repair/RepairServiceDetails'
+import CommercialRepairLayout from '@/app/roofing-services/commercial-roof-repair/CommercialRepairLayout'
 import {
   CITIES,
   SERVICES,
@@ -36,7 +38,6 @@ export const dynamicParams = false
 
 const PHONE_DISPLAY = '239-332-5707'
 const PHONE_HREF = 'tel:+12393325707'
-const COMMERCIAL_REPAIR = '/roofing-services/commercial-roof-repair#lead-form'
 // Match the service area published on the commercial repair page.
 const COMMERCIAL_REPAIR_COUNTIES = new Set(['Lee County', 'Collier County', 'Charlotte County', 'Sarasota County'])
 const REGATTA_VIDEO = {
@@ -95,30 +96,6 @@ const LEAK_CHECKS: Record<CitySlug, { question: string; check: string }> = {
     question: 'Is the leak below a metal ridge or a row of screws?',
     check: 'Tell us which building is leaking and where the drip falls inside. On a barn or workshop we check loose ridge caps, lifted panel edges and worn fastener washers along that line.',
   },
-}
-
-function RepairVisit({ city }: { city: CitySlug }) {
-  const { question, check } = LEAK_CHECKS[city]
-  return (
-    <section className="mx-auto grid max-w-7xl gap-6 px-4 py-9 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-14">
-      <div>
-        <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--red)]">Finding the leak</p>
-        <h2 className="text-2xl font-bold leading-tight sm:text-3xl">{question}</h2>
-        <p className="mt-3 leading-relaxed text-[var(--gray-700)]">{check}</p>
-      </div>
-      <div className="border-l-4 border-[var(--red)] pl-5">
-        <h3 className="text-xl font-bold">What happens during your survey?</h3>
-        <p className="mt-2 leading-relaxed text-[var(--gray-700)]">
-          If the entry point is unclear, one technician can test a small area with water while another checks inside for drips.
-          We show you photos and explain the proposed repair in an itemized estimate.
-        </p>
-        <h3 className="mt-4 text-xl font-bold">What affects the price?</h3>
-        <p className="mt-2 leading-relaxed text-[var(--gray-700)]">
-          The survey is free. Access, materials and the amount of wet decking we find affect the repair cost. Ask which items have a fixed price and which are billed by the hour plus materials.
-        </p>
-      </div>
-    </section>
-  )
 }
 
 /**
@@ -518,61 +495,6 @@ export default async function LocationPage({ params }: PageProps) {
   // Fallback to high-quality reviews if fewer than 3 reviews are found
   const displayReviews = localReviews.length >= 3 ? localReviews : reviewsData.slice(0, 3)
 
-  // Filter projects dynamically by city name
-  const localProjects = projectsData.filter((p) => {
-    const name = p.name.toLowerCase()
-    if (city === 'fort-myers') {
-      return /^(?:fort|ft\.?) myers(?! beach)\b/.test(name) || name.endsWith(' fort myers') || name.endsWith(' fort myers fl')
-    }
-    const cleanCity = city.replace(/-/g, ' ')
-    return name.includes(cleanCity)
-  })
-
-  // A building category alone cannot establish that Target repaired its roof.
-  const needsPortfolioFallback = localProjects.length < 4 && city !== 'cape-coral' && city !== 'fort-myers'
-  const isFallbackProjects = needsPortfolioFallback && service !== 'roof-repair'
-  let displayProjects = needsPortfolioFallback ? [] : localProjects
-  if (isFallbackProjects) {
-    let serviceCategories: string[] = []
-    if (service === 'commercial-roofing') {
-      serviceCategories = ['Office', 'Retail', 'Warehouses', 'Government', 'Healthcare', 'High Rises', 'Hospitality', 'Schools', 'Theaters']
-    } else {
-      serviceCategories = ['Condos/HOA', 'Country Clubs', 'RV Parks', 'Churches']
-    }
-
-    const categoryMatchedProjects = projectsData.filter((project) =>
-      project.categories.some((cat) => serviceCategories.includes(cat))
-    )
-    displayProjects = categoryMatchedProjects.slice(0, 4)
-  }
-
-  let ServiceIcon = Wrench
-  if (service === 'roof-replacement') {
-    ServiceIcon = RotateCcw
-  } else if (service === 'commercial-roofing') {
-    ServiceIcon = Building2
-  }
-
-  const isRepair = service === 'roof-repair'
-  const replacementVideo = service === 'roof-replacement' ? REPLACEMENT_VIDEOS[citySlug] : undefined
-  const replacementLayout = Boolean(replacementVideo)
-  const heroSurvey = isRepair || replacementLayout
-  const regionalCommercial = service === 'commercial-roofing' && citySlug === 'southwest-florida'
-  const commercialChoice = regionalCommercial ||
-    (service === 'commercial-roofing' && COMMERCIAL_REPAIR_COUNTIES.has(cityData.county))
-  const commercialLabel = regionalCommercial
-    ? 'Commercial roof repair in Lee, Collier, Charlotte and Sarasota counties'
-    : 'Commercial roof repair'
-  const earlyActions = heroSurvey || commercialChoice
-
-  // Sibling services within the SAME city (repair <-> replacement <-> commercial).
-  const siblingServices = SERVICES.filter((s) => s !== service)
-  // Nearby cities for the SAME service.
-  const nearbyCities = NEARBY[citySlug]
-  // Cross-sell target: repair pages push replacement; everything else pushes repair
-  // (keeps the href aligned with the label rendered below).
-  const crossSellService: ServiceSlug = isRepair ? 'roof-replacement' : 'roof-repair'
-
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -624,7 +546,7 @@ export default async function LocationPage({ params }: PageProps) {
     })),
   }
 
-  return (
+  const structuredData = (
     <>
       <script
         type="application/ld+json"
@@ -635,8 +557,109 @@ export default async function LocationPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
+    </>
+  )
+
+  const localPlanning = <LocalRoofPlanning city={citySlug} service={serviceSlug} />
+  const isRegion = citySlug === 'southwest-florida'
+  const area = isRegion ? cityData.name : `${cityData.name}, FL`
+
+  if (service === 'roof-repair') {
+    const { question, check } = LEAK_CHECKS[citySlug]
+    return (
+      <>
+        {structuredData}
+        <RepairExperience location={{ name: cityData.name, area }}>
+          <RepairServiceDetails
+            questions={content.faqs}
+            location={cityData.name}
+            review={localReviews.find((review) => review.source.toLowerCase() === 'google')}
+            localDetails={
+              <>
+                <details>
+                  <summary>{question}</summary>
+                  <p>{check}</p>
+                  <p>{CITY_CONTENT[citySlug].repairDetail}</p>
+                </details>
+                <details id="commercial-repair">
+                  <summary>Do you repair commercial and HOA roofs?</summary>
+                  <p>Share the affected units or rooms and who can arrange roof access.</p>
+                  <Link href={`/locations/${city}/commercial-roofing`}>Commercial roofing in {cityData.name}</Link>
+                  {' · '}
+                  <Link href="/commercial-hoa-roof-maintenance">Commercial &amp; HOA maintenance</Link>
+                </details>
+                <details>
+                  <summary>Local permits, projects and related services</summary>
+                  {localPlanning}
+                  <p><Link href={`/locations/${city}`}>Roofing services in {cityData.name}</Link></p>
+                  <p><Link href={`/locations/${city}/roof-replacement`}>Roof replacement in {cityData.name}</Link></p>
+                  <p><Link href="/roofing-services/emergency-storm-repair">Emergency and storm repairs</Link></p>
+                  <p><Link href="/roofing-services/roof-repair">Southwest Florida roof repair overview</Link></p>
+                </details>
+              </>
+            }
+          />
+        </RepairExperience>
+      </>
+    )
+  }
+
+  if (service === 'commercial-roofing') {
+    const canRequestRepair = isRegion || COMMERCIAL_REPAIR_COUNTIES.has(cityData.county)
+    return (
+      <>
+        {structuredData}
+        <CommercialRepairLayout location={{
+          name: cityData.name,
+          area,
+          canRequestRepair,
+          faqs: content.faqs,
+          review: localReviews.find((review) => review.source.toLowerCase() === 'google'),
+          planning: (
+            <details>
+              <summary>Local permits, projects and related services</summary>
+              {localPlanning}
+              <p className="mt-4"><Link className="font-bold text-[var(--red)] underline underline-offset-4" href={`/locations/${city}/roof-repair`}>Roof repair in {cityData.name}</Link></p>
+              <p className="mt-4"><Link className="font-bold text-[var(--red)] underline underline-offset-4" href={`/locations/${city}/roof-replacement`}>Roof replacement in {cityData.name}</Link></p>
+              <p className="mt-4"><Link className="font-bold text-[var(--red)] underline underline-offset-4" href="/roofing-services/commercial-roof-repair">Southwest Florida commercial repair overview</Link></p>
+            </details>
+          ),
+        }} />
+      </>
+    )
+  }
+
+  // Filter projects dynamically by city name
+  const localProjects = projectsData.filter((p) => {
+    const name = p.name.toLowerCase()
+    if (city === 'fort-myers') {
+      return /^(?:fort|ft\.?) myers(?! beach)\b/.test(name) || name.endsWith(' fort myers') || name.endsWith(' fort myers fl')
+    }
+    const cleanCity = city.replace(/-/g, ' ')
+    return name.includes(cleanCity)
+  })
+
+  const isFallbackProjects = localProjects.length < 4 && city !== 'cape-coral' && city !== 'fort-myers'
+  let displayProjects = localProjects
+  if (isFallbackProjects) {
+    const serviceCategories = ['Condos/HOA', 'Country Clubs', 'RV Parks', 'Churches']
+    const categoryMatchedProjects = projectsData.filter((project) =>
+      project.categories.some((cat) => serviceCategories.includes(cat))
+    )
+    displayProjects = categoryMatchedProjects.slice(0, 4)
+  }
+
+  const replacementVideo = REPLACEMENT_VIDEOS[citySlug]
+  const heroSurvey = replacementVideo !== undefined
+  const siblingServices = SERVICES.filter((s) => s !== service)
+  const nearbyCities = NEARBY[citySlug]
+
+  return (
+    <>
+      {structuredData}
+
       {/* Keep the delayed chat launcher clear of the mobile actions and survey. */}
-      {earlyActions && (
+      {heroSurvey && (
         <style>{`
           @media (width < 64rem) {
             header nav a[href="/"] img { max-width: calc(100vw - 10rem); }
@@ -651,12 +674,12 @@ export default async function LocationPage({ params }: PageProps) {
             }
             button[aria-label="Chat with Target Roofing"] span:first-of-type { display: none; }
           }
-          ${heroSurvey ? '@media (width >= 64rem) { button[aria-label="Chat with Target Roofing"] { left: 1.5rem; right: auto; } }' : ''}
+          @media (width >= 64rem) { button[aria-label="Chat with Target Roofing"] { left: 1.5rem; right: auto; } }
         `}</style>
       )}
 
       {/* Hero Section */}
-      <section className={`relative bg-[var(--black)] text-white overflow-hidden noise-overlay ${earlyActions ? 'py-5 lg:py-10' : 'py-20 md:py-28'}`}>
+      <section className={`relative bg-[var(--black)] text-white overflow-hidden noise-overlay ${heroSurvey ? 'py-5 lg:py-10' : 'py-20 md:py-28'}`}>
         <RoofSchematic className="text-white/[0.04] z-0" />
         <div className="absolute inset-0 opacity-[0.04]">
           <div className="absolute top-0 right-0 w-[600px] h-[600px] border-r-2 border-white/20 transform rotate-12 translate-x-1/2 -translate-y-1/4" />
@@ -670,72 +693,39 @@ export default async function LocationPage({ params }: PageProps) {
               { name: cityData.name, href: `/locations/${city}` },
               { name: serviceData.title },
             ]}
-            className={earlyActions ? 'mb-4 [&_*]:text-white/75 [&_a:hover]:text-white' : 'mb-8 [&_*]:text-white/75 [&_a:hover]:text-[var(--red)]'}
+            className={heroSurvey ? 'mb-4 [&_*]:text-white/75 [&_a:hover]:text-white' : 'mb-8 [&_*]:text-white/75 [&_a:hover]:text-[var(--red)]'}
           />
 
-          {earlyActions ? (
+          {heroSurvey ? (
             <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-14">
               <div className="min-w-0">
                 <h1 className="text-3xl font-bold leading-tight uppercase sm:text-5xl xl:text-6xl">
                   {serviceData.title} in <span className="block">{cityData.name}, FL</span>
                 </h1>
                 <p className="mt-3 max-w-xl text-base text-white/90 sm:text-lg">
-                  {isRepair
-                    ? 'Water coming in now? Call and tell us where you see it and when it started. We trace the leak and give you a written repair estimate.'
-                    : replacementLayout
-                      ? content.heroLead
-                      : regionalCommercial
-                        ? 'Commercial and HOA repairs in Lee, Collier, Charlotte and Sarasota counties.'
-                        : 'For a leak at a business, condo or HOA, tell us which rooms are wet and who can arrange roof access.'}
+                  {content.heroLead}
                 </p>
-                {replacementVideo && (
-                  <div className="mt-5 max-w-lg">
-                    <VideoCard video={replacementVideo} autoplayWhenVisible />
-                  </div>
-                )}
+                <div className="mt-5 max-w-lg">
+                  <VideoCard video={replacementVideo} autoplayWhenVisible />
+                </div>
                 <div className="mt-5 flex flex-wrap gap-3 text-center text-sm font-bold uppercase">
                   <a href={PHONE_HREF} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded bg-[var(--red)] px-4 py-3 hover:bg-[var(--red-dark)] sm:w-auto">
                     <Phone aria-hidden="true" className="size-4" /> Call {PHONE_DISPLAY}
                   </a>
-                  {!replacementLayout && (
-                    <a href={isRepair ? '#free-survey' : COMMERCIAL_REPAIR} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded border border-white px-3 py-3 hover:bg-white/10 sm:w-auto">
-                      {isRepair ? 'Request a roof repair estimate' : regionalCommercial ? 'Request roof repair' : 'Request commercial roof repair'}
-                      <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-                    </a>
-                  )}
                 </div>
-                {commercialChoice && (
-                  <a href="#free-survey" className="mt-3 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
-                    Request a new roof survey
-                  </a>
-                )}
               </div>
-              {heroSurvey ? (
-                <div id="free-survey" tabIndex={-1} className="min-w-0 scroll-mt-36 [&>div]:p-4 [&_form]:space-y-3 [&_form_.grid]:gap-2
-                  [&_form_input]:px-2 [&_form_select]:px-2 [&_form_.grid:has([name=firstName])]:grid-cols-2
-                  min-[380px]:[&_form_.grid:has([name=phone])]:grid-cols-2
-                  [&_form_.grid:has(select)]:grid-cols-1 [&_form_.grid:has(select)>div]:col-span-1">
-                  <InlineLeadForm
-                    defaultService={serviceData.defaultService}
-                    title={replacementLayout ? 'Free roof replacement survey' : 'Free roof repair survey'}
-                    subtitle={replacementLayout
-                      ? `Tell us about the roof you plan to replace in ${cityData.name}.`
-                      : `Tell us where you see water in ${cityData.name} and when it started.`}
-                    buttonText="Request my free survey"
-                    darkTheme
-                  />
-                </div>
-              ) : (
-                <div className="border-l-4 border-[var(--red)] bg-white/5 p-5 sm:p-7">
-                  <h2 className="text-xl font-bold">What to expect at your building</h2>
-                  <p className="mt-3 leading-relaxed text-white/90">
-                    We compare the leak location with roof seams, drains and equipment curbs. We’ll discuss access around tenants and explain what a localized repair would cover.
-                  </p>
-                  <a className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4" href="/resources/property-manager-roof-leak-checklist.pdf">
-                    Property manager leak checklist (PDF)
-                  </a>
-                </div>
-              )}
+              <div id="free-survey" tabIndex={-1} className="min-w-0 scroll-mt-36 [&>div]:p-4 [&_form]:space-y-3 [&_form_.grid]:gap-2
+                [&_form_input]:px-2 [&_form_select]:px-2 [&_form_.grid:has([name=firstName])]:grid-cols-2
+                min-[380px]:[&_form_.grid:has([name=phone])]:grid-cols-2
+                [&_form_.grid:has(select)]:grid-cols-1 [&_form_.grid:has(select)>div]:col-span-1">
+                <InlineLeadForm
+                  defaultService={serviceData.defaultService}
+                  title="Free roof replacement survey"
+                  subtitle={`Tell us about the roof you plan to replace in ${cityData.name}.`}
+                  buttonText="Request my free survey"
+                  darkTheme
+                />
+              </div>
             </div>
           ) : (
             <div className="max-w-3xl">
@@ -781,8 +771,7 @@ export default async function LocationPage({ params }: PageProps) {
         </div>
       </section>
 
-      {isRepair && <RepairVisit city={citySlug} />}
-      <LocalRoofPlanning city={citySlug} service={serviceSlug} />
+      {localPlanning}
 
       {/* Localized Details Section */}
       <section className="bg-white py-16 md:py-24">
@@ -791,7 +780,7 @@ export default async function LocationPage({ params }: PageProps) {
             {/* Left Column: Content */}
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 mb-2 px-3 py-1.5 bg-[var(--red)]/10 rounded animate-fade-in-up">
-                <ServiceIcon className="h-5 w-5 text-[var(--red)]" />
+                <RotateCcw className="h-5 w-5 text-[var(--red)]" />
                 <span className="text-sm font-semibold text-[var(--red)] uppercase tracking-wider font-[family-name:var(--font-display)]">
                   {serviceData.title}
                 </span>
@@ -804,7 +793,7 @@ export default async function LocationPage({ params }: PageProps) {
                   {content.description}
                 </p>
               </div>
-              {earlyActions && <p className="text-[var(--gray-600)] leading-relaxed">{content.cityDescription}</p>}
+              {heroSurvey && <p className="text-[var(--gray-600)] leading-relaxed">{content.cityDescription}</p>}
               <div className="pt-4 grid sm:grid-cols-2 gap-6">
                 <div className="p-5 bg-[var(--gray-50)] border border-[var(--gray-200)] rounded-lg">
                   <h4 className="font-bold text-[var(--black)] font-[family-name:var(--font-display)] uppercase mb-2">
@@ -879,14 +868,10 @@ export default async function LocationPage({ params }: PageProps) {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold uppercase font-[family-name:var(--font-display)] leading-tight">
-                {isRepair
-                  ? `Roof leaking in ${cityData.name}? We answer 24/7.`
-                  : `Talk to a ${cityData.name} roofing expert today.`}
+                Talk to a {cityData.name} roofing expert today.
               </h2>
               <p className="mt-2 text-white/90 max-w-xl">
-                {isRepair
-                  ? `Same-week dispatch for active leaks and storm damage across ${cityData.county}. No subcontractors, no runaround.`
-                  : `Free surveys, honest recommendations, and hurricane-rated work across ${cityData.county}.`}
+                Free surveys, honest recommendations, and hurricane-rated work across {cityData.county}.
               </p>
             </div>
             <a
@@ -1084,17 +1069,15 @@ export default async function LocationPage({ params }: PageProps) {
           {/* Repair-first cross-sell / pillar callout */}
           <div className="mb-10 grid gap-4 md:grid-cols-2">
             <Link
-              href={`/locations/${city}/${crossSellService}`}
+              href={`/locations/${city}/roof-repair`}
               className="group flex items-center justify-between gap-4 bg-white border border-[var(--gray-200)] rounded-lg p-6 hover:border-[var(--red)] transition-colors shadow-sm"
             >
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[var(--red)] font-[family-name:var(--font-display)]">
-                  {isRepair ? 'Beyond Repair?' : 'Just Need a Fix?'}
+                  Just Need a Fix?
                 </span>
                 <p className="mt-1 font-bold text-[var(--black)] font-[family-name:var(--font-display)]">
-                  {isRepair
-                    ? `Roof beyond repair? See roof replacement in ${cityData.name}.`
-                    : `See roof repair in ${cityData.name}.`}
+                  See roof repair in {cityData.name}.
                 </p>
               </div>
               <ArrowRight className="h-5 w-5 text-[var(--red)] flex-shrink-0 group-hover:translate-x-1 transition-transform" />
@@ -1136,11 +1119,11 @@ export default async function LocationPage({ params }: PageProps) {
                 ))}
                 <li>
                   <Link
-                    href={commercialChoice ? COMMERCIAL_REPAIR : '/roofing-services/roof-repair'}
+                    href="/roofing-services/roof-repair"
                     className="inline-flex items-center gap-2 text-[var(--gray-700)] hover:text-[var(--red)] font-semibold transition-colors"
                   >
                     <CheckCircle className="h-4 w-4 text-[var(--red)] flex-shrink-0" />
-                    {commercialChoice ? commercialLabel : 'All Roof Repair Services'}
+                    All Roof Repair Services
                   </Link>
                 </li>
               </ul>
@@ -1183,11 +1166,11 @@ export default async function LocationPage({ params }: PageProps) {
                 </li>
                 <li>
                   <Link
-                    href={isRepair ? '#free-survey' : '/contact'}
+                    href="/contact"
                     className="inline-flex items-center gap-2 text-[var(--gray-700)] hover:text-[var(--red)] font-semibold transition-colors"
                   >
                     <ArrowRight className="h-4 w-4 text-[var(--red)] flex-shrink-0" />
-                    {isRepair ? 'Request a roof repair estimate' : 'Contact us for a free survey'}
+                    Contact us for a free survey
                   </Link>
                 </li>
                 <li>
@@ -1210,7 +1193,7 @@ export default async function LocationPage({ params }: PageProps) {
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <InlineLeadForm
               defaultService={serviceData.defaultService}
-              title={commercialChoice ? 'Request a new commercial roof survey' : `Get a Free ${serviceData.title} Survey`}
+              title={`Get a Free ${serviceData.title} Survey`}
               subtitle={`Fill out the form below to schedule a detailed roof survey for your property in ${cityData.name}, FL. Our technicians in red Target Roofing polos will inspect your roof and provide a comprehensive report. Prefer to talk? Call ${PHONE_DISPLAY}.`}
               buttonText={`Submit Estimate Request`}
               darkTheme={true}

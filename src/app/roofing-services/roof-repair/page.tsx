@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { Phone } from 'lucide-react'
 import { CITIES, CITY_MAP } from '@/lib/locations'
 import RepairExperience from './RepairExperience'
-import './repair.css'
+import RepairServiceDetails from './RepairServiceDetails'
 
 const title = 'Roof Repair & Leak Detection in SW Florida'
 const description =
@@ -119,75 +117,7 @@ export default function RoofRepairPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <RepairExperience>
-        <section id="faq">
-          <div className="answers">
-            <h2>Roof repair questions</h2>
-            {questions.map(({ q, a, href, label }) => (
-              <details
-                key={href}
-                id={href.endsWith('/commercial-roof-repair') ? 'commercial-repair' : undefined}
-              >
-                <summary>{q}</summary>
-                <p>
-                  {a.includes('239-332-5707') ? (
-                    <>
-                      Call <a href="tel:+12393325707">239-332-5707</a>
-                      {a.split('239-332-5707')[1]}
-                    </>
-                  ) : (
-                    a
-                  )}
-                </p>
-                <Link href={href}>{label}</Link>
-                {href.endsWith('/commercial-roof-repair') && (
-                  <>
-                    {' '}
-                    · <Link href="/commercial-hoa-roof-maintenance">Commercial &amp; HOA maintenance</Link>
-                  </>
-                )}
-              </details>
-            ))}
-            <div id="areas">
-              <h2>Southwest Florida service areas</h2>
-              <p>
-                We repair roofs in Lee, Collier, Charlotte, Sarasota and DeSoto counties. Choose your city for
-                local repair information.
-              </p>
-              <div className="cities">
-                {cities.map((city) => (
-                  <Link key={city} href={`/locations/${city}/roof-repair`}>
-                    {CITY_MAP[city].name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-        <section id="contact">
-          <div className="wrap end">
-            <figure id="reviews">
-              <blockquote>
-                “Trey was more than accommodating in getting us an estimate and the roof at our office
-                repaired.”
-              </blockquote>
-              <figcaption>
-                Casey B. · <Link href="/reviews">Google review</Link>
-              </figcaption>
-            </figure>
-            <div className="last">
-              <h2>Get a free roof survey</h2>
-              <p>Tell us what’s happening. We’ll call to arrange a visit.</p>
-              <div className="actions">
-                <a className="btn" href="#request">
-                  Request a survey
-                </a>
-                <a href="tel:+12393325707">
-                  <Phone /> 239-332-5707
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <RepairServiceDetails questions={questions} />
       </RepairExperience>
     </>
   )
