@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Phone, Play } from 'lucide-react'
 import InlineLeadForm from '@/components/InlineLeadForm'
 import { causes, materials } from './guides'
+import './repair.css'
 
 function Film({
   id,
@@ -62,7 +63,18 @@ function inView(rect: DOMRect, top: number, bottom: number) {
   return Math.min(bottom, rect.bottom) - Math.max(top, rect.top) > rect.height / 2
 }
 
-export default function RepairExperience({ children }: { children: ReactNode }) {
+export default function RepairExperience({
+  children,
+  location,
+  variant = 'residential',
+}: {
+  children: ReactNode
+  location?: { name: string; area: string }
+  variant?: 'residential' | 'commercial-repair' | 'commercial-roofing'
+}) {
+  const commercial = variant !== 'residential'
+  const newRoofSurvey = variant === 'commercial-roofing'
+  const heading = newRoofSurvey ? 'Commercial roofing in' : commercial ? 'Commercial roof repair in' : 'Roof repair in'
   const suggest = useRef<((message: string) => void) | null>(null)
   const [cause, setCause] = useState(causes[0])
   const [material, setMaterial] = useState(materials[0])
@@ -91,8 +103,9 @@ export default function RepairExperience({ children }: { children: ReactNode }) 
     const contact = container.querySelector('#contact')!
     const films = container.querySelectorAll<HTMLElement>('.movie')
     function openCommercial() {
-      if (location.hash === '#commercial-repair') {
-        container.querySelector<HTMLDetailsElement>('#commercial-repair')!.open = true
+      if (window.location.hash === '#commercial-repair') {
+        const details = container.querySelector<HTMLDetailsElement>('#commercial-repair')
+        if (details) details.open = true
       }
     }
     openCommercial()
@@ -151,9 +164,13 @@ export default function RepairExperience({ children }: { children: ReactNode }) 
         <div className="wrap opening">
           <div className="lead">
             <h1>
-              Roof repair in Fort Myers <span>&amp; Southwest Florida</span>
+              {location
+                ? <>{heading} <span>{location.area}</span></>
+                : <>Roof repair in Fort Myers <span>&amp; Southwest Florida</span></>}
             </h1>
-            <p>Get photos of the damage and an itemized repair estimate before you decide.</p>
+            <p>{newRoofSurvey
+              ? 'Tell us about your commercial roof project and get an itemized estimate before you decide.'
+              : 'Get photos of the damage and an itemized repair estimate before you decide.'}</p>
             <Film
               id="primary"
               video="Ywio4IhCQPI"
@@ -175,14 +192,22 @@ export default function RepairExperience({ children }: { children: ReactNode }) 
             </div>
           </div>
           <div id="request" tabIndex={-1}>
+            {location && (!commercial || newRoofSurvey) && <span id="free-survey" className="block scroll-mt-[136px]" />}
             <div id="lead-form">
               <InlineLeadForm
-                defaultService="repairs"
-                repairType="residential"
+                defaultService={newRoofSurvey ? 'new-roofs' : 'repairs'}
+                repairType={newRoofSurvey ? undefined : commercial ? 'commercial' : 'residential'}
+                formId={variant === 'commercial-repair' ? 'commercial-repair' : 'lead'}
                 darkTheme
                 headingLevel={2}
                 title="Get a free roof survey"
-                subtitle="We’ll call you to arrange a visit."
+                subtitle={newRoofSurvey
+                  ? 'Tell us about your commercial roofing project.'
+                  : variant === 'commercial-repair'
+                    ? 'Tell us where you see water at your building and when it started.'
+                    : location
+                      ? `Tell us where you see water in ${location.name} and when it started.`
+                      : 'We’ll call you to arrange a visit.'}
                 buttonText="Request my free survey"
                 suggestMessageRef={suggest}
               />
@@ -195,9 +220,9 @@ export default function RepairExperience({ children }: { children: ReactNode }) 
           <div className="cost">
             <h2>How much will my roof repair cost?</h2>
             <p>
-              The survey is free. The repair price depends on access, materials and how far water has spread.
-              Resetting one loose tile takes less work than lifting a whole section to replace wet wood
-              underneath.
+              {commercial
+                ? 'The survey is free. Repair costs depend on roof access, materials and how far water has spread. At occupied buildings, tenant access and operating hours can also affect the scope.'
+                : 'The survey is free. The repair price depends on access, materials and how far water has spread. Resetting one loose tile takes less work than lifting a whole section to replace wet wood underneath.'}
             </p>
             <div className="pricingDetails">
               <h3>When is a repair enough?</h3>
@@ -236,9 +261,9 @@ export default function RepairExperience({ children }: { children: ReactNode }) 
         <div className="lessontext">
           <h2>Where is the water getting in?</h2>
           <p>
-            Water can run along a rafter before it stains your ceiling. We follow the water marks in the
-            attic. If the source is still unclear, one technician wets a small area of the roof while another
-            checks inside for drips.
+            {commercial
+              ? 'Water can travel before it stains a ceiling. We check the leak history and roof conditions, including seams, drains, flashings and equipment curbs. A controlled water test may help pinpoint the source.'
+              : 'Water can run along a rafter before it stains your ceiling. We follow the water marks in the attic. If the source is still unclear, one technician wets a small area of the roof while another checks inside for drips.'}
           </p>
         </div>
         <div className="causes" role="group" aria-label="Watch a common cause of roof leaks">
