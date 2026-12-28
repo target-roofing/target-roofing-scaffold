@@ -46,6 +46,7 @@
   min-height: 200px;
   max-height: max(200px, calc(100svh - 165px));
   aspect-ratio: 16/9;
+  border: 2px solid white;
   overflow: hidden;
   background: #141414;
 }
