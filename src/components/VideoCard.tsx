@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Play } from 'lucide-react'
 import Image from 'next/image'
 
@@ -10,14 +10,37 @@ interface VideoCardProps {
     url: string
     description: string
   }
+  autoplayWhenVisible?: boolean
 }
 
-export default function VideoCard({ video }: VideoCardProps) {
-  const [isPlaying, setIsPlaying] = useState(false)
+export default function VideoCard({ video, autoplayWhenVisible = false }: VideoCardProps) {
+  const player = useRef<HTMLDivElement>(null)
+  const [playRequested, setPlayRequested] = useState(false)
+  const [isInView, setIsInView] = useState(false)
+
+  useEffect(() => {
+    if (!autoplayWhenVisible || !player.current) return
+
+    let isHalfVisible = false
+    const updateVisibility = () => setIsInView(isHalfVisible && !document.hidden)
+    const observer = new IntersectionObserver(([entry]) => {
+      isHalfVisible = entry.intersectionRatio >= 0.5
+      updateVisibility()
+    }, { threshold: 0.5 })
+    observer.observe(player.current)
+    document.addEventListener('visibilitychange', updateVisibility)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', updateVisibility)
+    }
+  }, [autoplayWhenVisible])
 
   // Extract YouTube ID (e.g. from https://www.youtube.com/embed/yz5H6FkrWhs)
   const videoId = video.url.split('/').pop()?.split('?')[0] || ''
   const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+  const playbackOptions = autoplayWhenVisible
+    ? `autoplay=1&playsinline=1&mute=1&cc_load_policy=1&rel=0&loop=1&playlist=${videoId}`
+    : 'autoplay=1'
 
   return (
     <div className="group bg-white rounded-sm shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
@@ -32,10 +55,10 @@ export default function VideoCard({ video }: VideoCardProps) {
       </div>
 
       {/* Video embed */}
-      <div className="video-container relative">
-        {isPlaying ? (
+      <div ref={player} className="video-container relative">
+        {playRequested || isInView ? (
           <iframe
-            src={`${video.url}?autoplay=1`}
+            src={`${video.url}?${playbackOptions}`}
             title={video.title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
@@ -43,7 +66,7 @@ export default function VideoCard({ video }: VideoCardProps) {
         ) : (
           <button
             type="button"
-            onClick={() => setIsPlaying(true)}
+            onClick={() => setPlayRequested(true)}
             className="absolute inset-0 w-full h-full block cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
             aria-label={`Play video: ${video.title}`}
           >

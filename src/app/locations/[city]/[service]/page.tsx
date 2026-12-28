@@ -688,20 +688,22 @@ export default async function LocationPage({ params }: PageProps) {
                         ? 'Commercial and HOA repairs in Lee, Collier, Charlotte and Sarasota counties.'
                         : 'For a leak at a business, condo or HOA, tell us which rooms are wet and who can arrange roof access.'}
                 </p>
+                {replacementVideo && (
+                  <div className="mt-5 max-w-lg">
+                    <VideoCard video={replacementVideo} autoplayWhenVisible />
+                  </div>
+                )}
                 <div className="mt-5 flex flex-wrap gap-3 text-center text-sm font-bold uppercase">
                   <a href={PHONE_HREF} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded bg-[var(--red)] px-4 py-3 hover:bg-[var(--red-dark)] sm:w-auto">
                     <Phone aria-hidden="true" className="size-4" /> Call {PHONE_DISPLAY}
                   </a>
-                  <a href={heroSurvey ? '#free-survey' : COMMERCIAL_REPAIR} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded border border-white px-3 py-3 hover:bg-white/10 sm:w-auto">
-                    {replacementLayout ? 'Request a roof replacement estimate' : isRepair ? 'Request a roof repair estimate' : regionalCommercial ? 'Request roof repair' : 'Request commercial roof repair'}
-                    <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-                  </a>
+                  {!replacementLayout && (
+                    <a href={isRepair ? '#free-survey' : COMMERCIAL_REPAIR} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded border border-white px-3 py-3 hover:bg-white/10 sm:w-auto">
+                      {isRepair ? 'Request a roof repair estimate' : regionalCommercial ? 'Request roof repair' : 'Request commercial roof repair'}
+                      <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                    </a>
+                  )}
                 </div>
-                {replacementVideo && (
-                  <div className="mt-6 max-w-lg">
-                    <VideoCard video={replacementVideo} />
-                  </div>
-                )}
                 {commercialChoice && (
                   <a href="#free-survey" className="mt-3 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
                     Request a new roof survey
