@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Phone, Play } from 'lucide-react'
 import InlineLeadForm from '@/components/InlineLeadForm'
-import { causes, materials } from './guides'
+import { causes, commercialCauses, commercialMaterials, materials } from './guides'
 import './repair.css'
 
 function Film({
@@ -76,8 +76,10 @@ export default function RepairExperience({
   const newRoofSurvey = variant === 'commercial-roofing'
   const heading = newRoofSurvey ? 'Commercial roofing in' : commercial ? 'Commercial roof repair in' : 'Roof repair in'
   const suggest = useRef<((message: string) => void) | null>(null)
-  const [cause, setCause] = useState(causes[0])
-  const [material, setMaterial] = useState(materials[0])
+  const leakGuides = commercial ? commercialCauses : causes
+  const roofGuides = commercial ? commercialMaterials : materials
+  const [cause, setCause] = useState(leakGuides[0])
+  const [material, setMaterial] = useState(roofGuides[0])
   const [active, setActive] = useState('')
   const [dock, setDock] = useState(false)
   const root = useRef<HTMLDivElement>(null)
@@ -168,9 +170,13 @@ export default function RepairExperience({
                 ? <>{heading} <span>{location.area}</span></>
                 : <>Roof repair in Fort Myers <span>&amp; Southwest Florida</span></>}
             </h1>
-            <p>{newRoofSurvey
-              ? 'Tell us about your commercial roof project and get an itemized estimate before you decide.'
-              : 'Get photos of the damage and an itemized repair estimate before you decide.'}</p>
+            <p>
+              {newRoofSurvey
+                ? 'Plan a new commercial roof for your business, condominium or managed property.'
+                : commercial
+                  ? 'Roof leak diagnosis and written repair scopes for businesses, property managers, condos and HOAs.'
+                  : 'Get photos of the damage and an itemized repair estimate before you decide.'}
+            </p>
             <Film
               id="primary"
               video="Ywio4IhCQPI"
@@ -184,7 +190,7 @@ export default function RepairExperience({
                 <Phone /> <span>Call </span>239-332-5707
               </a>
               <a className="btn line" href="#request">
-                Free roof survey <ArrowRight />
+                {commercial && !newRoofSurvey ? 'Free repair survey' : 'Free roof survey'} <ArrowRight />
               </a>
               <a className="quickreview" href="#reviews">
                 <span aria-hidden="true">★</span> Read a customer review
@@ -200,11 +206,11 @@ export default function RepairExperience({
                 formId={variant === 'commercial-repair' ? 'commercial-repair' : 'lead'}
                 darkTheme
                 headingLevel={2}
-                title="Get a free roof survey"
+                title={newRoofSurvey ? 'Plan a new commercial roof' : commercial ? 'Get a free repair survey' : 'Get a free roof survey'}
                 subtitle={newRoofSurvey
                   ? 'Tell us about your commercial roofing project.'
                   : variant === 'commercial-repair'
-                    ? 'Tell us where you see water at your building and when it started.'
+                    ? 'Tell us which rooms or units are affected and who can arrange roof access.'
                     : location
                       ? `Tell us where you see water in ${location.name} and when it started.`
                       : 'We’ll call you to arrange a visit.'}
@@ -218,29 +224,49 @@ export default function RepairExperience({
       <section id="price">
         <div className="wrap split">
           <div className="cost">
-            <h2>How much will my roof repair cost?</h2>
+            <h2>{newRoofSurvey ? 'Planning a commercial roof project' : commercial ? 'What goes into a commercial repair estimate?' : 'How much will my roof repair cost?'}</h2>
             <p>
-              {commercial
-                ? 'The survey is free. Repair costs depend on roof access, materials and how far water has spread. At occupied buildings, tenant access and operating hours can also affect the scope.'
-                : 'The survey is free. The repair price depends on access, materials and how far water has spread. Resetting one loose tile takes less work than lifting a whole section to replace wet wood underneath.'}
+              {newRoofSurvey
+                ? 'Start with how the building is used, what equipment sits on the roof and how the crew can access it. Bring any plans or roof records you have to the survey.'
+                : commercial
+                  ? 'The survey is free. Repair pricing depends on the roof system, the extent of any wet materials and how crews can reach the work area while the building stays in use.'
+                  : 'The survey is free. The repair price depends on access, materials and how far water has spread. Resetting one loose tile takes less work than lifting a whole section to replace wet wood underneath.'}
             </p>
             <div className="pricingDetails">
-              <h3>When is a repair enough?</h3>
-              <p>
-                If the leak is isolated and the surrounding roof is sound, we can quote just that area. If
-                several areas keep leaking or the underlayment is failing across the roof, ask for a{' '}
-                <Link href="/roofing-services/roof-replacement">roof replacement</Link> price alongside the
-                repair estimate.
-              </p>
-              <h3>What will I pay for?</h3>
-              <p>
-                You’ll see photos and an itemized estimate before you approve work. Ask which items have a
-                fixed price, which are billed by the hour plus materials, and how you’ll approve additional
-                work if we uncover damage.
-              </p>
+              {newRoofSurvey ? (
+                <>
+                  <h3>Compare roof systems</h3>
+                  <p>Ask how the proposed system handles drainage, equipment supports and service access. For an existing building, include earlier leaks and repairs in the survey.</p>
+                  <h3>Coordinate work at the property</h3>
+                  <p>Confirm staging areas, tenant notices and hours when deliveries or work would disrupt operations.</p>
+                </>
+              ) : commercial ? (
+                <>
+                  <h3>What should the written scope include?</h3>
+                  <p>Look for the source of the leak, photos, the areas being repaired and compatible materials. Ask which measures are temporary and who approves extra work if the crew finds wet insulation.</p>
+                  <h3>How will the building stay accessible?</h3>
+                  <p>Identify who can give the crew roof access and approve work. Flag operating hours, tenant notices, parking and loading zones before scheduling.</p>
+                </>
+              ) : (
+                <>
+                  <h3>When is a repair enough?</h3>
+                  <p>
+                    If the leak is isolated and the surrounding roof is sound, we can quote just that area. If
+                    several areas keep leaking or the underlayment is failing across the roof, ask for a{' '}
+                    <Link href="/roofing-services/roof-replacement">roof replacement</Link> price alongside the
+                    repair estimate.
+                  </p>
+                  <h3>What will I pay for?</h3>
+                  <p>
+                    You’ll see photos and an itemized estimate before you approve work. Ask which items have a
+                    fixed price, which are billed by the hour plus materials, and how you’ll approve additional
+                    work if we uncover damage.
+                  </p>
+                </>
+              )}
             </div>
             <a href="#request" className="btn">
-              Request a free survey <ArrowRight />
+              {commercial && !newRoofSurvey ? 'Request a repair survey' : 'Request a free survey'} <ArrowRight />
             </a>
           </div>
           <div className="pricingVideo">
@@ -252,22 +278,24 @@ export default function RepairExperience({
               selectFilm={selectFilm}
             />
             <p className="caption">
-              Target Roofing explains fixed estimates and billing for time and materials.
+              {commercial
+                ? 'See how fixed estimates and time-and-materials billing work before approving a scope.'
+                : 'Target Roofing explains fixed estimates and billing for time and materials.'}
             </p>
           </div>
         </div>
       </section>
       <section id="how" className="wrap lesson">
         <div className="lessontext">
-          <h2>Where is the water getting in?</h2>
+          <h2>{commercial ? 'How we trace a commercial roof leak' : 'Where is the water getting in?'}</h2>
           <p>
             {commercial
-              ? 'Water can travel before it stains a ceiling. We check the leak history and roof conditions, including seams, drains, flashings and equipment curbs. A controlled water test may help pinpoint the source.'
+              ? 'We compare reports from affected rooms or units with the roof above. We check membrane seams, drains, flashings and equipment curbs. A controlled water test may help isolate the source.'
               : 'Water can run along a rafter before it stains your ceiling. We follow the water marks in the attic. If the source is still unclear, one technician wets a small area of the roof while another checks inside for drips.'}
           </p>
         </div>
         <div className="causes" role="group" aria-label="Watch a common cause of roof leaks">
-          {causes.map((item) => (
+          {leakGuides.map((item) => (
             <button
               key={item.video}
               aria-controls="sitework"
@@ -282,24 +310,27 @@ export default function RepairExperience({
               <small>{item.description}</small>
             </button>
           ))}
-          <a className="suggest" href="#request" onClick={() => suggest.current?.(cause.message)}>
-            {cause.cta} <ArrowRight />
-          </a>
+          {!newRoofSurvey && (
+            <a className="suggest" href="#request" onClick={() => suggest.current?.(cause.message)}>
+              {cause.cta} <ArrowRight />
+            </a>
+          )}
         </div>
         <Film id="sitework" video={cause.video} title={cause.title} active={active} selectFilm={selectFilm} />
       </section>
       <section id="repairs">
         <div className="wrap split">
           <div className="intro">
-            <h2>Roof repairs by material</h2>
+            <h2>{newRoofSurvey ? 'Commercial roof systems' : commercial ? 'Repairs for commercial roof systems' : 'Roof repairs by material'}</h2>
             <p>
-              We repair shingle, tile, metal and flat roofs on homes, condos and commercial buildings. Select
-              a roof type to watch Target’s guide.
+              {commercial
+                ? 'The existing roof determines which materials and repair methods will work. Explore examples for low-slope and metal systems.'
+                : 'We repair shingle, tile, metal and flat roofs on homes, condos and commercial buildings. Select a roof type to watch Target’s guide.'}
             </p>
           </div>
           <div id="systems" role="group" aria-label="Choose a roof video">
-            {materials.map((item) => (
-              <div key={item.video}>
+            {roofGuides.map((item) => (
+              <div key={item.href}>
                 <h3>
                   <button
                     aria-controls="material"
@@ -321,7 +352,7 @@ export default function RepairExperience({
             <Film
               id="material"
               video={material.video}
-              title={material.title}
+              title={commercial && material.video === 'YAzIqPfd2I4' ? 'Flat roof repair' : material.title}
               active={active}
               selectFilm={selectFilm}
             />
@@ -333,11 +364,13 @@ export default function RepairExperience({
                 <a
                   className="suggest"
                   href="#request"
-                  onClick={() =>
-                    suggest.current?.('I’d like a ' + material.title.toLowerCase() + ' estimate.')
-                  }
+                  onClick={() => suggest.current?.(
+                    commercial
+                      ? `We’d like to discuss ${material.topic} for our building.`
+                      : 'I’d like a ' + material.title.toLowerCase() + ' estimate.'
+                  )}
                 >
-                  Get a {material.title.toLowerCase()} estimate <ArrowRight />
+                  {commercial ? 'Discuss this roof system' : `Get a ${material.title.toLowerCase()} estimate`} <ArrowRight />
                 </a>
               </div>
             </div>

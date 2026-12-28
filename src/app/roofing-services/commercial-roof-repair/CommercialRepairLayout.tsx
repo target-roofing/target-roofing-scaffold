@@ -30,18 +30,15 @@ export default function CommercialRepairLayout({ location }: { location?: Commer
     >
       <RepairServiceDetails
         questions={location?.faqs ?? questions}
-        title="Commercial roof repair questions"
+        title={canRequestRepair ? 'Commercial roof repair questions' : 'Commercial roofing questions'}
+        commercialService={canRequestRepair ? 'repair' : 'new-roof'}
         location={location?.name}
         review={location?.review}
         localDetails={
           <>
             <details>
-              <summary>Where is commercial roof repair available?</summary>
-              <p>Target Roofing serves businesses, condominiums and HOAs in Lee, Collier, Charlotte and Sarasota counties for commercial roof repair.</p>
-            </details>
-            <details>
-              <summary>What should a commercial repair scope cover?</summary>
-              <p>Confirm the evaluated areas, repair locations, materials, compatibility with the existing roof and any follow-up. Discuss tenant access, rooftop equipment, operating hours, temporary measures and how changes will be approved.</p>
+              <summary>What records should a property manager keep?</summary>
+              <p>Keep a log of the affected units and when leaks appear. File the diagnosis, approved scope, photos and any warranty or follow-up terms together so the next facilities manager or board can review the work.</p>
               <p><a href="/resources/property-manager-roof-leak-checklist.pdf">Property manager roof leak checklist (PDF)</a></p>
               <p><Link href="/roofing-services/roof-inspections-surveys">Commercial roof inspection options</Link> · <Link href="/commercial-hoa-roof-maintenance">Commercial and HOA roof maintenance</Link></p>
               <p><Link href="/roofing-services/tpo-pvc-membrane-roofing">TPO and PVC membrane roofs</Link> · <Link href="/roofing-services/built-up-roofing-bur">Built-up and modified bitumen roofs</Link></p>

@@ -13,12 +13,14 @@ export default function RepairServiceDetails({
   location,
   localDetails,
   review,
+  commercialService,
 }: {
   questions: Question[]
   title?: string
   location?: string
   localDetails?: ReactNode
   review?: { text: string; name: string }
+  commercialService?: 'repair' | 'new-roof'
 }) {
   return (
     <>
@@ -52,14 +54,15 @@ export default function RepairServiceDetails({
           ))}
           {localDetails}
           <div id="areas">
-            <h2>Southwest Florida service areas</h2>
+            <h2>{commercialService ? 'Commercial roofing service areas' : 'Southwest Florida service areas'}</h2>
             <p>
-              We repair roofs in Lee, Collier, Charlotte, Sarasota and DeSoto counties. Choose your city for
-              local repair information.
+              {commercialService
+                ? 'We offer commercial roof repair in Lee, Collier, Charlotte and Sarasota counties. Select your city for local commercial roofing information or to plan a new commercial roof in Arcadia.'
+                : 'We repair roofs in Lee, Collier, Charlotte, Sarasota and DeSoto counties. Choose your city for local repair information.'}
             </p>
             <div className="cities">
               {cities.map((city) => (
-                <Link key={city} href={`/locations/${city}/roof-repair`}>
+                <Link key={city} href={`/locations/${city}/${commercialService ? 'commercial-roofing' : 'roof-repair'}`}>
                   {CITY_MAP[city].name}
                 </Link>
               ))}
@@ -82,8 +85,14 @@ export default function RepairServiceDetails({
             </figcaption>
           </figure>
           <div className="last">
-            <h2>Get a free roof survey</h2>
-            <p>Tell us what’s happening. We’ll call to arrange a visit.</p>
+            <h2>{commercialService === 'new-roof' ? 'Plan your commercial roof' : commercialService ? 'Request a commercial repair survey' : 'Get a free roof survey'}</h2>
+            <p>
+              {commercialService === 'new-roof'
+                ? 'Share the building address, how the property is used and your project timeline.'
+                : commercialService
+                  ? 'Share the affected areas, when the leak started and who can let us onto the roof.'
+                  : 'Tell us what’s happening. We’ll call to arrange a visit.'}
+            </p>
             <div className="actions">
               <a className="btn" href="#request">
                 Request a survey
