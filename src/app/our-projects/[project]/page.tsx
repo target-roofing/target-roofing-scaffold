@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -46,6 +47,7 @@ export default async function ProjectPage(props: Props) {
       <section className="space-y-5 text-lg leading-relaxed">
         <h2 className="text-3xl font-bold font-[family-name:var(--font-display)]">Project scope</h2>
         <p>{p.record}</p>
+        {p.photo && <Image src={p.photo.src} alt={p.photo.alt} width={p.photo.width} height={p.photo.height} className="h-auto max-w-full rounded" sizes="(min-width: 768px) 60vw, 100vw" />}
         <h2 className="pt-4 text-2xl font-bold font-[family-name:var(--font-display)]">{p.question}</h2>
         <p>{p.guidance}</p>
         <Link href={'/target-news/' + p.article} className={link}>Read the original project summary</Link>

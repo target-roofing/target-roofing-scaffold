@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { caseStudies, projectPath } from '@/data/project-studies'
 import { CITY_MAP, type CitySlug, type ServiceSlug } from '@/lib/locations'
@@ -55,6 +56,9 @@ export default function LocalRoofPlanning({ city, service }: { city: CitySlug; s
         {city === 'cape-coral' && <p className="text-[var(--gray-600)] leading-relaxed">Our <Link className="text-[var(--red)] underline underline-offset-4" href="/our-projects">Cape Coral portfolio</Link> includes Hooters Cape Coral and Cape Coral Fire Station 7.</p>}
         {municipal && service === 'roof-repair' && <p className="text-[var(--gray-600)] leading-relaxed">A ceiling stain can be several feet from the roof opening. Watch our <a href="https://www.youtube.com/watch?v=Ywio4IhCQPI" className="text-[var(--red)] underline underline-offset-4">leak investigation demonstration</a> to see how a technician checks inside while a second technician tests the roof. For occupied buildings, use our <a className="text-[var(--red)] underline underline-offset-4" href="/resources/property-manager-roof-leak-checklist.pdf">roof leak checklist (PDF)</a>.</p>}
         {study && service !== 'roof-repair' && <p className="text-[var(--gray-600)] leading-relaxed">Local project: <Link className="text-[var(--red)] underline underline-offset-4" href={projectPath(study)}>{study.name} · {study.system} · {study.metric}</Link>.</p>}
+        {service === 'roof-replacement' && study?.photo && (
+          <Image src={study.photo.src} alt={study.photo.alt} width={study.photo.width} height={study.photo.height} className="h-auto max-w-full rounded" sizes="(min-width: 1024px) 50vw, 100vw" />
+        )}
         {!municipal && !study && resources.map(([county]) => countyProjects[county] ? <p key={county} className="text-[var(--gray-600)] leading-relaxed">Historical project: <Link href={countyProjects[county].href} className="text-[var(--red)] underline underline-offset-4">{countyProjects[county].title}</Link>.</p> : null)}
         <p className="text-sm text-[var(--gray-600)]">The city or county building department determines requirements for the exact address and scope. Review current guidance with the project team.</p>
       </div>

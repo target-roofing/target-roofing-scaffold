@@ -20,6 +20,7 @@ import { getReviews } from '@/app/actions'
 import { googleReviews } from '@/lib/google-reviews'
 import projectsData from '@/data/projects.json'
 import RoofSchematic from '@/components/RoofSchematic'
+import VideoCard from '@/components/VideoCard'
 import {
   CITIES,
   SERVICES,
@@ -38,6 +39,20 @@ const PHONE_HREF = 'tel:+12393325707'
 const COMMERCIAL_REPAIR = '/roofing-services/commercial-roof-repair#lead-form'
 // Match the service area published on the commercial repair page.
 const COMMERCIAL_REPAIR_COUNTIES = new Set(['Lee County', 'Collier County', 'Charlotte County', 'Sarasota County'])
+const REGATTA_VIDEO = {
+  url: 'https://www.youtube.com/embed/rGueLVLaea8',
+  title: 'Regatta Condominium in Naples',
+  description: 'Watch a Target Roofing condominium reroof in Southwest Florida.',
+}
+const REPLACEMENT_VIDEOS: Partial<Record<CitySlug, typeof REGATTA_VIDEO>> = {
+  'fort-myers': {
+    url: 'https://www.youtube.com/embed/A7Qz9tz8nNU',
+    title: 'Colonial Country Club in Fort Myers',
+    description: 'See a Target Roofing roof replacement at Colonial Country Club.',
+  },
+  naples: REGATTA_VIDEO,
+  'port-charlotte': REGATTA_VIDEO,
+}
 
 const LEAK_CHECKS: Record<CitySlug, { question: string; check: string }> = {
   'southwest-florida': {
@@ -539,13 +554,16 @@ export default async function LocationPage({ params }: PageProps) {
   }
 
   const isRepair = service === 'roof-repair'
+  const replacementVideo = service === 'roof-replacement' ? REPLACEMENT_VIDEOS[citySlug] : undefined
+  const replacementLayout = Boolean(replacementVideo)
+  const heroSurvey = isRepair || replacementLayout
   const regionalCommercial = service === 'commercial-roofing' && citySlug === 'southwest-florida'
   const commercialChoice = regionalCommercial ||
     (service === 'commercial-roofing' && COMMERCIAL_REPAIR_COUNTIES.has(cityData.county))
   const commercialLabel = regionalCommercial
     ? 'Commercial roof repair in Lee, Collier, Charlotte and Sarasota counties'
     : 'Commercial roof repair'
-  const earlyActions = isRepair || commercialChoice
+  const earlyActions = heroSurvey || commercialChoice
 
   // Sibling services within the SAME city (repair <-> replacement <-> commercial).
   const siblingServices = SERVICES.filter((s) => s !== service)
@@ -633,7 +651,7 @@ export default async function LocationPage({ params }: PageProps) {
             }
             button[aria-label="Chat with Target Roofing"] span:first-of-type { display: none; }
           }
-          ${isRepair ? '@media (width >= 64rem) { button[aria-label="Chat with Target Roofing"] { left: 1.5rem; right: auto; } }' : ''}
+          ${heroSurvey ? '@media (width >= 64rem) { button[aria-label="Chat with Target Roofing"] { left: 1.5rem; right: auto; } }' : ''}
         `}</style>
       )}
 
@@ -664,34 +682,43 @@ export default async function LocationPage({ params }: PageProps) {
                 <p className="mt-3 max-w-xl text-base text-white/90 sm:text-lg">
                   {isRepair
                     ? 'Water coming in now? Call and tell us where you see it and when it started. We trace the leak and give you a written repair estimate.'
-                    : regionalCommercial
-                      ? 'Commercial and HOA repairs in Lee, Collier, Charlotte and Sarasota counties.'
-                      : 'For a leak at a business, condo or HOA, tell us which rooms are wet and who can arrange roof access.'}
+                    : replacementLayout
+                      ? content.heroLead
+                      : regionalCommercial
+                        ? 'Commercial and HOA repairs in Lee, Collier, Charlotte and Sarasota counties.'
+                        : 'For a leak at a business, condo or HOA, tell us which rooms are wet and who can arrange roof access.'}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3 text-center text-sm font-bold uppercase">
                   <a href={PHONE_HREF} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded bg-[var(--red)] px-4 py-3 hover:bg-[var(--red-dark)] sm:w-auto">
                     <Phone aria-hidden="true" className="size-4" /> Call {PHONE_DISPLAY}
                   </a>
-                  <a href={isRepair ? '#free-survey' : COMMERCIAL_REPAIR} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded border border-white px-3 py-3 hover:bg-white/10 sm:w-auto">
-                    {isRepair ? 'Request a roof repair estimate' : regionalCommercial ? 'Request roof repair' : 'Request commercial roof repair'}
+                  <a href={heroSurvey ? '#free-survey' : COMMERCIAL_REPAIR} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded border border-white px-3 py-3 hover:bg-white/10 sm:w-auto">
+                    {replacementLayout ? 'Request a roof replacement estimate' : isRepair ? 'Request a roof repair estimate' : regionalCommercial ? 'Request roof repair' : 'Request commercial roof repair'}
                     <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
                   </a>
                 </div>
+                {replacementVideo && (
+                  <div className="mt-6 max-w-lg">
+                    <VideoCard video={replacementVideo} />
+                  </div>
+                )}
                 {commercialChoice && (
                   <a href="#free-survey" className="mt-3 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
                     Request a new roof survey
                   </a>
                 )}
               </div>
-              {isRepair ? (
+              {heroSurvey ? (
                 <div id="free-survey" tabIndex={-1} className="min-w-0 scroll-mt-36 [&>div]:p-4 [&_form]:space-y-3 [&_form_.grid]:gap-2
                   [&_form_input]:px-2 [&_form_select]:px-2 [&_form_.grid:has([name=firstName])]:grid-cols-2
                   min-[380px]:[&_form_.grid:has([name=phone])]:grid-cols-2
                   [&_form_.grid:has(select)]:grid-cols-1 [&_form_.grid:has(select)>div]:col-span-1">
                   <InlineLeadForm
                     defaultService={serviceData.defaultService}
-                    title="Free roof repair survey"
-                    subtitle={`Tell us where you see water in ${cityData.name} and when it started.`}
+                    title={replacementLayout ? 'Free roof replacement survey' : 'Free roof repair survey'}
+                    subtitle={replacementLayout
+                      ? `Tell us about the roof you plan to replace in ${cityData.name}.`
+                      : `Tell us where you see water in ${cityData.name} and when it started.`}
                     buttonText="Request my free survey"
                     darkTheme
                   />
@@ -1176,7 +1203,7 @@ export default async function LocationPage({ params }: PageProps) {
         </div>
       </section>
 
-      {!isRepair && (
+      {!heroSurvey && (
         <section id="free-survey" className="bg-[var(--red)] text-white noise-overlay py-20 md:py-28 scroll-mt-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <InlineLeadForm
