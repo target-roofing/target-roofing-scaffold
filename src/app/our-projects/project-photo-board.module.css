@@ -2,47 +2,48 @@
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  overflow: hidden;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 5fr) minmax(0, 2fr);
+  gap: 2px;
   background: #252525;
-}
-
-.track {
-  display: grid;
-  /* Four photos followed by the first three, so the end matches the start. */
-  width: calc(100% * 7 / 3);
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  animation: slide-project-photos 36s linear infinite;
-}
-
-.track:nth-child(2) {
-  animation-direction: reverse;
-  animation-delay: -12s;
 }
 
 .tile {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgb(0 0 0 / 28%);
+}
+
+.lead {
+  grid-column: 1 / -1;
 }
 
 .photo {
   object-fit: cover;
 }
 
-@keyframes slide-project-photos {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-100% * 4 / 7)); }
+.alternate {
+  opacity: 0;
 }
 
-@media (max-width: 639px) {
-  .track {
-    width: calc(100% * 7 / 2);
+@media (min-width: 768px) {
+  .board {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .lead {
+    grid-column: 1;
+    grid-row: 1 / -1;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    animation: none;
+@media (prefers-reduced-motion: no-preference) {
+  .alternate {
+    animation: crossfade-project-photos 16s infinite;
   }
+}
+
+@keyframes crossfade-project-photos {
+  0%, 42%, 100% { opacity: 0; }
+  50%, 92% { opacity: 1; }
 }

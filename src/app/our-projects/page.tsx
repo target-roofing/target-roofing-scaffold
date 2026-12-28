@@ -99,6 +99,8 @@ interface Project {
   study?: (typeof caseStudies)[number]
 }
 
+const galleryWidth = 'mx-auto max-w-[2400px] px-4 sm:px-6 lg:px-[clamp(2rem,3vw,4rem)]'
+
 const CATEGORIES: Category[] = [
   'Churches',
   'Condos/HOA',
@@ -214,21 +216,24 @@ export default function OurProjectsPage() {
 /* ------------------------------------------------------------------ */
 function HeroSection() {
   return (
-    <section className="relative isolate -mt-[7.5rem] grid h-[43rem] place-items-center sm:h-[44rem] md:h-[43.625rem] lg:h-[45.25rem] overflow-hidden bg-[var(--black)] px-4 pt-[7.5rem]">
-      <ProjectPhotoBoard />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.67),rgba(0,0,0,0.18)_74%)]" />
-      <div className="relative flex flex-col items-center gap-3 text-center text-white sm:gap-4">
-        <Image
-          src="/images/logos/target-roofing-logo-2x.png"
-          alt="Target Roofing"
-          width={1055}
-          height={237}
-          sizes="(max-width: 714px) 84vw, 600px"
-          className="h-auto w-[min(84vw,600px)] opacity-80"
-        />
-        <h1 className="font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight drop-shadow-md sm:text-5xl">
-          Projects
-        </h1>
+    <section className="relative isolate -mt-[7.5rem] h-[33rem] overflow-hidden bg-[var(--black)] pt-[7.5rem] sm:h-[39rem] md:h-[43.625rem] lg:h-[45.25rem]">
+      <div className="relative h-full">
+        <ProjectPhotoBoard />
+        <div className={`absolute inset-x-0 bottom-[calc(29%+0.75rem)] md:bottom-8 lg:bottom-10 ${galleryWidth}`}>
+          <div className="w-fit min-w-52 bg-white px-5 pb-4 pt-3 sm:min-w-[19rem] sm:px-7 sm:pb-6 sm:pt-4">
+            <Image
+              src="/images/logos/target-roofing-logo-2x.png"
+              alt="Target Roofing"
+              width={1055}
+              height={237}
+              sizes="(max-width: 639px) 176px, 236px"
+              className="h-auto w-44 opacity-80 sm:w-[236px]"
+            />
+            <h1 className="mt-1 font-[family-name:var(--font-display)] text-5xl font-bold leading-none tracking-tight text-[var(--black)] sm:text-7xl">
+              Projects
+            </h1>
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -274,12 +279,12 @@ function FilterBar({
 
   return (
     <section className="sticky top-[7.5rem] z-30 border-b border-[var(--gray-200)] bg-white/95 backdrop-blur-md shadow-sm">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className={galleryWidth}>
         <AnimateIn animation="fade-down" delay={100}>
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 py-4">
-          <div className="flex items-center gap-4 w-full md:w-auto overflow-hidden">
+          <div className="flex w-full min-w-0 items-center gap-4 overflow-hidden">
             {/* Project count indicator */}
-            <div className="hidden sm:flex items-center gap-2 pr-4 border-r border-[var(--gray-300)]">
+            <div className="hidden shrink-0 items-center gap-2 border-r border-[var(--gray-300)] pr-4 sm:flex">
               <FolderOpen className="h-4 w-4 text-[var(--gray-400)]" />
               <span className="text-sm font-semibold text-[var(--gray-600)] whitespace-nowrap">
                 {projectCount} {projectCount === 1 ? 'Project' : 'Projects'}
@@ -352,8 +357,8 @@ function ProjectGrid({
   const { ref, inView } = useInView(0.05)
 
   return (
-    <section ref={ref} className="bg-[var(--gray-50)] py-16 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section ref={ref} className="bg-[var(--gray-50)] py-6 sm:py-8 lg:py-10">
+      <div className={galleryWidth}>
         {/* Active filter heading */}
         {activeFilter !== 'All' && (
           <div className="mb-10">
@@ -368,7 +373,7 @@ function ProjectGrid({
         )}
 
         {/* Grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 min-[72rem]:grid-cols-3 min-[112.5rem]:grid-cols-4">
           {projects.map((project, i) => (
             <ProjectCard
               key={project.name}
@@ -397,7 +402,7 @@ function ProjectGrid({
               src="/images/crew/crew-overhead-worksite.png"
               alt="Target Roofing crew arriving at a commercial jobsite"
               fill
-              sizes="(max-width: 768px) 100vw, 1200px"
+              sizes="(min-width: 2400px) 2272px, 94vw"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -436,7 +441,7 @@ function ProjectCard({
   const study = project.study
   const cover = study && projectCover(study)
   const imageSrc = cover?.src ?? (study ? undefined : `/images/portfolio/${imgSlug}.jpg`)
-  const cardClass = `group relative block overflow-hidden rounded-lg shadow-md transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 cursor-pointer ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`
+  const cardClass = `group relative block overflow-hidden rounded-lg shadow-sm transition-all duration-500 hover:shadow-md hover:-translate-y-1 cursor-pointer ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`
   const cardStyle = { transitionDelay: `${Math.min(index * 60, 600)}ms` }
 
   const content = (
@@ -450,12 +455,12 @@ function ProjectCard({
               src={imageSrc}
               alt={cover?.alt ?? ''}
               fill
-              sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 767px) calc(100vw - 48px), (max-width: 1279px) calc(50vw - 44px), 390px"
-              className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+              sizes="(min-width: 2400px) 550px, (min-width: 1800px) calc(23.5vw - 18px), (min-width: 1152px) calc(31.3vw - 16px), (min-width: 768px) calc(47vw - 12px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+              className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
               onError={() => setImageError(true)}
             />
             {/* Dark overlay for text readability */}
-            <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
+            <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/90 via-black/50 via-30% to-transparent to-70%" />
           </>
         )}
 
