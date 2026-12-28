@@ -96,6 +96,7 @@ interface Project {
   name: string
   categories: Category[]
   address?: string
+  description?: string
   study?: (typeof caseStudies)[number]
 }
 
@@ -561,9 +562,7 @@ function ProjectLightbox({
   const [imageError, setImageError] = useState(false)
   const imgSlug = project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
   const imageSrc = `/images/portfolio/${imgSlug}.jpg`
-
-  const primaryCategory = project.categories[0]
-  const colors = CATEGORY_COLORS[primaryCategory]
+  const description = project.description ?? `A roofing project from our ${project.categories[0]} portfolio.`
 
   const closeButton = useRef<HTMLButtonElement>(null)
   const dialog = useRef<HTMLDivElement>(null)
@@ -599,78 +598,57 @@ function ProjectLightbox({
   }, [onClose])
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-6 md:p-10 backdrop-blur-md transition-opacity duration-300"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-200/80 p-4 backdrop-blur-sm sm:p-6"
       onClick={onClose}
     >
-      <div 
+      <div
         ref={dialog}
         role="dialog"
         aria-modal="true"
-        aria-label={`${project.name} project`}
-        className="relative max-w-4xl w-full bg-black rounded-xl overflow-hidden border border-white/10 shadow-2xl flex flex-col"
+        aria-labelledby="project-viewer-title"
+        aria-describedby="project-viewer-description"
+        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
         <button
+          type="button"
           ref={closeButton}
           aria-label="Close project viewer"
           onClick={onClose}
-          className="absolute top-4 right-4 z-35 rounded-full bg-black/60 p-3 text-white/80 hover:text-white hover:bg-black/90 transition-colors"
+          className="absolute top-3 right-3 z-10 grid size-11 place-items-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-sm transition-colors hover:bg-slate-100 sm:top-4 sm:right-4"
         >
-          <X className="h-6 w-6" />
+          <X className="size-5" aria-hidden="true" />
         </button>
 
-        {/* Media Area */}
-        <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-neutral-900 flex items-center justify-center overflow-hidden">
-          {!imageError ? (
-            <Image 
-              src={imageSrc} 
+        {!imageError && (
+          <div className="relative aspect-[16/10] max-h-[48dvh] w-full border-b border-slate-200 bg-slate-50">
+            <Image
+              src={imageSrc}
               alt={project.name}
               fill
-              sizes="(max-width: 1024px) 100vw, 1024px"
-              className="max-h-full max-w-full object-contain"
+              sizes="(max-width: 800px) calc(100vw - 2rem), 768px"
+              className="object-contain"
               onError={() => setImageError(true)}
             />
-          ) : (
-            <div className={`w-full h-full bg-gradient-to-br ${colors.gradient} flex items-center justify-center p-8 relative`}>
-              <div className="absolute inset-0 opacity-[0.05] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]" />
-              <Building2 className="h-24 w-24 text-white/20" />
-            </div>
-          )}
-        </div>
-
-        {/* Content Area */}
-        <div className="p-6 sm:p-8 bg-black border-t border-white/5">
-          <div className="flex flex-wrap gap-2 mb-3">
-            {project.categories.map((cat) => (
-              <span 
-                key={cat} 
-                className="rounded-full bg-[var(--red)]/10 border border-[var(--red)]/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--red)]"
-              >
-                {cat}
-              </span>
-            ))}
           </div>
+        )}
 
-          <h2 className="text-2xl sm:text-3xl font-bold uppercase text-white font-[family-name:var(--font-display)] mb-4">
+        <div className="p-6 sm:px-9 sm:py-8">
+          <h2 id="project-viewer-title" className="pr-10 text-3xl leading-tight font-extrabold text-slate-950 font-[family-name:var(--font-display)] sm:text-5xl">
             {project.name}
           </h2>
-          {project.address && <p className="text-white/80">{project.address}</p>}
-
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-6 pt-6 border-t border-white/5">
-            <p className="text-white/60 text-sm max-w-md">
-              Need roofing work on a similar property in Southwest Florida? We specialize in reroofing, new construction, repairs, and proactive maintenance.
-              <Link href="/roofing-services/roof-replacement" className="block mt-3 text-white underline underline-offset-4">Plan a roof replacement</Link>
-            </p>
-            <Link 
-              href={`/contact?service=free-estimate&project=${encodeURIComponent(project.name)}`}
-              className="inline-flex items-center justify-center gap-2 rounded bg-brand-gradient hover-bg-brand-gradient px-6 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:scale-[1.02] shrink-0"
-            >
-              Inquire about this project
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+          {project.address && <p className="mt-2 text-sm font-medium text-slate-600 sm:text-base">{project.address}</p>}
+          <p id="project-viewer-description" className="mt-3 max-w-xl leading-relaxed text-slate-700">
+            {description}
+          </p>
+          <Link
+            href={`/contact?service=free-estimate&project=${encodeURIComponent(project.name)}`}
+            className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded bg-[var(--red)] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[var(--red-dark)] sm:w-auto"
+          >
+            Get an estimate
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </div>
