@@ -103,15 +103,18 @@ function TrustSignalsSection() {
     <section className="bg-blueprint-dark py-6 border-b border-white/10 text-white relative z-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 items-center justify-items-center text-center">
-          <div className="flex flex-col sm:flex-row items-center gap-3">
+          <a
+            href="https://www.gaf.com/en-us/roofing-contractors/commercial/target-roofing-north-fort-myers-fl-1116769"
+            className="group flex flex-col items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:flex-row"
+          >
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--red)]/10 text-[var(--red)] border border-[var(--red)]/20 flex-shrink-0">
-              <Award className="h-6 w-6" />
+              <Award aria-hidden="true" className="h-6 w-6" />
             </div>
             <div className="text-center sm:text-left">
-              <div className="font-bold text-sm tracking-wider uppercase font-[family-name:var(--font-display)]">GAF Master Elite</div>
-              <div className="text-xs text-[var(--gray-400)]">Certified Contractor</div>
+              <div className="font-bold text-sm tracking-wider uppercase font-[family-name:var(--font-display)] group-hover:underline">GAF Certified™</div>
+              <div className="text-xs text-[var(--gray-400)]">Commercial Contractor</div>
             </div>
-          </div>
+          </a>
           <div className="flex flex-col sm:flex-row items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--red)]/10 text-[var(--red)] border border-[var(--red)]/20 flex-shrink-0">
               <Shield className="h-6 w-6" />
