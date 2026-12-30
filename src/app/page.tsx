@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   Star,
   ArrowRight,
+  ArrowUpRight,
   Home,
   CalendarCheck,
   CheckCircle,
@@ -104,10 +105,18 @@ function TrustSignalsSection() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 items-center justify-items-center text-center">
           <a
             href="https://www.gaf.com/en-us/roofing-contractors/commercial/target-roofing-north-fort-myers-fl-1116769"
-            className="group rounded-sm text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="group relative flex min-h-16 w-full max-w-60 items-center rounded-lg border border-white/15 border-l-[3px] border-l-red-light bg-[linear-gradient(120deg,#171719_54%,#35191c)] px-2.5 py-2 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:border-red-light/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:px-3.5"
           >
-            <span className="block font-bold text-sm tracking-wider uppercase font-[family-name:var(--font-display)] underline decoration-white/40 underline-offset-4 group-hover:decoration-white">GAF Certified™</span>
-            <span className="block text-xs text-[var(--gray-400)]">Commercial Contractor</span>
+            <span className="lg:pr-9">
+              <span className="block pr-4 text-sm leading-tight font-bold font-[family-name:var(--font-display)] lg:pr-0 lg:text-base">GAF Certified™</span>
+              <span className="mt-0.5 block text-xs leading-tight text-[var(--gray-300)]">Commercial Contractor</span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="absolute right-2 top-2 hidden size-5 place-items-center rounded-full border border-red-light/40 bg-red-light/15 text-[#ffadad] transition-colors group-hover:bg-red-light group-hover:text-white min-[360px]:grid lg:right-3 lg:top-1/2 lg:size-8 lg:-translate-y-1/2"
+            >
+              <ArrowUpRight className="size-3 lg:size-4" />
+            </span>
           </a>
           <div className="flex flex-col sm:flex-row items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--red)]/10 text-[var(--red)] border border-[var(--red)]/20 flex-shrink-0">
