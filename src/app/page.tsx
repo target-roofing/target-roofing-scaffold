@@ -10,7 +10,6 @@ import {
   ChevronRight,
   ChevronLeft,
   Star,
-  Award,
   ArrowRight,
   Home,
   CalendarCheck,
@@ -105,15 +104,10 @@ function TrustSignalsSection() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 items-center justify-items-center text-center">
           <a
             href="https://www.gaf.com/en-us/roofing-contractors/commercial/target-roofing-north-fort-myers-fl-1116769"
-            className="group flex flex-col items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:flex-row"
+            className="group rounded-sm text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--red)]/10 text-[var(--red)] border border-[var(--red)]/20 flex-shrink-0">
-              <Award aria-hidden="true" className="h-6 w-6" />
-            </div>
-            <div className="text-center sm:text-left">
-              <div className="font-bold text-sm tracking-wider uppercase font-[family-name:var(--font-display)] group-hover:underline">GAF Certified™</div>
-              <div className="text-xs text-[var(--gray-400)]">Commercial Contractor</div>
-            </div>
+            <span className="block font-bold text-sm tracking-wider uppercase font-[family-name:var(--font-display)] underline decoration-white/40 underline-offset-4 group-hover:decoration-white">GAF Certified™</span>
+            <span className="block text-xs text-[var(--gray-400)]">Commercial Contractor</span>
           </a>
           <div className="flex flex-col sm:flex-row items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--red)]/10 text-[var(--red)] border border-[var(--red)]/20 flex-shrink-0">
